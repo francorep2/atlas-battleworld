@@ -1,0 +1,27 @@
+/* Portada como panel de visualización holográfico. Solo la portada: los dominios tienen su estilo. */
+body{background:linear-gradient(#5ff2ff0d 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,#5ff2ff0d 1px,transparent 1px) 50% 0/34px 100%,radial-gradient(ellipse at 50% 0,#0a3550,transparent 60%),#020a12}
+header.simple,header.simple+main{--doom:#5ff2ff;--gold:#5ff2ff;--iron:#04202c;--iron2:#1d6a7a;--ink:#dffcff;--mute:#79b8c4;color:var(--ink)}
+header.simple{padding-top:22px}
+header.simple h1{font-family:Orbitron,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(1.55rem,7.4vw,3.6rem);background:none;color:#dffcff;-webkit-text-fill-color:#dffcff;text-shadow:0 0 6px #5ff2ff,0 0 22px #5ff2ffaa;filter:none}
+header.simple h1::after{content:'';display:block;width:min(420px,86%);height:7px;margin:10px auto 0;border:solid #5ff2ff;border-width:0 1px 1px;background:linear-gradient(90deg,transparent,#5ff2ff,transparent) bottom/100% 1px no-repeat;box-shadow:0 6px 12px -6px #5ff2ff}
+header.simple+main #q{background:#04202c99;border:1px solid #5ff2ff88;border-radius:0;color:#dffcff;box-shadow:inset 0 0 18px #5ff2ff22,0 0 12px #5ff2ff33;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+header.simple+main #q::placeholder{color:#79b8c4}
+header.simple+main .views{gap:0;border-bottom:1px solid #5ff2ff55}
+header.simple+main .views button{flex:1;max-width:150px;background:none;border:0;border-bottom:3px solid transparent;box-shadow:none;font-family:Orbitron,sans-serif;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:#79b8c4}
+header.simple+main .views button[aria-pressed=true]{background:linear-gradient(transparent,#5ff2ff33);border-bottom-color:#5ff2ff;color:#eaffff;text-shadow:0 0 8px #5ff2ff}
+/* visor: marco con esquinas de puntería */
+.visor{position:relative;padding:8px;border:1px solid #5ff2ff44;box-shadow:0 0 26px #5ff2ff26,inset 0 0 26px #5ff2ff14}
+.visor::before{content:'';position:absolute;inset:-3px;pointer-events:none;--e:#5ff2ff 0 0;background:linear-gradient(var(--e)) 0 0/22px 2px,linear-gradient(var(--e)) 0 0/2px 22px,linear-gradient(var(--e)) 100% 0/22px 2px,linear-gradient(var(--e)) 100% 0/2px 22px,linear-gradient(var(--e)) 0 100%/22px 2px,linear-gradient(var(--e)) 0 100%/2px 22px,linear-gradient(var(--e)) 100% 100%/22px 2px,linear-gradient(var(--e)) 100% 100%/2px 22px;background-repeat:no-repeat}
+header.simple+main .globo-caja{border:0;background:radial-gradient(circle,#0b3c55,#020a12 72%)}
+header.simple+main .globo-num{border-color:#5ff2ff;background:#031520d9;color:#dffcff;box-shadow:0 0 7px #5ff2ff88}
+header.simple+main .globo-num.activo{background:#5ff2ff;color:#02141c}
+header.simple+main .globo-zoom button{border-color:#5ff2ff;background:#04202ccc;color:#5ff2ff}
+header.simple+main .globo-ayuda,header.simple+main .globo-carga{color:#79b8c4}
+header.simple+main .mapwrap{border:0;outline:0;background:radial-gradient(#0b3c55,#020a12);box-shadow:none}
+header.simple+main .zoom button{background:#04202c;box-shadow:none;border:1px solid #5ff2ff;font-family:Orbitron,sans-serif;color:#5ff2ff}
+header.simple+main .manhattan{background:#04202cee;border-color:#5ff2ff}
+/* tarjetas: todas rectas y con la portada entera; el texto va debajo */
+header.simple+main .grid .card{display:flex;flex-direction:column;height:auto;border:1px solid var(--ac);border-radius:0;clip-path:none;box-shadow:none;background:#04202c}
+header.simple+main .grid .card:hover{box-shadow:0 0 18px var(--ac)}
+header.simple+main .grid .card .card-img{position:static;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;background:#000}
+header.simple+main .grid .card .info{position:static;flex:1;background:none;padding:8px 10px 10px}

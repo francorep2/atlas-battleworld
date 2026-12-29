@@ -1,0 +1,135 @@
+# Atlas de Battleworld: cambios
+
+## Versión 1 (29/12/2026)
+
+- Mapa esquemático y vista de tarjetas, con buscador y filtros por ambiente.
+- Ficha de cada dominio con paisaje animado, flechas, teclado y deslizamiento en el celular.
+- Carga de imágenes propias, guardadas solo en el navegador.
+
+![Vistas en PC y celular](vista.png)
+
+## Stack
+React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx vite build`).
+
+## Versión 2 (29/12/2026)
+
+- El mapa ahora es la imagen de referencia original, con zonas clicables sobre cada número y las letras a-d de Manhattan.
+- Botones para acercar y alejar.
+
+![Mapa en PC y celular](vista-mapa.png)
+
+## Probar en tu computadora
+- Rápido: abrir `atlas-battleworld.html` con doble clic.
+- Para desarrollar (requiere Node.js): `npm install` y `npm run dev`; abrir la dirección que muestra (normalmente http://localhost:5173).
+
+## Versión 3 (29/12/2026)
+
+- El mapa muestra solo el planeta: sin lista lateral, recuadro de Manhattan ni títulos.
+- Al tocar el 20 se eligen sus cuatro partes (20a a 20d).
+
+![Mapa en celular](vista-mapa.png)
+
+## Versión 4 (29/12/2026)
+
+- Diseño nuevo con estética Latveria/Doom: castillo animado, hierro remachado, verde y oro.
+- Cada uno de los 44 dominios tiene escena animada, paleta, tipografía, paneles, transición y lema propios (`src/scenes.js` y `src/themes.js`).
+- Tipografías incluidas en el archivo, así funcionan sin internet.
+
+![Inicio, tarjetas y dos dominios](vista-diseno.png)
+
+![Dominios 1 a 20c](hoja1.png)
+
+![Dominios 20d a 41](hoja2.png)
+
+## Versión 5 (29/12/2026)
+
+- Greenland es el primer dominio inmersivo: entrada con impacto, escenas a pantalla completa con portadas y páginas, mapa con marcas, medidor de exposición gamma y brasas.
+- Código en `src/Greenland.jsx`, `src/greenland.css` e imágenes en `src/g1/`. Sirve de modelo para los demás.
+
+![Recorrido de Greenland](vista-greenland.png)
+
+## Versión 6 (29/12/2026)
+
+- Se sacó el medidor de exposición gamma.
+
+![Greenland sin la barra](vista-sin-barra.png)
+
+## Versión 7 (29/12/2026)
+
+- Entrada: golpe con destello y onda, título letra por letra y fondo oscurecido para que se lea.
+- Textos: letra Bebas Neue en títulos, alineados a la izquierda y más grandes; pista «Deslizá hacia abajo».
+- Mapa: marcas chicas numeradas que no tapan los nombres, acercamiento a la zona y lista de zonas.
+- Cómics: las cuatro imágenes a la vista y visor con anterior y siguiente.
+
+![Recorrido](vista-greenland-v7.jpg)
+
+![Entrada, mapa y visor](vista-greenland-v7-detalle.jpg)
+
+## Versión 8 (29/12/2026)
+
+- Se sacaron de Greenland las imágenes que mandó Franco (eran solo referencia).
+- Nuevas, buscadas en marvel.fandom.com (arte © Marvel, solo uso privado): portadas de Planet Hulk #1 a #5, viñetas y el mapa oficial.
+
+![Greenland con las imágenes nuevas](vista-greenland-v8.jpg)
+
+## Versión 9 (29/12/2026)
+
+- Greenland con orden claro: resumen y barón, historia en 4 pasos (el final queda oculto hasta tocar), mapa y cómics con nombre, portada y una línea.
+- Historia verificada en marvel.fandom.com.
+
+![Greenland con la narrativa nueva](vista-greenland-v9.jpg)
+
+## Versión 10 (29/12/2026)
+
+- La historia de Greenland pasa a ser un solo relato corrido y detallado, con imágenes intercaladas; ya no está partida en 4 pantallas.
+- El final va al pie, con un aviso antes.
+
+![El relato de Greenland](vista-greenland-v10.jpg)
+
+## Versión 11 (29/12/2026)
+
+- Los 44 dominios usan la misma forma que Greenland, con sus colores, letra, entrada y lema: resumen y barón, historia narrada, personajes y roles, mapa (Greenland y Weirdworld) y cómics con portada.
+- Imágenes de marvel.fandom.com en `public/img/<dominio>/`. Textos en `src/relatos.txt`.
+- La web ya no es un solo archivo: `npm run build` deja `dist/index.html` más la carpeta `dist/img`.
+
+![Entradas](vista-v11-entradas.jpg)
+
+![Resúmenes](vista-v11-resumenes.jpg)
+
+![Personajes](vista-v11-personajes.jpg)
+
+## Versión 12 (29/12/2026): planeta 3D
+
+- Vista "Planeta 3D" (la principal): globo propio con relieve, mar, atmósfera y estrellas. Se gira, se acerca y se toca cada territorio para ver nombre y barón y entrar.
+- Las fronteras están calcadas de `src/mapa.webp`; textura y relieve se generan con `herramientas/planeta.py`.
+- La búsqueda y los filtros resaltan territorios en el globo. El mapa plano y las tarjetas siguen igual.
+- Dependencia nueva: `three`.
+
+![Planeta 3D](vista-v12-planeta.jpg)
+
+## Versión 13 (29/12/2026): arranque en Windows
+
+- `LEVANTAR.bat`: con doble clic instala Node.js (si falta) y las dependencias, y abre el atlas. Sin probar en Windows. Sin cambios visuales.
+
+## Versión 15 (29/12/2026): portada holográfica
+
+- La portada pasa del estilo verde y dorado a panel de visualización holográfico: cuadrícula, cian, letra Orbitron, visor con esquinas de puntería. Los dominios no cambian.
+- Estilos en `src/holo.css`.
+
+![Portada holográfica](vista-v15-holograma.jpg)
+
+## Versión 16 (29/12/2026): sol, luna, muro y tarjetas
+
+- Sol (Johnny Storm) y luna (Knowhere) fuera del planeta, y muro 41 de roca (La Mole). Al tocarlos se abre su ficha con arte del cómic. Modelos propios en `src/cielo.js`.
+- La luna es la cabeza de un Celestial según la wiki, no de un Centinela.
+- Tarjetas rectas, todas iguales, con la imagen completa y el texto debajo.
+
+![Sol, luna, muro y tarjetas](vista-v16-cielo.jpg)
+
+## Versión 17 (29/12/2026): luna modelada en Blender
+
+- La luna sigue el dibujo de Guardians of Knowhere #1: calavera de tres cuartos, nuca abierta con maquinaria y luces, ojos encendidos y mandíbula abierta en curva.
+- Al tocarla se acerca para verla en grande.
+- Se genera con `herramientas/luna.py` (Blender 4.0) y queda en `src/luna.glb`. No hace falta Blender para levantar la app.
+
+![Luna: app, dibujo y modelo](vista-v17-luna.jpg)
