@@ -33,7 +33,7 @@ function Escena({img,foco='50% 30%',paso,titulo,children,temblor}){
 }
 
 export default function Greenland({d,swipe,children}){
- const [entrando,setEntrando]=useState(true),[zona,setZona]=useState(null),[final,setFinal]=useState(false),[grande,setGrande]=useState(null)
+ const [entrando,setEntrando]=useState(true),[zona,setZona]=useState(null),[grande,setGrande]=useState(null)
  const pasar=s=>setGrande(g=>(g+s+COMICS.length)%COMICS.length)
  const caja=useRef()
  const {scrollYProgress}=useScroll({container:caja})
@@ -42,23 +42,26 @@ export default function Greenland({d,swipe,children}){
  return <motion.div className="g1" onPanEnd={swipe}>
   <motion.article ref={caja} className="g1-viaje">
    <Escena img={steve} foco="0% 0%" paso="En resumen" titulo={d.name} temblor>
-    <p>El dominio más grande de Battleworld: una tierra salvaje, llena de Hulks por culpa de la radiación gamma.</p>
+    <p>Una tierra salvaje, arrasada por la radiación gamma y llena de Hulks.</p>
     <dl className="g1-baron"><dt>Barón</dt><dd><b>{d.baron}</b>Manda desde su castillo en Mud Kingdom.</dd></dl>
     <span className="g1-pista">Deslizá para conocer su historia ↓</span>
    </Escena>
-   <Escena img={singh} foco="45% 50%" paso="Historia · 1 de 4" titulo="Cómo nació" temblor>
-    <p>Era un mundo en paz hasta que A.I.M., una organización de científicos criminales, lo bombardeó con rayos gamma. Quedó un páramo de monstruos y Hulks.</p>
-   </Escena>
-   <Escena img={dino} foco="35% 0%" paso="Historia · 2 de 4" titulo="La misión" temblor>
-    <p>El dios emperador Doom envía a Steve Rogers y a su dinosaurio, Devil, a matar al Red King, que tiene capturado a Bucky, el amigo de Steve.</p>
-   </Escena>
-   <Escena img={ancho} foco="78% 50%" paso="Historia · 3 de 4" titulo="El viaje">
-    <p>Doc Green, un Hulk que puede razonar, los guía: plantas carnívoras, el lago gamma y las tribus Hulk, hasta el castillo del Red King.</p>
-   </Escena>
-   <Escena img={c5} foco="50% 30%" paso="Historia · 4 de 4" titulo="El final">
-    {final?<p>Bucky ya estaba muerto. Steve mata al Red King y Doc Green se queda con el trono, tal como Doom lo había planeado.</p>
-     :<><p>Cuidado: acá se cuenta cómo termina.</p><button className="g1-spoiler" onClick={()=>setFinal(true)}>Ver el final</button></>}
-   </Escena>
+   <section className="g1-relatolargo">
+    <h3>La historia</h3>
+    <p className="g1-capitular">Greenland no siempre fue así. Alguna vez fue un mundo en paz, hasta que A.I.M., una organización de científicos criminales, lo bombardeó entero con bombas gamma. Buena parte quedó convertida en un páramo, poblado por monstruos y por Hulks de todo tipo. Hoy es el dominio más grande de Battleworld, y el Red King es su barón: gobierna desde el Mud Kingdom, en guerra con las tribus Hulk.</p>
+    <p>Lejos de ahí, en la arena de gladiadores de Doom, pelea Steve Rogers junto a Devil, su dinosaurio rojo. Steve busca a Bucky, su mejor amigo. Después de cometer crímenes en la arena, el propio dios emperador le encarga un trabajo: entrar a Greenland y matar al Red King, que según le dicen tiene prisionero a Bucky.</p>
+    <img src={dino} alt="Devil Dinosaur en el Mud Kingdom"/>
+    <p>Apenas cruzan la frontera los atacan insectos Hulk. Los salva Doc Green, un Hulk que, a diferencia del resto, puede pensar y hablar. Se ofrece a guiarlos, y Steve acepta.</p>
+    <p>El camino casi los mata varias veces. Primero es una planta que se come Hulks. Después, una estampida de Hulks toro que los separa de Devil. Steve y Doc Green escapan por un río, terminan en el lago gamma y una criatura con tentáculos arrastra a Steve al fondo, hasta que Devil aparece y la mata de un mordisco.</p>
+    <img src={singh} alt="Los Hulks de Greenland"/>
+    <p>Perdieron el rumbo. Rodear Fang Mountain lleva tres días; cruzar las tierras de las tribus es más rápido y mucho peor. Steve elige el atajo. Allí encuentran un muro hecho con las calaveras de la guerra entre las tribus y el Mud Kingdom. Doc Green le dice que la radiación no inventa nada: solo saca lo que cada uno ya lleva adentro, y que a Steve le pasaría lo mismo, porque ya está haciendo el trabajo sucio de Doom. Steve le contesta que no: va a liberar a Bucky sin matar a nadie.</p>
+    <p>Una tormenta los obliga a meterse en una cueva y las tribus los capturan. A Steve se lo llevan para venderlo como esclavo. Doc Green lo rescata y, ya frente al castillo del Red King, se le escapa un recuerdo de la infancia de Steve que un desconocido no podría saber.</p>
+    <img src={ancho} alt="Devil Dinosaur bajo el cielo amarillo"/>
+    <p className="g1-aviso">De acá en adelante se cuenta el final.</p>
+    <p>Con Devil a su lado, Steve asalta el castillo. Le ofrece al Red King perdonarle la vida si suelta a Bucky. El rey se ríe: Doom le mintió. Bucky murió, y su cabeza fue enviada a Doomgard hace un mes. Lo único que queda es su brazo de metal, que el Red King guarda como trofeo. Después le propone unirse para derrocar a Doom. Steve lo mata.</p>
+    <p>Entonces llega Doc Green a felicitarlo. Todo era su plan: con el rey muerto, él ocupa el trono. Para demostrar que no es tan distinto de Steve, vuelve a su forma humana, y es otro Steve Rogers, uno que también perdió a Bucky y eligió la radiación gamma. Le dice que Bucky lo hacía débil. Steve responde que Bucky le daba el valor para hacer lo necesario, y lo mata.</p>
+    <p>Steve arroja la cabeza del Red King frente a las tribus y la batalla termina. Después, él y Devil dejan atrás el Mud Kingdom.</p>
+   </section>
    <section className="g1-pergamino">
     <h3>El mapa</h3>
     <p>Tocá un número o el nombre de una zona.</p>

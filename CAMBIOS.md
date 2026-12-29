@@ -78,3 +78,10 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Historia verificada en marvel.fandom.com.
 
 ![Greenland con la narrativa nueva](vista-greenland-v9.jpg)
+
+## Versión 10 (29/12/2026)
+
+- La historia de Greenland pasa a ser un solo relato corrido y detallado, con imágenes intercaladas; ya no está partida en 4 pantallas.
+- El final va al pie, con un aviso antes.
+
+![El relato de Greenland](vista-greenland-v10.jpg)

@@ -44,7 +44,7 @@ Web **privada** sobre Battleworld (Secret Wars, Marvel, 2015): cada dominio con 
 ### Orden de cada dominio (pedido el 29/12/2026)
 
 1. Muy en resumen qué es, y su barón.
-2. Su historia, fácil de leer y entender.
+2. Su historia en profundidad, narrada de corrido (sin partirla en bloques), fácil de leer.
 3. Cómics relacionados, con nombre y portada.
 
 ## 5. Estado técnico
@@ -94,4 +94,4 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 - Las imágenes que manda Franco son solo referencia: buscarlas por cuenta propia (la API `marvel.fandom.com/api.php` funciona).
 - Rama local `claude/greenland-imagenes` (sale de `claude/greenland-diseno`). Sin repo todavía, sin PR.
 - Gemini: la clave que mandó Franco en un archivo funciona, pero está en plan gratuito (cupo 0 para imágenes). Falta activar facturación. No guardar la clave en el proyecto.
-- v9 (rama `claude/greenland-narrativa`) sin publicar en el artifact: falta el visto bueno. Después, aplicar este orden a los demás dominios.
+- v10 (rama `claude/greenland-relato`, incluye v9) sin publicar en el artifact: falta el visto bueno. Después, aplicar este orden a los demás dominios.
