@@ -106,3 +106,7 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 - `src/Globo.jsx` + `src/globo.css` (three.js); datos en `src/planeta/`; generador `herramientas/planeta.py`.
 - La referencia es un planisferio completo (3, 37 y 38 siguen de un borde al otro), por eso cubre los 360°.
 - Probado solo en navegador simulado; falta un celular real.
+
+### Cómo levantarlo (rama claude/levantar-windows)
+
+- PC del usuario con Windows: doble clic en `LEVANTAR.bat`. Desde la sesión en la nube no se pudo acceder a sus carpetas.

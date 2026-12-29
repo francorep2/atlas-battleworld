@@ -106,3 +106,7 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Dependencia nueva: `three`.
 
 ![Planeta 3D](vista-v12-planeta.jpg)
+
+## Versión 13 (29/12/2026): arranque en Windows
+
+- `LEVANTAR.bat`: con doble clic instala Node.js (si falta) y las dependencias, y abre el atlas. Sin probar en Windows. Sin cambios visuales.
