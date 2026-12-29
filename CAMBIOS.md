@@ -110,3 +110,10 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 ## Versión 13 (29/12/2026): arranque en Windows
 
 - `LEVANTAR.bat`: con doble clic instala Node.js (si falta) y las dependencias, y abre el atlas. Sin probar en Windows. Sin cambios visuales.
+
+## Versión 15 (29/12/2026): portada holográfica
+
+- La portada pasa del estilo verde y dorado a panel de visualización holográfico: cuadrícula, cian, letra Orbitron, visor con esquinas de puntería. Los dominios no cambian.
+- Estilos en `src/holo.css`.
+
+![Portada holográfica](vista-v15-holograma.jpg)

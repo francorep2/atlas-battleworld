@@ -110,3 +110,8 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Cómo levantarlo (rama claude/levantar-windows)
 
 - PC del usuario con Windows: doble clic en `LEVANTAR.bat`. Desde la sesión en la nube no se pudo acceder a sus carpetas.
+
+### Versión 15 (rama claude/portada-holograma, la más nueva)
+
+- El usuario pidió que la portada deje el estilo Doom: "futurista tipo holograma, tipo panel de visualización".
+- Último paquete: atlas-battleworld-v15.zip (con LEVANTAR.bat). Sin publicar en el artifact y sin repo en GitHub.

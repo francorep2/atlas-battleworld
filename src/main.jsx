@@ -9,6 +9,7 @@ import './style.css'
 import Dominio from './Dominio.jsx'
 import mapa from './mapa.webp'
 import Globo from './Globo.jsx'
+import './holo.css'
 const ZONAS=[['1', 936, 294], ['2', 1019, 335], ['3', 368, 564], ['4', 477, 462], ['5', 477, 605], ['6', 505, 531], ['7', 602, 427], ['8', 564, 573], ['9', 628, 518], ['10', 716, 662], ['11', 624, 582], ['12', 741, 537], ['13', 835, 689], ['14', 836, 518], ['15', 834, 598], ['16', 772, 712], ['17', 730, 786], ['18', 869, 472], ['19', 944, 553], ['20', 891, 563], ['21', 909, 633], ['22', 982, 713], ['23', 808, 762], ['24', 845, 786], ['25', 937, 792], ['26', 1055, 765], ['27', 1214, 605], ['28', 1137, 702], ['29', 1100, 556], ['30', 1247, 487], ['31', 1379, 639], ['32', 1368, 484], ['33', 1451, 505], ['34', 1137, 492], ['35', 1239, 809], ['36', 1239, 721], ['37', 509, 836], ['38', 577, 909], ['39', 713, 909], ['40', 974, 894], ['41', 760, 843], ['3', 1529, 575], ['37', 1376, 810], ['38', 1252, 907], ['7', 568, 452], ['17', 765, 760], ['28', 1100, 748], ['18', 869, 510]]
 
 const fromHash=()=>{const m=location.hash.match(/^#dominio-(\d+)$/);return m&&D[m[1]-1]?+m[1]:null}
@@ -71,17 +72,17 @@ function App(){
     <input id="q" type="search" placeholder="Buscar dominio, barón o cómic" value={q} onChange={e=>setQ(e.target.value)} aria-label="Buscar"/>
    </div>
    <div className="views">{[['globo','3D'],['mapa','2D'],['tarjetas','Tarjetas']].map(([k,l])=><button key={k} aria-pressed={view===k} onClick={()=>setView(k)}>{l}</button>)}</div>
-   {view==='globo'&&<Globo pausa={!!sel} abrir={n=>{setDir(1);open(n)}} falla={()=>setView('mapa')} marcados={q?[...new Set(list.map(d=>parseInt(d.num)))]:[]}/>}
+   {view==='globo'&&<div className="visor"><Globo pausa={!!sel} abrir={n=>{setDir(1);open(n)}} falla={()=>setView('mapa')} marcados={q?[...new Set(list.map(d=>parseInt(d.num)))]:[]}/></div>}
    {view==='mapa'&&<>
     <div className="zoom"><button onClick={()=>setZoom(z=>Math.max(1,z-.5))} disabled={zoom===1} aria-label="Alejar">−</button><button onClick={()=>setZoom(z=>Math.min(4,z+.5))} disabled={zoom===4} aria-label="Acercar">+</button><span>Tocá un número para abrir el dominio.</span></div>
     <AnimatePresence>{manhattan&&<motion.div className="manhattan" initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}}><strong>20. Manhattan</strong>
      {D.filter(d=>d.num.startsWith('20')&&d.num.length===3).map(d=><button key={d.n} onClick={()=>{setManhattan(false);setDir(1);open(d.n)}}>{d.num} · {d.name}</button>)}</motion.div>}</AnimatePresence>
-    <motion.div className="mapwrap" initial={{opacity:.4,scale:.97}} animate={{opacity:1,scale:1}}>
-     <div className="map" style={{'--z':zoom}}>
+    <motion.div className="visor" initial={{opacity:.4,scale:.97}} animate={{opacity:1,scale:1}}>
+     <div className="mapwrap"><div className="map" style={{'--z':zoom}}>
       <img src={mapa} alt="Mapa de Battleworld con los 41 dominios numerados"/>
       {ZONAS.map(([num,x,y],i)=>{const d=D.find(v=>v.num===(num==='20'?'20b':num)),hit=q&&list.includes(d)
        return <motion.button key={i} className={`spot${hit?' hit':''}`} style={{left:`${(x-300)/12.72}%`,top:`${(y-262)/6.87}%`}} whileHover={{scale:1.3}} whileTap={{scale:.85}} onClick={()=>{if(num==='20')return setManhattan(m=>!m);setDir(1);open(d.n)}} aria-label={num==='20'?'20, Manhattan':`${d.num}, ${d.name}`} title={num==='20'?'Manhattan':d.name}/>})}
-     </div>
+     </div></div>
     </motion.div>
    </>}
    {view==='tarjetas'&&<motion.ul layout className="grid">
