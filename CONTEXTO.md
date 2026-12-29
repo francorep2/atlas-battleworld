@@ -29,7 +29,8 @@ Web **privada** sobre Battleworld (Secret Wars, Marvel, 2015): cada dominio con 
 6. Se quitó la barra de exposición gamma.
 7. Pedido actual: mejorar el diseño y generar el lote completo de imágenes con Gemini.
 8. 29/12/2026: rediseño de Greenland (versión 7: entrada, textos, mapa y cómics), rama local `claude/greenland-diseno`. Sin publicar en el artifact; falta el visto bueno.
-9. 29/12/2026: el documento de territorios quedó numerado 1–41 (20a–20d).
+9. 29/12/2026: versión 8, Greenland con imágenes buscadas en la web.
+10. 29/12/2026: el documento de territorios quedó numerado 1–41 (20a–20d).
 
 ## 4. Lo que pidió Franco, en sus palabras (resumido)
 
@@ -57,7 +58,7 @@ npm run build    # genera dist/index.html
 | `src/themes.js` | Colores, fuente, forma, entrada y lema de cada dominio |
 | `src/scenes.js`, `src/Scene.jsx` | Las 44 escenas en canvas |
 | `src/Greenland.jsx`, `src/greenland.css` | Experiencia inmersiva de Greenland (dominio 1) |
-| `src/g1/` | Imágenes que mandó Franco (hoy se ven en Greenland; reemplazar) |
+| `src/g1/` | Imágenes de Greenland sacadas de marvel.fandom.com |
 | `src/images.js` | Imágenes subidas por el usuario (IndexedDB) |
 | `src/mapa.webp` | Globo recortado del mapa |
 | `gemini/` | Notebook de Colab y `make_nb.py` con los prompts |
@@ -84,6 +85,7 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 
 ## 8. Pendientes
 
-- Franco todavía no quiere repo de GitHub: la rama es solo local. Cuando haya repo, subirla y abrir PR.
-- Clave de Gemini: falta cargarla a mano en claude.ai (entorno Default, Network secrets). El formulario seguro no acepta el header `x-goog-api-key`.
-- Después: generar solo las 3 imágenes de Greenland, integrarlas y esperar el visto bueno.
+- Las imágenes que manda Franco son solo referencia: buscarlas por cuenta propia (la API `marvel.fandom.com/api.php` funciona).
+- Rama local `claude/greenland-imagenes` (sale de `claude/greenland-diseno`). Sin repo todavía, sin PR.
+- Gemini: la clave que mandó Franco en un archivo funciona, pero está en plan gratuito (cupo 0 para imágenes). Falta activar facturación. No guardar la clave en el proyecto.
+- v8 sin publicar en el artifact: falta el visto bueno.

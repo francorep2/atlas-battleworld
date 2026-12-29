@@ -1,17 +1,24 @@
 import {useState,useEffect,useRef} from 'react'
 import {AnimatePresence,motion,useScroll,useTransform} from 'motion/react'
-import puno from './g1/puno.webp'
-import hulk from './g1/hulk.webp'
-import num2 from './g1/num2.webp'
-import pag1 from './g1/pag1.webp'
-import pag2 from './g1/pag2.webp'
 import mapa from './g1/mapa.webp'
+import c5 from './g1/c5.webp'
+import steve from './g1/steve.webp'
+import singh from './g1/singh.webp'
+import dino from './g1/dino.webp'
+import ancho from './g1/ancho.webp'
+import p1 from './g1/p1.webp'
+import p2 from './g1/p2.webp'
+import p3 from './g1/p3.webp'
+import p4 from './g1/p4.webp'
+import p5 from './g1/p5.webp'
+import interna from './g1/interna.webp'
 import './greenland.css'
 
-export const PORTADA=hulk
+// imágenes de marvel.fandom.com (arte © Marvel, uso privado)
+export const PORTADA=c5
 // posiciones medidas sobre el mapa (en % de ancho y alto)
 const ZONAS=[['Barrens of the Tribal Hulks',23,38,'El territorio de las tribus de Hulks. Los estandartes y las calaveras avisan: no sigas.'],['Fang Mountain',55,35.5,'La cordillera del colmillo cierra el paso al norte.'],['Mud Kingdom',27,58,'El reino del barro y su fortaleza sobre la roca.'],['Gamma Lake',85.5,54,'El lago gamma. Ni se te ocurra tomar agua.'],['Badlands',67,62.5,'Las tierras yermas, sin un lugar donde esconderte.'],['Port Banner',57,73,'El puerto de la costa.'],['She-Hulk Shore',80,73,'La costa de She-Hulk.'],['Sea of Monsters',53,91,'El mar de los monstruos. Por acá tampoco hay salida.']]
-const COMICS=[[puno,'Portada: Planet Hulk'],[num2,'Planet Hulk #2'],[pag1,'Página interior'],[pag2,'Página interior']]
+const COMICS=[[p1,'Planet Hulk #1'],[p2,'Planet Hulk #2'],[p3,'Planet Hulk #3'],[p4,'Planet Hulk #4'],[p5,'Planet Hulk #5'],[interna,'Portada interior del #1']]
 
 function Escena({img,foco='50% 30%',paso,titulo,texto,temblor,pista}){
  return <motion.section className="g1-escena" initial="fuera" whileInView="dentro" viewport={{amount:.45}}>
@@ -30,10 +37,10 @@ export default function Greenland({d,swipe,children}){
  useEffect(()=>{const t=setTimeout(()=>setEntrando(false),2800);return()=>clearTimeout(t)},[])
  return <motion.div className="g1" onPanEnd={swipe}>
   <motion.article ref={caja} className="g1-viaje">
-   <Escena pista img={hulk} paso="Llegada" titulo={d.name} texto={`Cruzaste la frontera. El aire es verde y el suelo tiembla. Acá manda el ${d.baron} y todos pueden volverse Hulks.`} temblor/>
-   <Escena img={puno} foco="50% 100%" paso="La amenaza" titulo="Algo cae sobre vos" texto="Levantás lo que tengas para cubrirte. En Greenland el golpe llega antes que el aviso." temblor/>
-   <Escena img={pag2} foco="50% 0%" paso="La compañía" titulo="No vas solo" texto="Steve Rogers cruza la selva junto a Devil Dinosaur. Es una misión casi suicida y vos vas detrás." temblor/>
-   <Escena img={pag1} foco="30% 0%" paso="Las ruinas" titulo="Humo y escombros" texto="Caminás entre restos de batalla. A lo lejos se recorta una fortaleza."/>
+   <Escena pista img={steve} foco="0% 0%" paso="Llegada" titulo={d.name} texto={`Cruzaste la frontera. Un Hulk armado te da la bienvenida. Acá manda el ${d.baron} y todos pueden volverse Hulks.`} temblor/>
+   <Escena img={singh} foco="45% 50%" paso="La amenaza" titulo="Se te vienen encima" texto="Hulks de todos los tamaños. En Greenland el golpe llega antes que el aviso." temblor/>
+   <Escena img={dino} foco="35% 0%" paso="La compañía" titulo="No vas solo" texto="Steve Rogers cruza la selva junto a Devil Dinosaur. Es una misión casi suicida y vos vas detrás." temblor/>
+   <Escena img={ancho} foco="78% 50%" paso="El horizonte" titulo="Lo que falta" texto="Bajo el cielo amarillo quedan las ruinas. Todavía hay mucho camino por delante."/>
    <section className="g1-pergamino">
     <h3>Orientate antes de seguir</h3>
     <p>Tocá un número o el nombre de una zona.</p>
@@ -59,7 +66,7 @@ export default function Greenland({d,swipe,children}){
   <motion.div className="g1-tinte" style={{opacity:tinte}}/>
   <div className="g1-brasas" aria-hidden="true">{Array.from({length:24},(_,n)=><i key={n} style={{left:`${(n*41)%100}%`,animationDelay:`${-n*.8}s`,animationDuration:`${7+n%6}s`,scale:String(.6+(n%3)*.4)}}/>)}</div>
   <AnimatePresence>{entrando&&<motion.button className="g1-portal" onClick={()=>setEntrando(false)} exit={{opacity:0,scale:1.6}} transition={{duration:.6}} aria-label="Entrar a Greenland">
-   <motion.span className="g1-caida" initial={{y:'-100%'}} animate={{y:0,x:[0,0,-16,12,-7,3,0]}} transition={{y:{duration:.6,ease:'easeIn'},x:{duration:1.1,delay:.1}}}><img src={puno} alt=""/></motion.span>
+<motion.span className="g1-caida" initial={{scale:2.6,opacity:0}} animate={{scale:1,opacity:1,x:[0,0,-16,12,-7,3,0]}} transition={{scale:{duration:.6,ease:'easeIn'},opacity:{duration:.3},x:{duration:1.1,delay:.1}}}><img src={c5} alt=""/></motion.span>
    <span className="g1-sombra"/>
    <motion.span className="g1-onda" initial={{scale:0,opacity:0}} animate={{scale:[0,9],opacity:[1,0]}} transition={{delay:.6,duration:.9,ease:'easeOut'}}/>
    <motion.span className="g1-destello" initial={{opacity:0}} animate={{opacity:[0,.85,0]}} transition={{delay:.58,duration:.45}}/>

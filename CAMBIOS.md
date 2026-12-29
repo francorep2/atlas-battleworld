@@ -64,3 +64,10 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 ![Recorrido](vista-greenland-v7.jpg)
 
 ![Entrada, mapa y visor](vista-greenland-v7-detalle.jpg)
+
+## Versión 8 (29/12/2026)
+
+- Se sacaron de Greenland las imágenes que mandó Franco (eran solo referencia).
+- Nuevas, buscadas en marvel.fandom.com (arte © Marvel, solo uso privado): portadas de Planet Hulk #1 a #5, viñetas y el mapa oficial.
+
+![Greenland con las imágenes nuevas](vista-greenland-v8.jpg)
