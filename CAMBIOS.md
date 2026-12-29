@@ -1,0 +1,55 @@
+# Atlas de Battleworld: cambios
+
+## Versión 1 (29/12/2026)
+
+- Mapa esquemático y vista de tarjetas, con buscador y filtros por ambiente.
+- Ficha de cada dominio con paisaje animado, flechas, teclado y deslizamiento en el celular.
+- Carga de imágenes propias, guardadas solo en el navegador.
+
+![Vistas en PC y celular](vista.png)
+
+## Stack
+React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx vite build`).
+
+## Versión 2 (29/12/2026)
+
+- El mapa ahora es la imagen de referencia original, con zonas clicables sobre cada número y las letras a-d de Manhattan.
+- Botones para acercar y alejar.
+
+![Mapa en PC y celular](vista-mapa.png)
+
+## Probar en tu computadora
+- Rápido: abrir `atlas-battleworld.html` con doble clic.
+- Para desarrollar (requiere Node.js): `npm install` y `npm run dev`; abrir la dirección que muestra (normalmente http://localhost:5173).
+
+## Versión 3 (29/12/2026)
+
+- El mapa muestra solo el planeta: sin lista lateral, recuadro de Manhattan ni títulos.
+- Al tocar el 20 se eligen sus cuatro partes (20a a 20d).
+
+![Mapa en celular](vista-mapa.png)
+
+## Versión 4 (29/12/2026)
+
+- Diseño nuevo con estética Latveria/Doom: castillo animado, hierro remachado, verde y oro.
+- Cada uno de los 44 dominios tiene escena animada, paleta, tipografía, paneles, transición y lema propios (`src/scenes.js` y `src/themes.js`).
+- Tipografías incluidas en el archivo, así funcionan sin internet.
+
+![Inicio, tarjetas y dos dominios](vista-diseno.png)
+
+![Dominios 1 a 20c](hoja1.png)
+
+![Dominios 20d a 41](hoja2.png)
+
+## Versión 5 (29/12/2026)
+
+- Greenland es el primer dominio inmersivo: entrada con impacto, escenas a pantalla completa con portadas y páginas, mapa con marcas, medidor de exposición gamma y brasas.
+- Código en `src/Greenland.jsx`, `src/greenland.css` e imágenes en `src/g1/`. Sirve de modelo para los demás.
+
+![Recorrido de Greenland](vista-greenland.png)
+
+## Versión 6 (29/12/2026)
+
+- Se sacó el medidor de exposición gamma.
+
+![Greenland sin la barra](vista-sin-barra.png)

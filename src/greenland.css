@@ -1,0 +1,35 @@
+.g1{flex:1;min-height:0;position:relative;overflow:hidden;background:#0b2213;--tinta:#3a2108;--perg:#ecd3a4}
+.g1 h3{font:400 clamp(1.7rem,7vw,3rem)/1.15 'Uncial Antiqua',serif}
+.detail .g1-viaje{height:100%;overflow:hidden auto;scroll-snap-type:y proximity;touch-action:pan-y}
+.g1-escena{position:relative;height:100%;min-height:460px;overflow:hidden;scroll-snap-align:start;display:flex;align-items:flex-end;justify-content:center}
+.g1-bruma,.g1-vista{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.g1-bruma{filter:blur(24px) brightness(.55);scale:1.2}
+@media (min-width:700px){.g1-vista{object-fit:contain}}
+.g1-escena::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#061a0c 75%)}
+.g1-relato{position:relative;z-index:1;max-width:620px;padding:20px 22px 34px;text-align:center;color:#f1ffe4;text-shadow:0 2px 8px #000}
+.g1-relato small{background:#a8ff3e;color:#0b2213;text-shadow:none;padding:2px 12px;font-weight:600}
+.g1-relato h3{color:#cfff8a;margin:8px 0}
+.g1-pergamino{scroll-snap-align:start;background:radial-gradient(#f8e7c0,var(--perg) 55%,#b88a4a);color:var(--tinta);padding:36px 14px;text-align:center;box-shadow:inset 0 0 70px #6a3f10aa}
+.g1-mapa{position:relative;max-width:620px;margin:16px auto 0}
+.g1-mapa img{display:block;width:100%;border:3px solid var(--tinta);box-shadow:0 14px 34px #0008}
+.g1-mapa button{position:absolute;width:30px;height:30px;translate:-50% -50%;border-radius:50%;border:3px solid #fff;background:#2f8a1f;animation:pulso 1.8s infinite}
+.g1-mapa button.on{background:#b3261a;scale:1.35}
+@keyframes pulso{0%{box-shadow:0 0 0 0 #7dff2acc}100%{box-shadow:0 0 0 16px #7dff2a00}}
+.g1-cartel{position:sticky;bottom:52px;z-index:2;max-width:520px;margin:12px auto 0;background:var(--tinta);color:#fbeac5;padding:12px 16px;border-radius:3px 18px}
+.g1-cartel b{display:block;font:400 1.15rem 'Uncial Antiqua',serif;color:#cfff8a}
+.g1-final{scroll-snap-align:start;padding:36px 16px 80px;max-width:800px;margin:auto;text-align:center}
+.g1-final h3{color:#cfff8a}
+.g1-tira{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 8px;touch-action:pan-x pan-y;margin-bottom:26px}
+.g1-tira button{flex:0 0 62%;max-width:240px;scroll-snap-align:center;background:var(--perg);color:var(--tinta);border:0;padding:8px 8px 6px;box-shadow:0 8px 20px #000a}
+.g1-tira img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+.g1-tira span{font-size:.8rem;font-weight:600}
+.g1-tinte{position:absolute;inset:0;pointer-events:none;background:radial-gradient(transparent 45%,#5dff1a);z-index:3}
+.g1-brasas{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.g1-brasas i{position:absolute;bottom:-12px;width:5px;height:5px;border-radius:50%;background:#d4ff8a;box-shadow:0 0 10px 3px #6dff1a;animation:brasa linear infinite}
+@keyframes brasa{to{transform:translate(50px,-90vh);opacity:0}}
+.g1-portal{position:absolute;inset:0;z-index:20;border:0;background:#061a0c;overflow:hidden;width:100%}
+.g1-portal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.g1-portal strong{position:absolute;left:18px;right:18px;bottom:14%;font:400 clamp(2rem,9vw,4rem)/1.15 'Uncial Antiqua',serif;color:#d8ff9a;text-shadow:0 4px 0 #173d0a,0 0 30px #000}
+.g1-visor{position:fixed;inset:0;z-index:30;background:#000e;display:flex;flex-direction:column}
+.g1-visor>div{flex:1;overflow:auto;display:flex}.g1-visor img{margin:auto;width:min(100%,900px);height:auto}
+.g1-visor .cerrar{align-self:flex-end;margin:10px;padding:8px 16px;background:var(--perg);color:var(--tinta);border:0}

@@ -1,0 +1,87 @@
+# Atlas de Battleworld: contexto completo para retomar
+
+Última actualización: 29/12/2026. Leé esto entero antes de tocar el código.
+
+## 1. Cómo trabajar con Franco
+
+- Responder en español (Argentina), corto: usa el celular.
+- Ante cualquier duda, no actuar: preguntar (más de una vez si hace falta).
+- En cada repo de GitHub, mantener un `.md` con contexto, historial y bitácora, y leerlo al abrirlo.
+- Cada cambio va en una rama propia con su pull request.
+- Cada cambio de frontend lleva una captura enlazada en un `.md`.
+
+## 2. Qué es el proyecto
+
+Web **privada** sobre Battleworld (Secret Wars, Marvel, 2015): cada dominio con su historia, barón y cómics. Tiene que ser muy dinámica, con animaciones suaves, funcionar en celular y PC, tener un toque de Doctor Doom y un estilo 100% propio por dominio.
+
+- Web publicada (artifact privado): https://claude.ai/artifact/1cHqHLvmuebTKpLwcPTPdc
+  - id `04ed67c2-9004-4a25-8de3-638d5f9ce9b3`, versión `1798516745-eef8`
+- Documento con territorios, barones y cómics: https://claude.ai/artifact/8kaEYQoRYw4N76DtRW5Cr4
+  - Parte de los datos se escribió de memoria; conviene verificarlos.
+
+## 3. Historial
+
+1. Lista de los 41 territorios, con historia, barón y cómics (documento).
+2. Web en React. Primero un mapa esquemático.
+3. Mapa 1:1 con la imagen que mandó Franco; después solo el globo, sin leyendas ni laterales.
+4. Rediseño completo: tema Latveria/Doom y 44 escenas propias dibujadas en canvas.
+5. Greenland como ejemplo de inmersión: entrada con impacto, escenas a pantalla completa y mapa interactivo.
+6. Se quitó la barra de exposición gamma.
+7. Pedido actual: mejorar el diseño y generar el lote completo de imágenes con Gemini.
+
+## 4. Lo que pidió Franco, en sus palabras (resumido)
+
+- "La idea es que al entrar al territorio se entienda y sienta que estás en ese territorio."
+- "Usemos Greenland de ejemplo para el estilo, usando portadas de cómics de fondo y usá Gemini para crear imágenes."
+- "Está mucho mejor pero todavía hay que darle un mejor diseño."
+- Las imágenes que mandó eran **referencia de estilo**, no para usarlas tal cual.
+- "Sacá la barra y agregá todo el lote completo para cada dominio."
+- "Quiero que uses Gemini", sin tener que cambiar de app.
+
+## 5. Estado técnico
+
+Stack: React 19, Vite 8, Motion 15, `vite-plugin-singlefile` (sale un solo HTML, con fuentes incluidas).
+
+```
+npm install
+npm run dev      # local
+npm run build    # genera dist/index.html
+```
+
+| Archivo | Qué hace |
+|---|---|
+| `src/data.js` | Los 44 dominios: nombre, barón, cómics, bioma, historia |
+| `src/main.jsx` | App: cabecera, búsqueda, filtros, mapa con zonas clickeables, vista de detalle |
+| `src/themes.js` | Colores, fuente, forma, entrada y lema de cada dominio |
+| `src/scenes.js`, `src/Scene.jsx` | Las 44 escenas en canvas |
+| `src/Greenland.jsx`, `src/greenland.css` | Experiencia inmersiva de Greenland (dominio 1) |
+| `src/g1/` | Imágenes que mandó Franco (hoy se ven en Greenland; reemplazar) |
+| `src/images.js` | Imágenes subidas por el usuario (IndexedDB) |
+| `src/mapa.webp` | Globo recortado del mapa |
+| `gemini/` | Notebook de Colab y `make_nb.py` con los prompts |
+| `CAMBIOS.md` | Versiones con capturas |
+
+Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 20b Marvel 616, 20c Marvel 1610 y 20d Monster Metropolis. Internamente son `n` 1 a 44. La ruta es `#dominio-N` con N interno.
+
+## 6. Probado y sin probar
+
+- Probado en navegador simulado (390 px y 1280 px): navegación, mapa, búsqueda, subida de imágenes y Greenland sin errores de página.
+- Sin probar: un celular real y el notebook contra la API de Gemini.
+- `index.html` todavía tiene un enlace a Google Fonts que sobra (las fuentes ya van incluidas).
+
+## 7. Próximo paso: imágenes con Gemini
+
+- La clave va como **secreto de red** del entorno de Claude Code: host `generativelanguage.googleapis.com`, header `x-goog-api-key`, sin prefijo. Nunca en el chat, el código ni el repo.
+- Modelo: `gemini-nano-banana-2.1` (verificar que siga vigente). La API de imágenes es paga.
+- Por dominio: `llegada` (9:16), `escena` (9:16) y `mapa` (3:4). Son 132 imágenes.
+- Prompts de los 44: variable `RAW` en `gemini/make_nb.py`. Ese script arma el notebook para Colab; para la sesión conviene un script aparte que use esos prompts y llame a la API sin poner la clave (la agrega el proxy).
+- Imágenes sin personajes, texto ni logos. Claude no genera ni dibuja personajes de Marvel.
+- **Empezar solo con Greenland**, integrarlo, mostrar captura y esperar el visto bueno.
+- Después: convertir `Greenland.jsx` en una plantilla por datos y aplicarla al resto.
+- Cuidar el peso: comprimir las imágenes (el artifact tiene límites de tamaño; con 132 quizá haya que servirlas como archivos aparte).
+
+## 8. Preguntas abiertas para Franco
+
+- ¿Qué habría que mejorar del diseño actual de Greenland? (Pidió mejorarlo sin detallar.)
+- ¿Subimos el proyecto a un repo de GitHub? ¿Con qué nombre?
+- ¿Unificar la numeración del documento a 1–41 (20a–d)?
