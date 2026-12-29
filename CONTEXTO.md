@@ -128,3 +128,9 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 - La PC del usuario no dejó conectar, así que Blender se instaló en la sesión en la nube.
 - La wiki dice que no había otras estrellas además del Sol; el fondo del globo todavía las muestra (sin decidir).
 - Último paquete: atlas-battleworld-v17.zip.
+
+## Repositorio (29/12/2026)
+
+- GitHub: francorep2/atlas-battleworld (privado). La rama `main` tiene la última versión; las ramas `claude/*` guardan cada cambio anterior.
+- De acá en adelante: cada cambio en una rama nueva con su pull request, y captura en CAMBIOS.md si toca la interfaz.
+- Para levantarlo: `LEVANTAR.bat` (Windows) o `npm ci && npx vite`.
