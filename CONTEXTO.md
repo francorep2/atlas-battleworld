@@ -45,7 +45,8 @@ Web **privada** sobre Battleworld (Secret Wars, Marvel, 2015): cada dominio con 
 
 1. Muy en resumen qué es, y su barón.
 2. Su historia en profundidad, narrada de corrido (sin partirla en bloques), fácil de leer.
-3. Cómics relacionados, con nombre y portada.
+3. Personajes y sus roles.
+4. Cómics relacionados, con nombre y portada.
 
 ## 5. Estado técnico
 
@@ -89,9 +90,12 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 - Después: convertir `Greenland.jsx` en una plantilla por datos y aplicarla al resto.
 - Cuidar el peso: comprimir las imágenes (el artifact tiene límites de tamaño; con 132 quizá haya que servirlas como archivos aparte).
 
-## 8. Pendientes
+## 8. Estado al 29/12/2026 (versión 11) y pendientes
 
-- Las imágenes que manda Franco son solo referencia: buscarlas por cuenta propia (la API `marvel.fandom.com/api.php` funciona).
-- Rama local `claude/greenland-imagenes` (sale de `claude/greenland-diseno`). Sin repo todavía, sin PR.
-- Gemini: la clave que mandó Franco en un archivo funciona, pero está en plan gratuito (cupo 0 para imágenes). Falta activar facturación. No guardar la clave en el proyecto.
-- v10 (rama `claude/greenland-relato`, incluye v9) sin publicar en el artifact: falta el visto bueno. Después, aplicar este orden a los demás dominios.
+- Plantilla única `src/Dominio.jsx` + `src/dominio.css`; datos en `src/relatos.txt` (R resumen, B barón, H historia, H! final, P personaje, C cómic, Z zona). `Greenland.jsx` ya no existe.
+- Imágenes en `public/img/<dominio>/` (fuente: marvel.fandom.com/api.php, arte © Marvel, solo uso privado).
+- Ramas locales, sin repo ni PR: `claude/todos-los-dominios` es la más nueva.
+- Sin publicar en el artifact: falta el visto bueno. Al publicar hay que subir `dist/index.html` y `dist/img/` (más de 256 archivos: en dos tandas).
+- Gemini sigue en plan gratuito (cupo 0 para imágenes). La clave no está en el proyecto.
+- A verificar: muchos finales no están contados porque la wiki solo tiene reseñas; final de Doomstadt y Strange escritos en parte de memoria; datos del documento original.
+- Sin probar en un celular real.

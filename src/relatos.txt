@@ -1,0 +1,657 @@
+@1
+P: Red King|Barón de Greenland; tiene su castillo en Mud Kingdom.
+P: Steve Rogers|Gladiador enviado a matar al Red King.
+P: Devil Dinosaur|Su compañero inseparable.
+P: Doc Green|El guía, un Hulk que razona y esconde un plan.
+P: Bucky|El amigo que Steve quiere rescatar.
+R: Una tierra salvaje, arrasada por la radiación gamma y llena de Hulks. Es el dominio más grande de Battleworld.
+B: El Red King, que manda desde su castillo en Mud Kingdom.
+H: Greenland no siempre fue así. Alguna vez fue un mundo en paz, hasta que A.I.M., una organización de científicos criminales, lo bombardeó entero con bombas gamma. Buena parte quedó convertida en un páramo, poblado por monstruos y por Hulks de todo tipo. Hoy es el dominio más grande de Battleworld, y el Red King es su barón: gobierna desde el Mud Kingdom, en guerra con las tribus Hulk.
+H: Lejos de ahí, en la arena de gladiadores de Doom, pelea Steve Rogers junto a Devil, su dinosaurio rojo. Steve busca a Bucky, su mejor amigo. Después de cometer crímenes en la arena, el propio dios emperador le encarga un trabajo: entrar a Greenland y matar al Red King, que según le dicen tiene prisionero a Bucky.
+I: dino|Devil Dinosaur en el Mud Kingdom
+H: Apenas cruzan la frontera los atacan insectos Hulk. Los salva Doc Green, un Hulk que, a diferencia del resto, puede pensar y hablar. Se ofrece a guiarlos, y Steve acepta.
+H: El camino casi los mata varias veces. Primero es una planta que se come Hulks. Después, una estampida de Hulks toro que los separa de Devil. Steve y Doc Green escapan por un río, terminan en el lago gamma y una criatura con tentáculos arrastra a Steve al fondo, hasta que Devil aparece y la mata de un mordisco.
+I: singh|Los Hulks de Greenland
+H: Perdieron el rumbo. Rodear Fang Mountain lleva tres días; cruzar las tierras de las tribus es más rápido y mucho peor. Steve elige el atajo. Allí encuentran un muro hecho con las calaveras de la guerra entre las tribus y el Mud Kingdom. Doc Green le dice que la radiación no inventa nada: solo saca lo que cada uno ya lleva adentro, y que a Steve le pasaría lo mismo, porque ya está haciendo el trabajo sucio de Doom. Steve le contesta que no: va a liberar a Bucky sin matar a nadie.
+H: Una tormenta los obliga a meterse en una cueva y las tribus los capturan. A Steve se lo llevan para venderlo como esclavo. Doc Green lo rescata y, ya frente al castillo del Red King, se le escapa un recuerdo de la infancia de Steve que un desconocido no podría saber.
+I: ancho|Devil Dinosaur bajo el cielo amarillo
+H!: Con Devil a su lado, Steve asalta el castillo. Le ofrece al Red King perdonarle la vida si suelta a Bucky. El rey se ríe: Doom le mintió. Bucky murió, y su cabeza fue enviada a Doomgard hace un mes. Lo único que queda es su brazo de metal, que el Red King guarda como trofeo. Después le propone unirse para derrocar a Doom. Steve lo mata.
+H!: Entonces llega Doc Green a felicitarlo. Todo era su plan: con el rey muerto, él ocupa el trono. Para demostrar que no es tan distinto de Steve, vuelve a su forma humana, y es otro Steve Rogers, uno que también perdió a Bucky y eligió la radiación gamma. Le dice que Bucky lo hacía débil. Steve responde que Bucky le daba el valor para hacer lo necesario, y lo mata.
+H!: Steve arroja la cabeza del Red King frente a las tribus y la batalla termina. Después, él y Devil dejan atrás el Mud Kingdom.
+Z: Barrens of the Tribal Hulks|23|38|El territorio de las tribus de Hulks. Los estandartes y las calaveras avisan: no sigas.
+Z: Fang Mountain|55|35.5|La cordillera del colmillo cierra el paso al norte.
+Z: Mud Kingdom|27|58|El reino del barro y su fortaleza sobre la roca.
+Z: Gamma Lake|85.5|54|El lago gamma. Ni se te ocurra tomar agua.
+Z: Badlands|67|62.5|Las tierras yermas, sin un lugar donde esconderte.
+Z: Port Banner|57|73|El puerto de la costa.
+Z: She-Hulk Shore|80|73|La costa de She-Hulk.
+Z: Sea of Monsters|53|91|El mar de los monstruos. Por acá tampoco hay salida.
+C: 1|El juramento|Steve Rogers, gladiador, acepta entrar a Greenland.
+C: 2|El camino|Junto a Devil Dinosaur y Doc Green se mete en la selva.
+C: 3|La tormenta|Toman un atajo peligroso hacia Mud Kingdom.
+C: 4|El reino|Llegan a la tierra del Red King.
+C: 5|La crónica|El cierre de la misión.
+@2
+P: El Maestro|Barón tirano, un Hulk viejo y brillante.
+P: Ruby Summers|Rebelde que lo lleva sin saberlo a su escondite.
+P: La Mole|Cabeza de la resistencia.
+P: Layla Miller|Aliada que sabe cómo entrar a la fortaleza.
+R: Un futuro devastado bajo el puño de un Hulk viejo, brillante y cruel.
+B: El Maestro manda con mano de hierro y destierra a los que le discuten.
+H: En Dystopia no queda mucho en pie. El Maestro, una versión anciana de Hulk que conserva toda la inteligencia de Banner, gobierna la ciudad y manda a Greenland a cualquiera que se le oponga. La única resistencia es un grupo de rebeldes que recoge a quienes él descarta, con la Mole a la cabeza.
+H: Ruby Summers, una de esas rebeldes, encuentra en los páramos a un viejo que dice ser Odín, despojado de sus poderes. Lo lleva al escondite bajo la ciudad. Un telépata intenta leerle la mente y descubre la verdad: es el propio Maestro, que venía vigilando a Ruby desde hacía tiempo.
+H: La pelea entre el barón y la Mole rompe el refugio y sube hasta las calles. Desde ahí los rebeldes pasan a la ofensiva: intentan infiltrar la fortaleza y salen a buscar el Destructor en Norseheim, donde los esperan un ejército de trols. Al final, el Maestro apunta a lo único que le falta conquistar: matar a un dios, Doom.
+C: 1|El infiltrado|Un falso Odín llega a la resistencia.
+C: 2|Batalla de monstruos|El Maestro contra la Mole.
+C: 3|Asalto a la fortaleza|Los rebeldes intentan entrar.
+C: 4|El Destructor|Viaje a Norseheim en busca de un arma.
+C: 5|¿Sos un dios?|El Maestro va por Doom.
+@3
+P: Apocalipsis|Barón y amo del mundo.
+P: Magneto|Líder de los X-Men rebeldes.
+P: Cypher|La clave para el arma contra el barón.
+P: Cyclops y Havok|Al mando de la fuerza de élite.
+P: Jean Grey|Humana protegida por Ángel.
+R: El mundo donde Apocalipsis ganó la guerra.
+B: En Sabah Nur, Apocalipsis, reina sin piedad: solo sobreviven los fuertes.
+H: La guerra terminó y la ganó Apocalipsis. Los pocos humanos que quedan vivos son esclavos y la rebelión mutante fue aplastada. Quedan los X-Men de Magneto, tratados como terroristas, que todavía creen que pueden derribar al barón.
+H: Para lograrlo necesitan encontrar a un mutante muy particular, Cypher, y con él liberar un arma capaz de matar a Apocalipsis, aunque tal vez también a todos los mutantes. La búsqueda los enfrenta con la fuerza de élite de Cyclops y Havok, mientras Ángel protege a una humana llamada Jean Grey.
+H: Todo termina girando alrededor de un virus. Cuando la plaga se libera, los mutantes empiezan a caer y la pregunta deja de ser solo quién vence a Apocalipsis, sino quién queda vivo para ocupar su lugar.
+C: 1|Palos y piedras|Los X-Men planean el golpe.
+C: 2|Destrucción mutua|La caza de Cypher.
+C: 3|Demasiado poco, demasiado tarde|Carrera por el virus.
+C: 4|Legados|La plaga queda suelta.
+C: 5|La cura|El desenlace de la rebelión.
+@5
+P: Tony Stark|Barón de Technopolis.
+P: Arno Stark|Su hermano y rival.
+P: James Rhodes|Investiga el crimen.
+P: Kiri Oshiro|Creadora de armaduras.
+P: Wilson Fisk|El Kingpin, jefe del bajo mundo.
+R: Una ciudad brillante donde nadie puede vivir sin armadura.
+B: Tony Stark gobierna la ciudad que levantó junto a su hermano Arno, su rival.
+H: Technopolis parece una utopía de ciencia y maravillas, construida por dos hermanos geniales: Tony y Arno Stark. Tiene un detalle: una enfermedad obliga a todos a usar armadura para moverse y respirar. La armadura es vida, y quien controla la armadura controla la ciudad.
+H: Un héroe aparece asesinado, el Spyder-Man de estas calles. Tony, como barón, tiene que encontrar al culpable, y deja la investigación en manos de su Thor, un James Rhodes blindado. Las pistas apuntan a algo más grande, con Wilson Fisk moviéndose por debajo y Arno jugando su propio juego.
+H: El choque entre los hermanos se vuelve inevitable y roza la guerra civil. En el camino salen a la luz el origen del virus que enfermó a todos y un secreto de la familia Stark, por el que uno de los dos tendrá que pagar.
+C: 1|¡Basta de Spyder-Man!|Un crimen sacude la ciudad.
+C: 2|El corazón delator|¿Quién es Iron Hand?
+C: 3|Noche de pelea|Rhodey sigue la pista.
+C: 4|Toma hostil|Arno contra Tony.
+C: 5|La guerra de las armaduras|El precio del secreto.
+@6
+P: Steve Rogers|El sheriff de Timely.
+P: Wilson Fisk|El alcalde corrupto.
+P: Red Wolf|Enemigo de la represa y futuro sheriff.
+P: Tony Stark|Inventor hundido en la bebida.
+P: Ben Urich|El periodista.
+P: Bullseye|Matón contratado.
+R: El Lejano Oeste de Marvel: un pueblo, un sheriff y un alcalde corrupto.
+B: La wiki no registra un barón; en el pueblo de Timely manda el alcalde Fisk.
+H: En Timely todo pasa por Wilson Fisk, el alcalde, y por la represa que mandó construir. Cuando Red Wolf intenta volarla, los hombres de Fisk quieren lincharlo. El sheriff Steve Rogers se interpone, lo salva de la soga y lo lleva a la cárcel, ganándose al hombre más poderoso del lugar como enemigo.
+H: Desde el gobierno de la región le mandan a Fisk refuerzos de la peor clase: Bullseye, Elektra, Grizzly y Otto Octavius. Rogers, ayudado por un inventor borracho llamado Tony Stark y por Red Wolf, empieza a descubrir qué se esconde detrás del agua que no llega.
+H!: Rogers derrota a parte de los matones y anima al pueblo a levantarse, pero Bullseye lo mata a tiros. El periodista Ben Urich cuenta la verdad, aunque le alteran la nota. Natasha y Bruce vuelan la represa con bombas gamma, Stark vuelve a ponerse una armadura y Red Wolf vence a Fisk y le clava la estrella de sheriff de Rogers. Red Wolf termina siendo el nuevo sheriff de Timely.
+C: 1|Tiranía en Timely|El sheriff frena un linchamiento.
+C: 2|La verdad|El pueblo empieza a despertar.
+C: 3|La nota de Urich|Contar lo que pasó.
+C: 4|La represa|El ajuste de cuentas.
+@7
+P: Spider-Queen|Baronesa que controla la ciudad.
+P: Flash Thompson|Agente Venom, motor de la resistencia.
+P: Spider-Woman|Resistente.
+P: Peter Parker|Vuelve y pasa el mando.
+P: Visión|Parte de la resistencia.
+R: Manhattan entera convertida en gente araña al servicio de una reina.
+B: La Spider-Queen domina la ciudad con un virus.
+H: Un virus araña arrasó Manhattan antes de que hubiera cura. Infectó a casi todos, superhéroes incluidos, y la Spider-Queen los controla. Spider-Man parece haber muerto en la última batalla y solo queda una resistencia chiquita, con Agente Venom, Visión y Spider-Woman.
+H: Venom encuentra una salida mirando a Werewolf by Night: cuando se transforma en lobo, recupera su voluntad. Mutando a los héroes capturados empieza a liberarlos uno por uno. El Capitán América queda convertido en hombre lobo, Iron Man vuelve pero cada vez más inestable por la fórmula del Duende, y Peter Parker reaparece y le pide a Flash que lidere.
+H!: La batalla final se juega con dinosaurios resucitados por Stegron. Venom se lanza contra la reina y Flash le ruega al simbionte que la detenga aunque los mate a los dos. La reina cae y los dinosaurios la rematan. Flash muere sin el simbionte, pero en paz: toda la gente araña recupera su libertad.
+C: 1|Estados alterados|La resistencia busca una cura.
+C: 2|Querías evolución|Los héroes empiezan a volver.
+C: 3|El Duende de armadura brillante|La reina contraataca.
+C: 4|Diseño inteligente|Flash toma el mando.
+C: 5|El gran final|Todo contra la reina.
+@8
+P: Peter Parker|Padre que esconde que es Spider-Man.
+P: Mary Jane|Su compañera.
+P: Annie Parker|Su hija, con poderes propios.
+P: Regent|El tirano que absorbe poderes.
+P: Venom|La amenaza que lo cambia todo.
+R: Un mundo donde un tirano eliminó a casi todos los héroes.
+B: El Regent, Augustus Roman, absorbe el poder de los demás.
+H: En Regency los héroes aparecen muertos o desaparecen, sobre todo los que no tienen poderes. Los Vengadores sospechan de Augustus Roman, un empresario. En medio de una fuga masiva de la cárcel, Peter Parker corre a su casa y encuentra a Venom con Mary Jane y su hija Annie. Pelea con toda su furia para salvarlas.
+H: A partir de ahí la familia vive escondida. Peter y Mary Jane hacen lo que pueden para llegar a fin de mes, ocultando quién es él y lo que la nena ya puede hacer. Pero el Regent sigue buscando a cualquiera que tenga poderes, y hay límites que Peter creía que nunca iba a cruzar.
+H: Llega el momento en que esconderse no alcanza. Para proteger a los suyos, Peter va a pelear contra el Regent, casi un dios a esa altura. Y su hija no está dispuesta a quedarse mirando: la pelea final es de los Parker, juntos.
+C: 1|No podemos tener cosas lindas|Empiezan las desapariciones.
+C: 2|Porque lo decimos nosotros|Vivir escondidos.
+C: 3|Reunión de familia|Líneas que no se cruzan.
+C: 4|Papá se tiene que ir|Peter sale a pelear.
+C: 5|Siempre voy a estar para vos|Los Parker contra el Regent.
+@9
+P: Angela|Cazadora de brujas.
+P: Serah|Su compañera.
+P: El rey James|El blanco inesperado.
+P: La Encantadora|Detrás de los pactos oscuros.
+R: Los héroes Marvel en la Inglaterra del siglo XVII, entre brujas y conjuras.
+B: En los papeles reina el rey; en las sombras, la magia.
+H: Angela y Serah son cazadoras de brujas. Se plantan en el castillo de Windsor porque ya casi no quedan presas y vienen por la última: el propio rey James, que resulta tener garras de hueso. Angela lo atraviesa con su lanza y lo ahoga en el Támesis.
+H: Después van por los faustianos, los que pactaron con fuerzas oscuras, y en una taberna de Londres cae el primero. Detrás de esos pactos está la Encantadora. En el camino se cruzan con una troupe de actores ambulantes que se parece demasiado a los Guardianes de la Galaxia.
+H: La profecía de la Encantadora las empuja hasta la costa, mientras se abren las puertas del reino de las hadas y los muertos caminan. Angela termina persiguiendo, en una Cacería Salvaje, el alma de la propia Serah.
+C: 1|Algo perverso se acerca|La caza llega al rey.
+C: 2|Todo el mundo es un escenario|Actores y bandidos.
+C: 3|Corazones y cabezas|La profecía aprieta.
+C: 4|Una villanía excelente|La Cacería Salvaje.
+@10
+P: Arkon|Guerrero perdido que quiere volver a casa.
+P: Warbow|Guerrero de cristal, su compañero de celda.
+P: Morgan Le Fay|La hechicera que invade Polemachus.
+P: Skull|Fugitivo de nuestro mundo.
+R: Una isla flotante de fantasía donde va a parar todo lo perdido.
+B: Morgan Le Fay quiere quedarse con todo, incluidos los reinos ajenos.
+H: Arkon el Magnífico lleva años recorriendo Weirdworld para volver a su ciudad, Polemachus. Cuando por fin llega al borde, descubre que la tierra flota en el vacío. Está a punto de tirarse cuando pasa un dragón que huye de unos ogros. Arkon lo libera y sale volando.
+H: La esperanza dura poco: unos monos submarinos pescan al dragón con caña y arrastran a los dos al fondo del mar. Preso, Arkon comparte celda con un guerrero de cristal. Después lo esperan Skull, un fugitivo de nuestro mundo que se vuelve loco ahí dentro, y el pantano de los hombres-cosa.
+H: Mientras tanto Morgan Le Fay marcha con hombres de lava y ogros armados hacia Polemachus. Arkon, que solo quería irse, termina reuniendo aliados y peleando una última guerra para salvar su hogar.
+C: 1|Donde van las cosas perdidas|Arkon llega al borde del mundo.
+C: 2|Fuga de Apelandia|Prisionero bajo el mar.
+C: 3|Llega el Asesino|Aparece Skull.
+C: 4|La reina de los hombres-cosa|El pantano.
+C: 5|La guerra de lo raro|Batalla por Polemachus.
+@11
+P: Shang-Chi|El hijo caído que vuelve a pelear.
+P: Zheng Zu|Emperador y padre de Shang-Chi.
+P: Red Sai (Elektra)|Al frente de la Mano Roja.
+P: Lord Tuan|Maestro de la escuela del Puño de Hierro.
+R: Una ciudad mística donde todos pertenecen a una escuela de artes marciales.
+B: El emperador Zheng Zu lleva más de cien años en el trono.
+H: En K'un-Lun cada trece años se celebra el torneo de las Trece Cámaras, donde pelean las escuelas, y el campeón gobierna hasta el siguiente. Quien no pertenece a ninguna es un paria. Zheng Zu lo viene ganando desde hace un siglo.
+H: Su hijo, Shang-Chi, cayó en desgracia. Lo encontramos borracho, contándole la historia de la ciudad a un perro callejero, hasta que la guardia del emperador lo quiere sacar y termina peleando contra ellos con ayuda de los marginados.
+H: Poco a poco Shang-Chi vuelve a ponerse de pie, reúne aliados y conocemos a las escuelas: la Mano Roja, obediente al emperador, y la del Puño de Hierro, la primera en enseñar sus técnicas. Todo conduce al torneo y al duelo del hijo contra el padre.
+C: 1|El maestro borracho|Shang-Chi toca fondo.
+C: 2|El hijo del maestro|La Mano Roja.
+C: 3|Todos maestros|Las escuelas y su pasado.
+C: 4|Maestro y aprendiz|Hacia el duelo.
+@12
+P: Hyperion|Barón de Utopolis.
+P: Nighthawk|Su socio y rival.
+P: Warrior Woman|Miembro del Squadron Sinister.
+P: Los héroes de Nutopia|Los próximos en la mira.
+R: Un reino impecable gobernado por villanos con cara de héroes.
+B: Hyperion, líder del Squadron Sinister.
+H: El Squadron Sinister es la versión siniestra del Squadron Supreme. Para anexar una provincia vecina, masacra a sus dobles heroicos y deja vivo a uno solo, para usarlo como gobernante títere. Así crece Utopolis: conquistando.
+H: Al lado queda Nutopia, donde unos pocos con poderes entienden que serán los próximos y piden ayuda. Mientras tanto, el Squadron pelea con los Cuatro Terribles por el control de otro dominio y deja un tendal.
+H: El problema más grande está adentro. Hyperion y Nighthawk no se soportan y Battleworld no es lo bastante grande para los dos. Entre ladrones no hay honor, y la guerra con Nutopia se cruza con una traición en la que solo uno puede salir caminando.
+C: 1|No hay honor entre ladrones|La anexión.
+C: 2|La guerra de los guerreros|Contra los Cuatro Terribles.
+C: 3|Destrucción universal|Nutopia resiste.
+C: 4|Cae la noche|Hyperion contra Nighthawk.
+@14
+P: Thorlief|Detective a cargo del caso.
+P: Ray|Su compañero.
+P: Rey Thor|El legislador que los vigila.
+P: Loki|Informante y sospechoso.
+P: Rune Thor|Agente corrupto.
+R: La ciudadela de los Thors, la policía de Doom.
+B: Responden a Doom; los coordina un Thor legislador, el Rey Thor.
+H: En Battleworld la ley tiene martillo. Muchos Thors distintos forman un cuerpo policial y Doomgard es su comisaría. Thorlief y Ray son detectives de homicidios y tienen un caso feo: cinco mujeres muertas en una semana, en distintos dominios. La última, en Weirdworld.
+H: El análisis confirma algo inquietante: las cinco son versiones de la misma mujer, Jane Foster. Si el caso no se resuelve rápido va a llamar la atención de Strange y de Doom, y los detectives pueden perder el martillo. Ray sigue una pista por su cuenta, a través de un informante llamado Loki, y lo matan.
+H!: Thorlief, fuera de sí, acusa a Loki. Pero el verdadero asesino es Rune Thor, un agente corrupto que viene matando a distintas Jane Foster y Donald Blake, y que planea eliminar a Loki y hacerlo pasar por suicidio para cerrar el caso.
+C: 1|Cinco mujeres|Empieza la investigación.
+C: 2|Los asesinatos de Jane Foster|Un Thor expulsado.
+C: 3|La sala del trueno|Loki en el interrogatorio.
+C: 4|Exceso de trueno|La verdad sobre el asesino.
+@15
+P: Faiza Hussain|Captain Britain, dueña de Excalibur.
+P: Boss Cage|La ley en Mondo City.
+P: Maria Hill|Jefa en Mondo City.
+P: Los Mighty Defenders|La oposición a la anexión.
+R: Un reino artúrico donde Faiza Hussain empuña Excalibur.
+B: Brian Braddock, después de su hermano James.
+H: Faiza Hussain es la Captain Britain de Higher Avalon. Del otro lado está Mondo City, una ciudad futurista y autoritaria donde la ley es el juez Boss Cage y donde todo se resuelve a los golpes.
+H: Cuando Mondo City se anexa la vecina Yinsen City, construida sobre el sueño de paz universal de Ho Yinsen, alguien tiene que defenderla. Aparecen los Mighty Defenders, y Faiza termina metida en la pelea.
+H: Ella acaba enfrentando a Boss Cage desde adentro de una celda, mientras la ciudad saca su arma más grande, una topadora gigante llamada War Machine. La pregunta es si cuando el sistema termine con los Defensores va a quedar algo de ellos para arrestar.
+C: 1|Una tierra con un muro alrededor|La anexión de Yinsen City.
+C: 2|Fe en mis semejantes|Faiza contra Boss Cage.
+@16
+P: Gwen Stacy|Spider-Woman, corazón del grupo.
+P: Peter Parker|Sin poderes y perseguido.
+P: Spider-Ham|El cerdo araña.
+P: Billy Braddock y Pavitr Prabhakar|Otros Web Warriors.
+P: Norman Osborn|Barón con planes propios.
+R: La ciudad donde se juntan arañas de distintas realidades.
+B: Norman Osborn mira todo desde la torre Oscorp.
+H: En Arachnia hay personas con poderes de araña que no recuerdan de dónde vienen. Spider-Woman, que es Gwen Stacy, atrapa criminales y se va cruzando con otras: Spider-Girl, un Spider-Man británico llamado Billy Braddock, Pavitr Prabhakar y hasta un cerdo, Spider-Ham.
+H: Comparando historias descubren que los une algo, la Red, y que no están locos por sentir que les falta un mundo entero. Norman Osborn los invita a su torre: dice que los confundió con delincuentes y quiere ser su aliado. Los Seis Siniestros trabajan para él.
+H: Las intenciones de Osborn son otras: usar ese vínculo para construir un poder capaz de amenazar al propio Doom. Gwen encuentra a un Peter Parker sin poderes, perseguido por Venom, y los Web Warriors tienen que decidir de qué lado están.
+C: 1|Los primeros encuentros|Las arañas se cruzan.
+C: 2|La Red|Comparten sus historias.
+C: 3|La invitación de Osborn|Los Seis Siniestros.
+C: 4|Sin poderes|Gwen y Peter huyen.
+C: 5|La piedra angular|El plan contra Doom.
+@17
+P: Los pequeños Vengadores|Un bando del patio.
+P: Los pequeños X-Men|El otro bando.
+P: Los Guardianes de la Galaxia|Las visitas que complican todo.
+R: El barrio donde héroes y villanos son chicos.
+B: No hay barón registrado: acá manda el recreo.
+H: En Marville todos son chiquitos, pero igual de tercos. Los pequeños Vengadores y los pequeños X-Men conviven en el mismo barrio y eso solo puede terminar de una manera: a ver qué banda es la mejor.
+H: Hay quemados con superpoderes, escondites con alta tecnología y chistes malos. Cíclope, Ojo de Halcón, Viuda Negra y Wolverine aparecen en versión miniatura, dibujados por Skottie Young.
+H: Cuando parece que la guerra del patio tiene dos bandos, caen de visita los Guardianes de la Galaxia y la pelea pasa a ser de tres. Es el rincón más liviano de todo Battleworld.
+C: 1|A las manos|Empieza la pelea.
+C: 2|Quemados|Escondites y desafíos.
+C: 3|Los vecinos nuevos|Quién es más duro.
+C: 4|Tres bandos|Llegan los Guardianes.
+@19
+P: Doctor Doom|Dios emperador y creador del mundo.
+P: Stephen Strange|Su sheriff.
+P: Valeria|A cargo de la ciencia.
+P: Reed Richards|El sobreviviente que lo desafía.
+P: El Hombre Molécula|El secreto de su poder.
+P: Los Thors|La policía.
+R: La capital de Battleworld y el trono del dios emperador.
+B: Victor Von Doom, que creó este mundo y lo gobierna.
+H: El multiverso se está terminando. Los universos chocan de a dos y el último choque enfrenta a la Tierra 616 con la Ultimate. Mientras los héroes pelean, Reed Richards prepara una balsa salvavidas para un puñado de personas. Antes, Doom se había plantado frente a los Beyonders, los responsables de la destrucción.
+H: Doom les quitó el poder y con los restos del multiverso armó Battleworld. Desde Doomstadt reina como dios, con Stephen Strange de sheriff, Valeria a cargo de la ciencia y los Thors como policía. Nadie recuerda el mundo de antes. Hasta que se abre la balsa y aparecen sobrevivientes que sí lo recuerdan.
+H: Strange sabe quiénes son y muere por protegerlos. Doom manda buscarlos por todos los dominios, mientras guarda abajo de su jardín el secreto de su poder: el Hombre Molécula.
+H!: Los sobrevivientes juntan fuerzas, los dominios se rebelan y Reed Richards llega hasta Doom. Termina ganándole la disputa por ese poder y el multiverso vuelve a nacer.
+C: 1|El fin de los tiempos|La última incursión.
+C: 2|El mesías Doom|Cómo se creó el mundo.
+C: 3|El ojo de Doom|Strange y su señor.
+C: 4|Ángeles y demonios|Los sobrevivientes.
+C: 5|Owen Reece murió por nuestros pecados|El secreto de Doom.
+@18
+P: Doctor Strange|Sheriff de Doom y guardián de secretos.
+P: Doom|Su señor.
+P: Los sobrevivientes|Los que Strange decide esconder.
+IMG: 19
+R: El refugio del Doctor Strange, el hombre que más sabe de Battleworld.
+B: El sheriff Strange, mano derecha de Doom.
+H: Stephen Strange estaba con Doom cuando enfrentaron a los Beyonders. Vio cómo nació este mundo y es de los pocos que recuerdan el anterior. Ahora es el sheriff: manda sobre los Thors y cada semana le rinde cuentas al emperador.
+H: En el Ojo de Agamotto guarda lo que no puede mostrar. Cuando aparece la balsa con sobrevivientes del viejo universo, tiene que elegir entre su señor y ellos, y los esconde.
+H!: Strange muere enfrentando las consecuencias de esa elección, y Doom lo despide en Doomstadt ocultando cómo pasó.
+C: 1|El fin de los tiempos|Antes de Battleworld.
+C: 2|El mesías Doom|El mundo nuevo.
+C: 3|El ojo de Doom|El informe del sheriff.
+C: 4|Ángeles y demonios|La verdad de Strange.
+C: 5|Owen Reece murió por nuestros pecados|Después del sheriff.
+@20a
+P: Medusa|Regente encargada de aplastar la rebelión.
+P: Black Bolt|Dueño de la Sala Silenciosa y jefe secreto.
+P: Kamala Khan|Agente infiltrada.
+P: La Voz No Escuchada|El grupo rebelde.
+R: La ciudad de los Inhumanos, sobre Manhattan, donde se conspira.
+B: La reina Medusa, y después Black Bolt.
+H: En Battleworld los sobrevivientes tienen la memoria manipulada: no recuerdan sus vidas anteriores. Un grupo rebelde, La Voz No Escuchada, fabricó un suero que devuelve los recuerdos y lo reparte a escondidas. Cuando caen los Thors, uno de ellos se entrega para que escapen los demás.
+H: Medusa, regente de Manhattan, recibe la orden de aplastar la rebelión, y fallar no es opción. Manda a sus agentes a la Sala Silenciosa, el local de Black Bolt, que sabe perfectamente que lo espían. Una de las agentes es Kamala Khan. Bajo el piso se negocia cambiar medicinas por soldados para destruir New Attilan.
+H!: Medusa descubre que el jefe de la resistencia es Black Bolt, lo captura y lo somete al mismo interrogatorio que ya mató a otros. Pero algo en él la frena. Los dos terminan entendiéndose y, con la reina de su lado, la resistencia tiene por fin una oportunidad.
+C: 1|La voz no escuchada|Nace la rebelión.
+C: 2|La sala silenciosa|Espías en lo de Black Bolt.
+C: 3|Susurros de desafío|Medusa lo captura.
+C: 4|El horror silencioso|El interrogatorio.
+C: 5|La luz que se apaga|Medusa decide.
+@20b
+P: Kamala Khan|Ms. Marvel.
+P: Carol Danvers|Su heroína y compañera.
+P: Bruno|Su mejor amigo.
+P: Kamran|El viejo amor convertido en enemigo.
+R: Lo que queda del Manhattan clásico en sus últimos días.
+B: No aplica: es el viejo mundo, antes de Battleworld.
+H: Antes de Battleworld hubo un final, y estas son las historias de quienes lo vivieron. Kamala Khan, Ms. Marvel, ve otra Tierra venirse encima del cielo de Nueva York y entiende que no hay villano al que pegarle para frenarlo.
+H: Igual se pone el traje. Se junta con Carol Danvers, su heroína favorita, para rescatar a su hermano, e intenta que Jersey City no se hunda en el pánico. También tiene que vérselas con un viejo amor que resultó ser un villano.
+H: La pregunta de esos últimos días es simple: cuando el mundo se termina, ¿seguís peleando? ¿Y con quién querés pasar el final?
+C: 16|Últimos días, parte 1|El mundo se acaba.
+C: 17|Últimos días, parte 2|Carol y Kamala.
+C: 18|Últimos días, parte 3|Rescatar a su hermano.
+C: 19|Últimos días, parte 4|Dónde pasar el final.
+@20c
+P: Miles Morales|Spider-Man del universo Ultimate.
+P: Tony Stark|Hay dos, uno por cada mundo.
+P: Peter Parker|El del otro lado.
+P: Doc Green|Hulk metido en el conflicto.
+R: La Nueva York del universo Ultimate, pegada a la del 616.
+B: No aplica: dos mundos comparten la misma ciudad.
+H: El universo Ultimate, con su propio Spider-Man, Miles Morales, llega a su final. Cuando el mundo se rehace, parte de su Nueva York queda unida con la de la Tierra 616, sin que casi nadie entienda cómo.
+H: De golpe hay dos Tony Stark, dos Ojo de Halcón, dos Hulk. La grieta entre las dos mitades se agranda y los héroes de cada lado desconfían del otro. Dos territorios no pueden ocupar el mismo lugar para siempre.
+H: La tensión estalla en una batalla entre los dos universos, con Miles en el medio buscando qué está pasando en realidad. Es la despedida de quince años de cómics Ultimate.
+C: 1|El fin se acerca|Miles y los suyos.
+C: 2|La cuenta regresiva|¿Quién sobrevive?
+C: 3|Dos mundos|El choque.
+C: 4|¿De qué lado estás?|Tony contra Tony.
+C: 5|Adiós, Ultimate|El cierre.
+@20d
+P: Shiklah|Reina de la ciudad de monstruos.
+P: Drácula|Su enemigo.
+P: Howling Commandos|Su escuadrón.
+P: Deadpool|Fantasma que la acompaña.
+R: Una ciudad de monstruos bajo las calles de Manhattan.
+B: La reina es Shiklah; Drácula quiere sacársela.
+H: Debajo de Manhattan hay otra ciudad, habitada por criaturas de la noche. La gobierna Shiklah, que en el mundo anterior fue la esposa de Deadpool. Ella manda ahora sobre los Howling Commandos: Werewolf by Night, el monstruo de Frankenstein, la Momia, el Hombre Cosa y el centauro Marcus.
+H: Drácula mató a sus hermanos y ella quiere venganza. El problema es cómo se mata al rey de los no muertos. La búsqueda la lleva hasta Weirdworld, donde hay que abrirse paso en el templo de la mantícora.
+H: Todo desemboca en una batalla entre Shiklah y Drácula por la ciudad. Y dando vueltas está el fantasma de Deadpool, que la acompaña desde el principio.
+C: 1|La reina indiscutida|Shiklah y su equipo.
+C: 2|Venganza|A través de los no muertos.
+C: 3|El templo|Viaje a Weirdworld.
+C: 4|La batalla final|Contra Drácula.
+@21
+P: Michael Korvac|Barón de Forest Hills.
+P: Carina|Su esposa, tocada por la locura.
+P: Simon Williams|Wonder Man, el barón rival.
+P: Guardianes|La policía de Korvac.
+R: Un futuro lejano sacudido por una plaga de locura.
+B: Michael Korvac gobierna su dominio; Wonder Man, el vecino.
+H: Los Guardianes del futuro protegen Forest Hills, el dominio de Lord Michael Korvac. Los mandan a un trabajo chico: un hombre que murmura sobre estrellas que desaparecen. De golpe se convierte en una Abominación y tienen que matarlo.
+H: No es un caso aislado. La locura se contagia, justo cuando Korvac prepara una cumbre de paz con su rival, Simon Williams, el Wonder Man. Entonces le pasa a Carina, la esposa de Korvac, que empieza a hablar de las estrellas y se transforma.
+H: Con el reino desbordado y el riesgo de que Doom se entere, Williams decide avanzar y lanza a sus Vengadores para tomar el poder. Entre los dos ejércitos quedan los Guardianes, buscando el origen de la locura.
+C: 1|Estrellas que desaparecen|El primer caso.
+C: 2|La cumbre|La locura llega a la corte.
+C: 3|Forest Hills|Starhawk busca el origen.
+C: 4|El golpe|Wonder Man ataca.
+@22
+P: Tony Stark|Presidente del Hierro.
+P: Steve Rogers|General del Azul.
+P: Peter Parker|Va en misión al otro lado.
+P: She-Hulk|Infiltrada.
+P: Tormenta|Acusa a Stark.
+R: Un país partido en dos por una guerra civil que nunca terminó.
+B: Tony Stark preside el Hierro; el Capitán América comanda el Azul.
+H: Todo empezó en Stamford, con una explosión que mató a cientos. La discusión por registrar a los superhéroes los separó en dos bandos. Acá la guerra no terminó: en la prisión de la Zona Negativa, Black Panther descubrió que se había activado una autodestrucción y la tragedia rompió cualquier chance de paz.
+H: Seis años después, Estados Unidos está dividido entre el Hierro, leal a Iron Man, y el Azul, del general Rogers. El asesinato de Miriam Sharpe reaviva todo. Tormenta, viuda de Black Panther, acusa a Stark de cobarde.
+H: Peter Parker cruza a territorio enemigo en una misión casi suicida y She-Hulk se infiltra para averiguar por qué la guerra sigue. Stark termina cara a cara con su verdadero enemigo y Rogers lanza la ofensiva para ganar de una vez.
+C: 1|La guerra sigue|Dos países en uno.
+C: 2|El francotirador|Un asesinato reaviva todo.
+C: 3|Misión al Hierro|Spider-Man y She-Hulk.
+C: 4|El verdadero enemigo|Rogers moviliza.
+C: 5|La última batalla|Se define la Zona de Guerra.
+@23
+P: Howard|Detective, el único humano.
+P: Cat Lady|Jefa que le pone plazo.
+P: Curt Connors|El cantinero.
+P: Mouse Murdock|El contacto.
+R: La ciudad de Howard, donde casi todos son animales.
+B: No hay barón registrado; la mafia tiene dueña: Cat Lady.
+H: En New Quack City hay un detective privado que es el único humano que se conoce: Howard. Debe plata a los ladrones de Vulture y se lo cuenta todo al cantinero Curt Connors en su bar.
+H: Cat Lady lo contrató para encontrar a un soplón dentro de su organización, pero alguien lo mató antes de que Howard llegara. Ahora tiene doce horas para hallar al asesino o el muerto va a ser él.
+H: Para resolverlo recurre a Mouse Murdock. Es un policial negro, con persianas, lluvia y chistes, donde el chiste mayor es que acá el raro es el humano.
+C: 1|Howard el humano|Doce horas para resolver un crimen.
+@24
+P: Karl Kaufmann|Phantom Eagle, piloto.
+P: Clemmie Franklin-Cox|Su pasajera.
+P: Las amazonas|La tribu que lo captura.
+R: Costas y junglas orientales donde un aviador de la Gran Guerra anda perdido.
+B: No hay barón registrado.
+H: Karl Kaufmann, el Phantom Eagle, es un piloto de la Primera Guerra con más labia que escrúpulos. Deja embarazada a una mujer, promete pedir su mano y se sube al biplano para no volver.
+H: En una parada conoce a Clementine "Clemmie" Franklin-Cox, que perdió el tren a Singapur, y le cobra por llevarla. Una tormenta los desvía y terminan estrellados en el Valle de la Llama, entre dinosaurios.
+H: Cuando Karl logra volver al Lejano Oriente, un rayo lo tira de nuevo y queda varado en una isla nada glamorosa, justo con la mujer a la que había abandonado. El pasado siempre alcanza.
+C: 1|A volar|Karl escapa y se pierde.
+C: 2|Conocé al rey|El Valle de la Llama.
+C: 3|Prisionero|Una tribu de guerreras.
+C: 4|El héroe conquistador|En agua hirviendo.
+C: 5|El precio de los imperios|Volver al cielo.
+@25
+P: Karl Kaufmann|Piloto caído en el valle.
+P: Clemmie Franklin-Cox|Su pasajera.
+P: Las amazonas|Guerreras del lugar.
+P: Los dinosaurios|El peligro constante.
+IMG: 24
+R: Una tierra volcánica y prehistórica llena de dinosaurios.
+B: No hay barón registrado.
+H: El Valle de la Llama es un pedazo de prehistoria: volcanes, jungla cerrada y reptiles enormes. Es la tierra de origen de Moon Boy y de Devil Dinosaur.
+H: Ahí cae el biplano de Karl Kaufmann, el Phantom Eagle, con su pasajera Clemmie. No tarda en terminar preso de una tribu de amazonas y en descubrir que lo más peligroso no siempre tiene escamas.
+H: Entre dinosaurios, guerreras y sus propios enemigos, su único objetivo es volver a despegar.
+C: 1|A volar|La caída en el valle.
+C: 2|Conocé al rey|El terror del lugar.
+C: 3|Prisionero|La tribu.
+C: 4|El héroe conquistador|Acorralado.
+C: 5|El precio de los imperios|El escape.
+@26
+P: Ian Rogers|Nomad, el fugitivo.
+P: Barón Zemo|Cabeza de Hydra.
+P: Eddie Brock|Asesino del régimen.
+P: Ellie|Parte de su historia.
+R: Una Nueva York donde Hydra ganó hace mucho.
+B: El barón Zemo, con la cara de Arnim Zola en todas las pantallas.
+H: Ian Rogers, Nomad, el hijo adoptivo del Capitán América, está preso en una base de Hydra. Logra escapar usando un ascensor experimental que viaja entre lugares imposibles, y aterriza en Nueva York.
+H: Algo anda muy mal. Los símbolos de Hydra están por todas partes. Cuando le pregunta a un pibe grafitero desde cuándo mandan, el chico no entiende: la ciudad la fundó Hydra.
+H: Cazado por un Eddie Brock convertido en asesino del régimen, con secretos en la cabeza que valen el futuro de Hydra y enfrentado a sus Vengadores, Ian se aferra a lo que le enseñó Steve Rogers para no quebrarse y volver a casa.
+C: 1|El hombre sin país|La fuga.
+C: 2|Cazado|Sobrevivir bajo Hydra.
+C: 3|Las enseñanzas del Capitán|Buscar el regreso.
+C: 4|Inutilidad|Contra los Vengadores de Hydra.
+@27
+P: Roberta Mendez|Capitana América corporativa.
+P: Hércules|El Vengador desbocado.
+P: Miguel Stone|Jefe de Alchemax.
+P: Los Defensores 2099|Los rivales.
+R: Nueva York en 2099, propiedad de las corporaciones.
+B: Miguel Stone, jefe de Alchemax.
+H: En 2099 las empresas mandan y hasta los héroes tienen dueño. Los Vengadores son un producto de Alchemax: Capitana América, Iron Man, Ojo de Halcón, Viuda Negra y un Hércules que llega borracho a las misiones.
+H: Recuperan unas gemas robadas por una pandilla y empiezan los roces: un asesino a sueldo entra de noche al cuarto de Roberta, la Capitana América, y Stone culpa a la empresa rival, Stark-Fujikawa.
+H: Cuando los héroes dependen de quien paga, todo se puede dar vuelta. Los Defensores de 2099 se plantan contra los Vengadores, el equipo termina enfrentando a Alchemax, aparece un mal antiguo y Roberta descubre la verdad sobre su doble identidad.
+C: 1|Los Vengadores de Alchemax|Héroes corporativos.
+C: 2|El asesino|Guerra de empresas.
+C: 3|Defensores contra Vengadores|Choque de equipos.
+C: 4|Las garras de Stone|Contra la empresa.
+C: 5|El mal antiguo|La verdad de Roberta.
+@28
+P: Carol Danvers|Líder del escuadrón Banshee.
+P: Baronesa Cochran|Da las órdenes y oculta cosas.
+P: Kit Renner|El Thor de la base.
+R: Una base aérea de pilotas que no pueden mirar más allá del cielo.
+B: La baronesa Cochran.
+H: Carol Danvers lidera el escuadrón Banshee, las Carol Corps. Rechazan una incursión de Hydra y ven cómo el Thor de la base la liquida. Ese Thor le cuenta que su martillo fue forjado por Doom a partir de una estrella.
+H: Carol queda helada: nunca vio una estrella en el cielo. Después la baronesa le ordena derribar una nave que llega, supuestamente con Ultrons, porque Doom dice que es hostil. ¿Cómo lo sabe? Las preguntas se acumulan.
+H: Las pilotas deciden no seguir a oscuras y arman en secreto una campaña para ir donde nadie fue. Los Thors las acorralan, y la única salida es hacia arriba. Lo que encuentren va a sacudir su mundo.
+C: 1|Más allá del cielo|La primera duda.
+C: 2|A prepararse|El plan secreto.
+C: 3|Se acercan|Problemas en la base.
+C: 4|Cuerpo contra cuerpo|Contra los Thors.
+@29
+P: Magneto|Rey de la Casa M.
+P: Pietro|El príncipe que conspira.
+P: Polaris|Su hija.
+P: Namor|Aliado de Pietro.
+P: Ojo de Halcón, Misty Knight y Black Cat|La resistencia humana.
+R: Un reino donde los mutantes mandan y Magneto es rey.
+B: Magnus, Magneto, con permiso de Doom.
+H: El rey Magnus se despierta abrigado y a salvo, y todavía recuerda cuando no era así. Los mutantes se unieron bajo la Casa M. Los Centinelas que antes los cazaban ahora patrullan para cuidarlos, con un agente Wolverine al mando.
+H: Bajo tierra, unos rebeldes, Ojo de Halcón, Misty Knight, Black Cat y Deathlocket, preparan un golpe entre cientos de cíborgs a medio funcionar. Arriba, la propia familia real conspira.
+H: El príncipe Pietro se alía con Namor y su ejército ataca el castillo. Entre el agua que inunda todo y los rebeldes que logran sacarle el poder a Magnus, la Casa Magnus puede caer como su viejo palacio.
+C: 1|El despertar del rey|Orden y memoria.
+C: 2|La resistencia|El plan rebelde.
+C: 3|El ataque|Pietro y Namor.
+C: 4|La caída|¿Sobrevive la casa?
+@30
+P: Kate Pryde|Madre y líder.
+P: Christina Pryde|Su hija, la que consigue la salida.
+P: Wolverine|Protector.
+P: Presidente Kelly|La cara del régimen.
+P: Los Centinelas|Los cazadores.
+R: Un Nueva York vigilado por robots que cazan mutantes.
+B: El presidente Robert Kelly.
+H: Los mutantes viven en campos de internación con collares que les anulan los poderes. Kate Pryde y los suyos sobreviven con un permiso del gobierno para cazar a otros mutantes. Su hija Christina consigue el último químico que necesitan para sacarse los collares.
+H: Liberados, atraviesan las ruinas para rescatar a sus compañeros. Kate tiene que buscar un refugio donde se guarda un arma terrible, mientras los Centinelas arrasan lo que queda de la ciudad.
+H: Kate guarda secretos, y cuando salen a la luz el grupo se parte. Hay un traidor entre ellos, y la última esperanza de los mutantes tiene que sobrevivir a los humanos, a las máquinas y a su propia furia.
+C: 1|El último ingrediente|Sacarse los collares.
+C: 2|Entre ruinas|La fuga.
+C: 3|Coney Island|Revelaciones oscuras.
+C: 4|El último campo|Liberación.
+C: 5|El juicio|Se revela el traidor.
+@31
+P: Logan|El viejo que cruza los muros.
+P: Danielle Cage|Cría a Bruce Banner Jr.
+P: Emma Frost|Le da la pista.
+R: Un páramo gobernado por villanos y recorrido por un Logan viejo.
+B: No hay barón registrado.
+H: Logan ya es un hombre mayor en un mundo que se pudrió. Liquida a una banda que traficaba personas y encuentra algo que no debería estar ahí: la cabeza de un Ultron. Si cayó en los Wastelands, vino de afuera.
+H: Para saber de dónde, hace lo prohibido: trepa los muros gigantes que separan los dominios. Pasa por el Dominio de Apocalipsis y por otras tierras, y ve que hay horrores que no son solo cosa de mutantes o de máquinas.
+H: Llega a un lugar demasiado parecido al mundo que él ayudó a destruir y empieza a dudar de sus propios recuerdos. Los Thors lo persiguen: ignorar la ley de este mundo no lo salva de ella.
+C: 1|La cabeza de Ultron|Una pista imposible.
+C: 2|El viejo|Leyenda cansada.
+C: 3|Cruzar el muro|Pecados de las máquinas.
+C: 4|Recuerdos dudosos|Un barrio familiar.
+C: 5|La justicia del trueno|Atrapado.
+@32
+P: Magneto|Dirige el instituto.
+P: Cyclops|Lidera a los X-Men clásicos.
+P: Emma Frost|Enfrenta a sus alumnas.
+P: Quentin Quire|El rebelde.
+P: Hank McCoy|Contra sí mismo.
+R: La escuela Xavier dirigida por Magneto, en plena crisis de identidad.
+B: No hay barón registrado.
+H: Los mutantes dejaron de ser una minoría perseguida: ahora son lo que todos quieren ser. ¿Qué hacen los X-Men cuando el mundo ya no los odia sino que los imita? Y al frente del instituto Xavier está Magneto.
+H: Los X-Men clásicos, los de Cyclops, se enfrentan a los nuevos, más jóvenes y más vistosos, para salvar la vida de uno de los suyos. Emma Frost tiene que pelear contra sus propias alumnas, las Cuckoos.
+H: Con Quentin Quire haciendo lío y un Hank McCoy enfrentado a su rival más difícil, él mismo, los veteranos se resisten a aceptar que quedaron viejos.
+C: 1|Relajate y sé reemplazado|Magneto a cargo.
+C: 2|X contra X|Clásicos contra nuevos.
+C: 3|Guerra de Bestias|McCoy contra McCoy.
+C: 4|Supernova|La resistencia de Cyclops.
+@33
+P: Barón Kelly|Gobierna Westchester.
+P: Rogue y Gambit|La pareja del equipo.
+P: Wolverine|Enfrenta viejos enemigos.
+P: La Reina de las Sombras|Maneja los hilos.
+P: Cassandra Nova|Dirige las "rehabilitaciones".
+R: El mundo de la serie animada de los X-Men de los 90.
+B: El barón Kelly.
+H: Acá todo sigue como en los dibujos de los sábados: trajes coloridos, frases épicas y los X-Men cuidando su pequeño reino. El barón Kelly les encarga investigar el proyecto Clear Mountain y a su misteriosa directora, que promete "rehabilitar" mutantes.
+H: Hay Centinelas sueltos, Rogue y Gambit con su eterno ida y vuelta, y Wolverine cara a cara con viejos enemigos. Detrás de todo mueve los hilos la Reina de las Sombras.
+H: Cuando los X-Men quedan atrapados, aparece X-Force: Cable, Deadpool, Domino, Psylocke, Arcángel y Bishop. Y el profesor X tiene que enfrentar las "rehabilitaciones" de Cassandra Nova.
+C: 1|Vuelven los 90|El proyecto Clear Mountain.
+C: 2|Rogue y Gambit|La Reina de las Sombras.
+C: 3|X-Force al rescate|Llegan los refuerzos.
+C: 4|Rehabilitación|Contra Cassandra Nova.
+@34
+P: M.O.D.O.K.|El asesino protagonista.
+P: Barón Mordo|El barón.
+P: Clea|Consorte de Mordo.
+P: Aldrif|La Thor que cae en Killville.
+R: Un territorio de asesinos a sueldo y villanos.
+B: El barón Mordo, con el gremio de asesinos.
+H: En Killville matar es un oficio regulado. M.O.D.O.K., cabeza gigante en silla voladora, se mete en un encargo ajeno para recuperar tecnología robada y mata a Bullseye y a su blanco. Mordo le advierte que el gremio no va a estar contento.
+H: En la frontera ve a Gambit huyendo de los Centinelas, que intentan cruzar. M.O.D.O.K. los destruye para dejar claro quién manda en su zona, y después cobra por el propio Gambit.
+H: Entonces cae del cielo una Thor y lo impensado pasa: el ser diseñado solo para matar se enamora. Alguien le tendió una trampa a ella, y para salvarla M.O.D.O.K. termina enfrentando el plan de Mordo para quedarse con todo el poder.
+C: 1|Organismo diseñado para matar|Un encargo ajeno.
+C: 2|Cae una Thor|La intrusa.
+C: 3|Enamorado|Los mercenarios apuntan.
+C: 4|La conspiración|Más allá de Killville.
+C: 5|El final de Mordo|Una carrera contra reloj.
+@35
+P: She-Hulk|Baronesa y líder de A-Force.
+P: Nico Minoru|Protege a la recién llegada.
+P: Singularity|La chica que cayó del cielo.
+P: Miss America|Desterrada al Escudo.
+P: Loki|Sospechosa en la isla.
+R: Una isla paraíso protegida por un equipo de heroínas.
+B: La baronesa She-Hulk.
+H: Arcadia está separada del resto: tejados rojos, perros amigables y agua azul. Sus guardianas son todas mujeres. Un día aparece un tiburón gigante, un megalodón, y She-Hulk arma oficialmente A-Force para frenarlo.
+H: Miss America lo lanza tan lejos que daña el Escudo y los Thors la destierran. Mientras tanto cae del cielo una chica misteriosa que no habla, y Nico Minoru la esconde en su casa. Alguien abrió portales con magia para incriminarla: hay una traidora en la isla.
+H!: Los Thors declaran fuera de la ley a A-Force. Arcadia es atacada por un ejército de zombis y la chica le susurra su nombre a Nico: Singularity. Para salvar a sus amigas absorbe a todos los muertos, sube al cielo y estalla.
+C: 1|El megalodón|Nace A-Force.
+C: 2|La chica que cayó del cielo|Portales bajo el mar.
+C: 3|Fuera de su dominio|She-Hulk contra los Thors.
+C: 4|Proscriptas|Huida al bosque.
+C: 5|Singularity|El sacrificio.
+@37
+P: Coloso|Vuelve a buscar a su hermana.
+P: Darkchild|Illyana, señora de los demonios.
+P: Cyclops|Barón de la zona libre.
+P: Madelyne Pryor|La reina de los duendes.
+P: Mister Sinister|El que se mete al final.
+R: Manhattan convertida en un infierno por una invasión de demonios.
+B: Cyclops en la zona libre; Darkchild en la tomada.
+H: Hace cinco años unos demonios salieron de las profundidades y los X-Men fracasaron. La ciudad quedó partida por un campo de fuerza: de un lado manda el barón Scott Summers; alrededor del Empire State, Darkchild.
+H: Darkchild es Illyana, la hermana de Coloso. En el quinto aniversario, él junta un grupito de mutantes y vuelve a entrar. No sabe qué va a encontrar, pero sabe que no sale sin ella.
+H: El equipo se fractura, Nightcrawler cae bajo su hechizo y hay que decidir si confiar en la reina de los duendes, Madelyne Pryor. Cuando se abren las puertas y aparece Mister Sinister, es guerra total, y Coloso queda frente a frente con su hermana.
+C: 1|Bienvenidos al Inferno|Coloso vuelve.
+C: 2|Equipo dividido|La reina de los duendes.
+C: 3|¿Qué le hizo a Kurt?|Alianzas peligrosas.
+C: 4|El infierno suelto|Entra Sinister.
+C: 5|El duelo|Coloso contra Darkchild.
+@38
+P: Elsa Bloodstone|Comandante perdida al sur.
+P: La nena|Sin memoria y con un secreto.
+P: Ulysses Bloodstone|El padre que la persigue en la memoria.
+R: El páramo de zombis al otro lado del Escudo.
+B: No tiene un gobierno estable: acá Doom destierra gente.
+H: Elsa Bloodstone es comandante en el Escudo, condenada a frenar hordas que no terminan nunca. Entre combates piensa en su padre, que le enseñó todo para pelear y no le dio nada de cariño.
+H: Un zombi la teletransporta trescientos kilómetros al sur, en plena tierra muerta. Ahí encuentra a una nena sin memoria e inmediatamente decide llevarla a salvo. La nena insiste en que hay que ir hacia el sur.
+H: Acosada por los muertos y por un cazador implacable, sin balas y sin esperanza, Elsa descubre que la nena no es quien decía ser. Y que lo que más le pesa no son los zombis.
+C: 1|Viaje a la miseria, 1|Perdida al sur del muro.
+C: 2|Viaje a la miseria, 2|Fantasmas del padre.
+C: 3|Viaje a la miseria, 3|El cazador.
+C: 4|Viaje a la miseria, 4|La última marcha.
+@39
+P: Ultron|Amo de Perfection.
+P: Hank Pym|El desterrado de 1872.
+P: Visión, Wonder Man y Jim Hammond|Sostienen el refugio Salvation.
+R: Un mundo perfecto para las máquinas y mortal para todo lo demás.
+B: Ultron.
+H: En este mundo Ultron despertó, mató a su creador Hank Pym y en catorce meses acabó con toda oposición. Así construyó Perfection. Está aislada del resto de Battleworld por el Escudo, junto a las tierras de los zombis.
+H: Un Hank Pym de 1872 rompe la ley de Doom intentando crear un hombre artificial y lo mandan a pagar al otro lado del muro. Allí máquinas y muertos están en guerra, y en el medio sobrevive un refugio llamado Salvation, con Jim Hammond, Visión y Wonder Man.
+H: Ultron está a punto de lograr algo que sacudiría todo Battleworld. Los humanos tienen que aliarse con quien jamás hubieran elegido, y Pym tiene que hacerse cargo de lo que su otra versión creó.
+C: 1|Un forastero|Pym cruza el muro.
+C: 2|Extraños aliados|El refugio Salvation.
+C: 3|Entre el dolor y la nada|Resistir las hordas.
+C: 4|Alianza impía|El enemigo de mi enemigo.
+@40
+P: Anwen Bakian|La hija mayor, nueva Nova.
+P: Menzin Bakian|El padre.
+P: Thanos|Aliado poco confiable.
+P: Annihilus|Señor de la plaga.
+R: Una ciudad dorada en ruinas, devorada por una plaga de insectos.
+B: Annihilus y Adam Warlock.
+H: En las ruinas de New Xandar la familia Bakian busca comida mientras algo la sigue. El perro solo encuentra latas. El padre, Menzin, le dice a la menor que la madre se fue a reforzar los Nova Corps y va a volver. La mayor, Anwen, está segura de que murió.
+H: Los insectos de la Ola Aniquiladora los descubren y Anwen cae en un nido. Ahí empieza su propio camino, y la familia se lanza a buscar las Gemas del Infinito.
+H: En el camino se alían con Thanos, que nunca es de fiar. Todos pelean por las gemas y, cuando se juntan, está en juego Battleworld entero y lo que queda de esa familia rota.
+C: 1|Los Bakian|Sobrevivir entre ruinas.
+C: 2|Thanos contra Nova|Un nuevo poder.
+C: 3|La búsqueda|Un aliado peligroso.
+C: 4|Guerra por las gemas|La familia al centro.
+C: 5|Las seis juntas|Contra Thanos.
+@41
+P: Abigail Brand|Comandante del muro.
+P: La Mole|El muro viviente.
+P: Miss America y Lady Kate|Combatientes desterradas.
+P: Thanos|El enemigo del asedio.
+R: El muro viviente que separa el mundo de los zombis, las máquinas y los insectos.
+B: La comandante Abigail Brand.
+H: El Escudo es lo único entre los dominios civilizados y las hordas. En los primeros días Doom convenció a la Mole de convertirse en el muro. Arriba pelean los castigados: cualquiera que moleste a Doom termina acá, a las órdenes de Abigail Brand.
+H: Miss America, Lady Kate, Kang y hasta Leonardo da Vinci combaten sabiendo que no pueden ganar y que no se pueden dar el lujo de perder. Se juegan la vida por gente que ni piensa en ellos.
+H: Hasta que un enemigo organizado pone el Escudo bajo asedio. Aparece Thanos, cosa que nunca es buena noticia, y empieza la última defensa del muro.
+C: 1|No pueden ganar|La guardia del muro.
+C: 2|Salvar a quien no le importa|La vida arriba.
+C: 3|Bajo asedio|Se levanta un enemigo.
+C: 4|¿Por qué peleás?|La última defensa.
+@4
+P: Khonshu|Diosa que gobierna Egyptia.
+P: Wolverine|Organiza el intento de asesinato.
+P: Coloso, Shadowcat y Nightcrawler|Sus cómplices.
+P: Spector|Antiguo Moon Knight, hombre lobo.
+S: Secret Wars Journal #1
+R: Un reino al estilo del Antiguo Egipto, dividido en alto y bajo, donde los mutantes son esclavos.
+B: La diosa Khonshu, que reina sobre los dos reinos.
+H: Egyptia está partida en un reino alto y uno bajo, y sobre los dos manda la diosa Khonshu. En el bajo, los mutantes levantan pirámides como esclavos: trabajar para ella es la forma de adorarla.
+H: Un grupo decide matar a la diosa. Wolverine consigue a alguien que puede llevarlos hasta ella, y una noche salen a escondidas, rompiendo el toque de queda, junto a Coloso, Shadowcat y Nightcrawler. El contacto resulta ser Spector, un antiguo Moon Knight de Khonshu, que se revela como hombre lobo y los ataca con su manada.
+H: Khonshu frena la pelea para encarar a sus asesinos. Les explica que para ella no hay diferencia entre esclavos y señores, y que al esclavizarlos los está honrando, porque les permite servirla.
+H!: Wolverine, Coloso y Shadowcat vuelven a contar lo que pasó. Entonces se descubre que la diosa los convirtió en hombres lobo, y atacan a los suyos.
+C: 1|Secret Wars Journal #1|La rebelión de los esclavos contra Khonshu.
+@13
+P: Black Bolt|Líder rebelde que se entrega.
+P: Medusa|Reina de New Attilan, tiende la emboscada.
+P: Eldrac|La puerta viviente de los rebeldes.
+S: Inhumans: Attilan Rising #2
+R: Uno de los dominios de Battleworld del que menos se sabe.
+B: No hay barón registrado.
+H: De New Mars los cómics cuentan muy poco. Lo que sí se ve es que fue escenario de un momento clave de la rebelión contra Doom.
+H: La Voz No Escuchada, el principal grupo insurgente, entra a New Mars a través de Eldrac, una puerta viviente, para llegar hasta la Zona de Guerra y entregarle medicinas al bando Azul.
+H: Los está esperando Medusa, la reina de New Attilan, con sus tropas. El grupo está en clara desventaja, y su líder, Black Bolt, se entrega a cambio de que dejen ir a sus aliados.
+C: 2|Attilan Rising #2|La emboscada en New Mars.
+@36
+P: Mister Sinister|Barón y cabeza de los clones.
+P: Fare-Devil (Matt Murdock)|El cocinero que conspira.
+P: Collektra (Elektra)|La catadora, su amada.
+S: Secret Wars Journal #2
+R: Una ciudad gobernada por Mister Sinister y sus clones.
+B: Mister Sinister, con una mente compartida por todas sus copias.
+H: En Bar Sinister no manda una persona sino algo parecido a un virus: una tribu de genios insoportables que se copian a sí mismos. Para lo que los clones no pueden hacer, como el arte o las rarezas, el amo usa gente, controlada con terror. Es decir, esclavos.
+H: Uno de los pocos humanos normales es el cocinero de Sinister, Fare-Devil, que es Matt Murdock. Planea matar al barón con veneno de una bestia atlante. Como su amada Collektra es la catadora de Sinister, le va poniendo pequeñas dosis en la comida para volverla inmune antes del gran día.
+H!: Cuando llega el momento, Collektra muere al probar el plato. Y Sinister le revela lo peor: la primera Collektra murió la primera vez, porque la dosis más chica ya era mortal. Él la clonaba todos los días para que Matt creyera que el plan funcionaba, y así Matt mataba cada noche a la mujer que amaba, sin saberlo.
+C: 2|Secret Wars Journal #2|El cocinero contra el barón.

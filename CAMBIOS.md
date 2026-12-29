@@ -85,3 +85,15 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - El final va al pie, con un aviso antes.
 
 ![El relato de Greenland](vista-greenland-v10.jpg)
+
+## Versión 11 (29/12/2026)
+
+- Los 44 dominios usan la misma forma que Greenland, con sus colores, letra, entrada y lema: resumen y barón, historia narrada, personajes y roles, mapa (Greenland y Weirdworld) y cómics con portada.
+- Imágenes de marvel.fandom.com en `public/img/<dominio>/`. Textos en `src/relatos.txt`.
+- La web ya no es un solo archivo: `npm run build` deja `dist/index.html` más la carpeta `dist/img`.
+
+![Entradas](vista-v11-entradas.jpg)
+
+![Resúmenes](vista-v11-resumenes.jpg)
+
+![Personajes](vista-v11-personajes.jpg)
