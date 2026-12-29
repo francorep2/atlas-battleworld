@@ -9,6 +9,7 @@ import {THEMES} from './themes.js'
 import './style.css'
 import Dominio,{portada} from './Dominio.jsx'
 import mapa from './mapa.webp'
+import Globo from './Globo.jsx'
 const ZONAS=[['1', 936, 294], ['2', 1019, 335], ['3', 368, 564], ['4', 477, 462], ['5', 477, 605], ['6', 505, 531], ['7', 602, 427], ['8', 564, 573], ['9', 628, 518], ['10', 716, 662], ['11', 624, 582], ['12', 741, 537], ['13', 835, 689], ['14', 836, 518], ['15', 834, 598], ['16', 772, 712], ['17', 730, 786], ['18', 869, 472], ['19', 944, 553], ['20', 891, 563], ['21', 909, 633], ['22', 982, 713], ['23', 808, 762], ['24', 845, 786], ['25', 937, 792], ['26', 1055, 765], ['27', 1214, 605], ['28', 1137, 702], ['29', 1100, 556], ['30', 1247, 487], ['31', 1379, 639], ['32', 1368, 484], ['33', 1451, 505], ['34', 1137, 492], ['35', 1239, 809], ['36', 1239, 721], ['37', 509, 836], ['38', 577, 909], ['39', 713, 909], ['40', 974, 894], ['41', 760, 843], ['3', 1529, 575], ['37', 1376, 810], ['38', 1252, 907], ['7', 568, 452], ['17', 765, 760], ['28', 1100, 748], ['18', 869, 510]]
 
 const fromHash=()=>{const m=location.hash.match(/^#dominio-(\d+)$/);return m&&D[m[1]-1]?+m[1]:null}
@@ -55,7 +56,7 @@ function Detail({n,go,close}){
 }
 
 function App(){
- const [sel,setSel]=useState(fromHash),[,setDir]=useState(1),[q,setQ]=useState(''),[biome,setBiome]=useState(null),[view,setView]=useState('mapa'),[zoom,setZoom]=useState(1),[manhattan,setManhattan]=useState(false)
+ const [sel,setSel]=useState(fromHash),[,setDir]=useState(1),[q,setQ]=useState(''),[biome,setBiome]=useState(null),[view,setView]=useState('globo'),[zoom,setZoom]=useState(1),[manhattan,setManhattan]=useState(false)
  const open=n=>{location.hash=n?`dominio-${n}`:'atlas';setSel(n)}
  const go=useCallback(s=>{setDir(s);setSel(c=>{const n=(c-1+s+D.length)%D.length+1;history.replaceState(null,'',`#dominio-${n}`);return n})},[])
  useEffect(()=>{const f=()=>setSel(fromHash());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[])
@@ -80,7 +81,8 @@ function App(){
     <div className="chips">{[[null,['Todos']],...Object.entries(BIOMES)].map(([k,[label,h]])=>
      <button key={label} aria-pressed={biome===k} style={{'--h':h??45}} onClick={()=>setBiome(k)}>{label}</button>)}</div>
    </div>
-   <div className="views">{[['mapa','Mapa'],['tarjetas','Tarjetas']].map(([k,l])=><button key={k} aria-pressed={view===k} onClick={()=>setView(k)}>{l}</button>)}</div>
+   <div className="views">{[['globo','Planeta 3D'],['mapa','Mapa plano'],['tarjetas','Tarjetas']].map(([k,l])=><button key={k} aria-pressed={view===k} onClick={()=>setView(k)}>{l}</button>)}</div>
+   {view==='globo'&&<Globo pausa={!!sel} abrir={n=>{setDir(1);open(n)}} falla={()=>setView('mapa')} marcados={q||biome?[...new Set(list.map(d=>parseInt(d.num)))]:[]}/>}
    {view==='mapa'&&<>
     <div className="zoom"><button onClick={()=>setZoom(z=>Math.max(1,z-.5))} disabled={zoom===1} aria-label="Alejar">−</button><button onClick={()=>setZoom(z=>Math.min(4,z+.5))} disabled={zoom===4} aria-label="Acercar">+</button><span>Tocá un número para abrir el dominio.</span></div>
     <AnimatePresence>{manhattan&&<motion.div className="manhattan" initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}}><strong>20. Manhattan</strong>

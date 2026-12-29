@@ -1,0 +1,15 @@
+.globo{max-width:900px;margin:0 auto}
+.globo-caja{position:relative;height:min(100vw,68vh);overflow:hidden;background:radial-gradient(circle at 50% 50%,#12233f,#05070f 75%);border:1px solid #b8964a55}
+.globo-caja canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.globo-num{position:absolute;left:0;top:0;width:24px;height:24px;padding:0;border-radius:50%;border:1.5px solid #f0d58a;background:#0b0f1ad9;color:#fff;font:700 11px/1 system-ui,sans-serif;cursor:pointer;visibility:hidden}
+.globo-num.activo{background:#f0d58a;color:#14100a}
+.globo-zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}
+.globo-zoom button{width:44px;height:44px;border:1px solid #b8964a;background:#0b0f1ae6;color:#f0d58a;font-size:1.4rem}
+.globo-carga{position:absolute;inset:0;display:grid;place-content:center;color:#f0d58a}
+.globo-ficha{min-height:64px;margin:10px 0;text-align:center}
+.globo-ficha>div{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:1px solid #b8964a88;padding:10px 14px;margin-bottom:6px}
+.globo-ficha span{display:grid}
+.globo-ficha small{color:#f0d58a}
+.globo-ficha strong{font-size:1.15rem}
+.globo-ficha em{font-style:normal;opacity:.75}
+.globo-ficha button{min-height:44px;padding:0 18px;border:1px solid #f0d58a;background:#f0d58a;color:#14100a;font-weight:700}

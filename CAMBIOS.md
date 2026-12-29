@@ -97,3 +97,12 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 ![Resúmenes](vista-v11-resumenes.jpg)
 
 ![Personajes](vista-v11-personajes.jpg)
+
+## Versión 12 (29/12/2026): planeta 3D
+
+- Vista "Planeta 3D" (la principal): globo propio con relieve, mar, atmósfera y estrellas. Se gira, se acerca y se toca cada territorio para ver nombre y barón y entrar.
+- Las fronteras están calcadas de `src/mapa.webp`; textura y relieve se generan con `herramientas/planeta.py`.
+- La búsqueda y los filtros resaltan territorios en el globo. El mapa plano y las tarjetas siguen igual.
+- Dependencia nueva: `three`.
+
+![Planeta 3D](vista-v12-planeta.jpg)

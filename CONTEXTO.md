@@ -99,3 +99,10 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 - Gemini sigue en plan gratuito (cupo 0 para imágenes). La clave no está en el proyecto.
 - A verificar: muchos finales no están contados porque la wiki solo tiene reseñas; final de Doomstadt y Strange escritos en parte de memoria; datos del documento original.
 - Sin probar en un celular real.
+
+### Planeta 3D (versión 12, rama claude/planeta-3d)
+
+- El usuario pidió el mapa en 3D: "crea vos un planeta desde 0 respetando el mapa de referencia". Elegido: el mapa principal.
+- `src/Globo.jsx` + `src/globo.css` (three.js); datos en `src/planeta/`; generador `herramientas/planeta.py`.
+- La referencia es un planisferio completo (3, 37 y 38 siguen de un borde al otro), por eso cubre los 360°.
+- Probado solo en navegador simulado; falta un celular real.
