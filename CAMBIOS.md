@@ -71,3 +71,10 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Nuevas, buscadas en marvel.fandom.com (arte © Marvel, solo uso privado): portadas de Planet Hulk #1 a #5, viñetas y el mapa oficial.
 
 ![Greenland con las imágenes nuevas](vista-greenland-v8.jpg)
+
+## Versión 9 (29/12/2026)
+
+- Greenland con orden claro: resumen y barón, historia en 4 pasos (el final queda oculto hasta tocar), mapa y cómics con nombre, portada y una línea.
+- Historia verificada en marvel.fandom.com.
+
+![Greenland con la narrativa nueva](vista-greenland-v9.jpg)

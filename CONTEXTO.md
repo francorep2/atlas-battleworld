@@ -41,6 +41,12 @@ Web **privada** sobre Battleworld (Secret Wars, Marvel, 2015): cada dominio con 
 - "Sacá la barra y agregá todo el lote completo para cada dominio."
 - "Quiero que uses Gemini", sin tener que cambiar de app.
 
+### Orden de cada dominio (pedido el 29/12/2026)
+
+1. Muy en resumen qué es, y su barón.
+2. Su historia, fácil de leer y entender.
+3. Cómics relacionados, con nombre y portada.
+
 ## 5. Estado técnico
 
 Stack: React 19, Vite 8, Motion 15, `vite-plugin-singlefile` (sale un solo HTML, con fuentes incluidas).
@@ -88,4 +94,4 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 - Las imágenes que manda Franco son solo referencia: buscarlas por cuenta propia (la API `marvel.fandom.com/api.php` funciona).
 - Rama local `claude/greenland-imagenes` (sale de `claude/greenland-diseno`). Sin repo todavía, sin PR.
 - Gemini: la clave que mandó Franco en un archivo funciona, pero está en plan gratuito (cupo 0 para imágenes). Falta activar facturación. No guardar la clave en el proyecto.
-- v8 sin publicar en el artifact: falta el visto bueno.
+- v9 (rama `claude/greenland-narrativa`) sin publicar en el artifact: falta el visto bueno. Después, aplicar este orden a los demás dominios.
