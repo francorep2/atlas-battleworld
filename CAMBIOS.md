@@ -53,3 +53,14 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Se sacó el medidor de exposición gamma.
 
 ![Greenland sin la barra](vista-sin-barra.png)
+
+## Versión 7 (29/12/2026)
+
+- Entrada: golpe con destello y onda, título letra por letra y fondo oscurecido para que se lea.
+- Textos: letra Bebas Neue en títulos, alineados a la izquierda y más grandes; pista «Deslizá hacia abajo».
+- Mapa: marcas chicas numeradas que no tapan los nombres, acercamiento a la zona y lista de zonas.
+- Cómics: las cuatro imágenes a la vista y visor con anterior y siguiente.
+
+![Recorrido](vista-greenland-v7.jpg)
+
+![Entrada, mapa y visor](vista-greenland-v7-detalle.jpg)

@@ -28,6 +28,8 @@ Web **privada** sobre Battleworld (Secret Wars, Marvel, 2015): cada dominio con 
 5. Greenland como ejemplo de inmersión: entrada con impacto, escenas a pantalla completa y mapa interactivo.
 6. Se quitó la barra de exposición gamma.
 7. Pedido actual: mejorar el diseño y generar el lote completo de imágenes con Gemini.
+8. 29/12/2026: rediseño de Greenland (versión 7: entrada, textos, mapa y cómics), rama local `claude/greenland-diseno`. Sin publicar en el artifact; falta el visto bueno.
+9. 29/12/2026: el documento de territorios quedó numerado 1–41 (20a–20d).
 
 ## 4. Lo que pidió Franco, en sus palabras (resumido)
 
@@ -80,8 +82,8 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 - Después: convertir `Greenland.jsx` en una plantilla por datos y aplicarla al resto.
 - Cuidar el peso: comprimir las imágenes (el artifact tiene límites de tamaño; con 132 quizá haya que servirlas como archivos aparte).
 
-## 8. Preguntas abiertas para Franco
+## 8. Pendientes
 
-- ¿Qué habría que mejorar del diseño actual de Greenland? (Pidió mejorarlo sin detallar.)
-- ¿Subimos el proyecto a un repo de GitHub? ¿Con qué nombre?
-- ¿Unificar la numeración del documento a 1–41 (20a–d)?
+- Franco todavía no quiere repo de GitHub: la rama es solo local. Cuando haya repo, subirla y abrir PR.
+- Clave de Gemini: falta cargarla a mano en claude.ai (entorno Default, Network secrets). El formulario seguro no acepta el header `x-goog-api-key`.
+- Después: generar solo las 3 imágenes de Greenland, integrarlas y esperar el visto bueno.
