@@ -28,7 +28,7 @@ export default function Globo({abrir,marcados,pausa,falla}){
   r.setPixelRatio(Math.min(devicePixelRatio,1.5));el.prepend(r.domElement)
   const escena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50)
   const inclina=new THREE.Group(),gira=new THREE.Group();inclina.add(gira);escena.add(inclina)
-  escena.add(astroSol(),luna())
+  const laLuna=luna(()=>sucio=true);escena.add(astroSol(),laLuna)
   // solo se vuelve a dibujar cuando algo cambió: quieto no gasta batería
   let sucio=true
   const carga=new THREE.TextureLoader()
@@ -64,6 +64,8 @@ export default function Globo({abrir,marcados,pausa,falla}){
 
   const v={yaw:-Math.PI/2+10*RAD,pitch:.18,dist:3.9,vy:0,meta:null}
   let elegido=null,buscados=[]
+  // al elegir la luna se acerca para poder ver el modelo
+  const acercar=si=>{laLuna.position.copy(si?new THREE.Vector3(0,.3,1.2):LUGAR.luna);laLuna.scale.setScalar(si?2:1);sucio=true}
   const pintar=()=>{if(!mapa)return
    const x=lienzo.getContext('2d'),img=x.createImageData(mapa.w,mapa.h),set=new Set([...buscados,elegido])
    for(let p=0;p<mapa.w*mapa.h;p++){const n=mapa.d[p*4];if(!n||!set.has(n))continue
@@ -72,7 +74,7 @@ export default function Globo({abrir,marcados,pausa,falla}){
    x.putImageData(img,0,0);luz.needsUpdate=true;capa.visible=set.size>1||elegido!==null;sucio=true}
   api.current={
    repintar:pintar,
-   marcar(e,b){elegido=e;buscados=b;pintar()},
+   marcar(e,b){elegido=e;acercar(e==='luna');buscados=b;pintar()},
    zoom(f){v.dist=limitar(v.dist*f,1.75,6);sucio=true},
    mirar(n){const [lat,lon]=CENTROS[n];let y=-Math.PI/2-lon*RAD
     y+=Math.round((v.yaw-y)/(2*Math.PI))*2*Math.PI
@@ -122,9 +124,11 @@ export default function Globo({abrir,marcados,pausa,falla}){
     const izq=limitar(x-a/2,6,W-a-6),sube=y-b-34,abajo=sube<6&&y+44+b<H
     h.style.transform=`translate(${izq}px,${abajo?y+44:limitar(sube,6,H-b-6)}px)`
     h.style.setProperty('--x',`${limitar(x-izq,14,a-14)}px`)
+    if(n0==='luna')h.style.transform=`translate(${(W-a)/2}px,${H-b-4}px)`
     h.classList.toggle('abajo',abajo);h.classList.toggle('oculto',frente<.1)}
    for(const [n,m] of Object.entries(astros.current)){if(!m)continue
-    w.copy(LUGAR[n]);w.y-=.2;w.project(cam)
+    w.copy(LUGAR[n]);w.y-=.22;w.project(cam)
+    m.style.visibility=elegidoRef.current==='luna'?'hidden':''
     m.style.transform=`translate(${(w.x+1)/2*el.clientWidth}px,${(1-w.y)/2*el.clientHeight}px) translate(-50%,0)`}
    for(const [n,m] of Object.entries(marcas.current)){if(!m)continue
     const [lat,lon]=CENTROS[n]
@@ -148,17 +152,17 @@ export default function Globo({abrir,marcados,pausa,falla}){
  const astro=typeof sel==='string'?CIELO[sel]:null,extra=astro||(sel===41?CIELO.muro:null)
 
  return <div className="globo">
-  <div className="globo-caja" ref={caja} role="application" aria-label="Planeta Battleworld en 3D. Arrastrá para girarlo.">
+  <div className={`globo-caja${sel==='luna'?' cerca':''}`} ref={caja} role="application" aria-label="Planeta Battleworld en 3D. Arrastrá para girarlo.">
    {!listo&&<p className="globo-carga">Armando el planeta…</p>}
    {Object.keys(CENTROS).map(n=><button key={n} ref={e=>marcas.current[n]=e} className={`globo-num${+n===sel?' activo':''}`} onClick={()=>setSel(+n)} aria-label={`${n}, ${+n===20?'Manhattan':dominios(+n)[0]?.name}`}>{n}</button>)}
    {Object.keys(LUGAR).map(k=><button key={k} ref={e=>astros.current[k]=e} className="globo-astro" onClick={()=>setSel(k)}>{k==='sol'?'Sol':'Luna'}</button>)}
    <div className="globo-zoom"><button onClick={()=>api.current?.zoom(.8)} aria-label="Acercar">+</button><button onClick={()=>api.current?.zoom(1.25)} aria-label="Alejar">−</button></div>
-   {sel&&<div className="holo" ref={holo} key={sel} role="dialog" aria-label={astro?astro.nombre:`Territorio ${sel}`}>
+   {sel&&<div className={`holo${sel==='luna'?' sin-rayo':''}`} ref={holo} key={sel} role="dialog" aria-label={astro?astro.nombre:`Territorio ${sel}`}>
     <div className="holo-panel">
      <button className="holo-x" onClick={()=>setSel(null)} aria-label="Cerrar">×</button>
      {elegidos.length>1&&<b className="holo-titulo">20 · Manhattan</b>}
      {astro&&<b className="holo-titulo">{astro.nombre}</b>}
-     {extra&&<div className="holo-extra"><img src={extra.img} alt=""/><small>{extra.sub}</small><p>{extra.texto}</p></div>}
+     {extra&&<div className="holo-extra"><img src={extra.img} alt="" onLoad={()=>api.current?.repintar()}/><small>{extra.sub}</small><p>{extra.texto}</p></div>}
      {elegidos.map(d=><div className={elegidos.length>1?'holo-fila':'holo-uno'} key={d.n}><span><small>{d.num}</small><strong>{d.name}</strong><em>{d.baron}</em></span><button onClick={()=>abrir(d.n)}>Entrar</button></div>)}
     </div>
    </div>}

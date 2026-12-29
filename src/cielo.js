@@ -1,13 +1,15 @@
 // El sol, la luna y el muro viviente. Modelos propios; el arte de la ficha sale de los cómics.
 import * as THREE from 'three'
-import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
+import {mergeGeometries,toCreasedNormals} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import modelo from './luna.glb?url'
 
 export const CIELO={
  sol:{nombre:'El Sol',sub:'Johnny Storm',img:'img/cielo/sol.webp',texto:'Doom condenó a Johnny Storm por rebelde y dejó que Susan eligiera el castigo: ella lo subió al cielo, donde arde como el sol de Battleworld.'},
  luna:{nombre:'La Luna',sub:'Knowhere',img:'img/cielo/luna.webp',texto:'La cabeza de un Celestial que vino a reclamar este mundo. Doom lo destruyó y dejó la cabeza flotando como advertencia.'},
  muro:{sub:'El muro es La Mole',img:'img/cielo/muro.webp',texto:'Doom convenció a Ben Grimm de volverse parte del Escudo, la muralla que separa los dominios de los horrores del otro lado.'}
 }
-export const LUGAR={sol:new THREE.Vector3(-.95,.96,0),luna:new THREE.Vector3(.98,.92,0)}
+export const LUGAR={sol:new THREE.Vector3(-.95,.96,0),luna:new THREE.Vector3(.97,.9,0)}
 
 const azar=i=>{const s=Math.sin(i*91.7)*43758.5;return s-Math.floor(s)}
 
@@ -26,16 +28,17 @@ export function sol(){
  halo.scale.setScalar(.62);g.add(halo);g.position.copy(LUGAR.sol);return g
 }
 
-export function luna(){
- const g=new THREE.Group(),m=c=>new THREE.MeshLambertMaterial({color:c,flatShading:true})
- const pon=(geo,c,x,y,z,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(geo,typeof c==='string'?m(c):c);o.position.set(x,y,z);o.scale.set(sx,sy,sz);g.add(o);return o}
- pon(new THREE.IcosahedronGeometry(.12,1),'#9aa7b4',0,.02,0,1,1.1,1)          // cráneo
- pon(new THREE.BoxGeometry(.12,.075,.09),'#7f8b97',0,-.11,.035)               // mandíbula
- const ojo=new THREE.MeshBasicMaterial({color:'#ff5a3a'})
- for(const s of [-1,1]){pon(new THREE.IcosahedronGeometry(.032,0),'#1b222b',s*.045,0,.1);pon(new THREE.IcosahedronGeometry(.015,0),ojo,s*.045,0,.128)}
- for(let i=0;i<5;i++)pon(new THREE.BoxGeometry(.014,.028,.012),'#e2e8ee',-.042+i*.021,-.085,.082)
- for(let i=0;i<9;i++)pon(new THREE.BoxGeometry(.022,.03+azar(i)*.05,.022),'#5d6874',(azar(i+9)-.5)*.16,.13+azar(i+3)*.025,(azar(i+21)-.5)*.1) // ciudad minera
- g.rotation.y=-.35;g.position.copy(LUGAR.luna);return g
+// modelo hecho en Blender (herramientas/luna.py)
+export function luna(listo){
+ const g=new THREE.Group()
+ new GLTFLoader().load(modelo,({scene})=>{
+  scene.traverse(o=>{if(!o.isMesh)return
+   if(o.name.startsWith('luz'))o.material=new THREE.MeshBasicMaterial({vertexColors:true})
+   else{const viejo=o.geometry;o.geometry=toCreasedNormals(viejo,48*Math.PI/180);viejo.dispose()
+    o.material=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,emissive:0x0a1418})}})
+  scene.scale.setScalar(.16);scene.rotation.y=1;g.add(scene);listo()
+ })
+ g.position.copy(LUGAR.luna);return g
 }
 
 // rocas naranjas a lo largo de la franja 41 (se lee del mapa de identificadores)

@@ -125,3 +125,11 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Tarjetas rectas, todas iguales, con la imagen completa y el texto debajo.
 
 ![Sol, luna, muro y tarjetas](vista-v16-cielo.jpg)
+
+## Versión 17 (29/12/2026): luna modelada en Blender
+
+- La luna sigue el dibujo de Guardians of Knowhere #1: calavera de tres cuartos, nuca abierta con maquinaria y luces, ojos encendidos y mandíbula abierta en curva.
+- Al tocarla se acerca para verla en grande.
+- Se genera con `herramientas/luna.py` (Blender 4.0) y queda en `src/luna.glb`. No hace falta Blender para levantar la app.
+
+![Luna: app, dibujo y modelo](vista-v17-luna.jpg)

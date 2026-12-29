@@ -121,3 +121,10 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 - Pedidos: sumar el muro (The Thing), el sol (Johnny Storm) y la luna; tarjetas cuadradas sin perder imágenes.
 - Arte en `public/img/cielo/`, textos en `src/cielo.js`. Miniaturas en `public/img/mini/` sin recorte.
 - Último paquete: atlas-battleworld-v16.zip.
+
+### Versión 17 (rama claude/luna-blender, la más nueva)
+
+- Pedido: luna fiel al diseño del cómic, usando Blender; después, bordes menos cuadrados (mandíbula). Fuente del usuario: marvel.fandom.com/wiki/Battleworld_(Latverion).
+- La PC del usuario no dejó conectar, así que Blender se instaló en la sesión en la nube.
+- La wiki dice que no había otras estrellas además del Sol; el fondo del globo todavía las muestra (sin decidir).
+- Último paquete: atlas-battleworld-v17.zip.
