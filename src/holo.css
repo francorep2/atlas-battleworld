@@ -20,3 +20,8 @@ header.simple+main .globo-ayuda,header.simple+main .globo-carga{color:#79b8c4}
 header.simple+main .mapwrap{border:0;outline:0;background:radial-gradient(#0b3c55,#020a12);box-shadow:none}
 header.simple+main .zoom button{background:#04202c;box-shadow:none;border:1px solid #5ff2ff;font-family:Orbitron,sans-serif;color:#5ff2ff}
 header.simple+main .manhattan{background:#04202cee;border-color:#5ff2ff}
+/* tarjetas: todas rectas y con la portada entera; el texto va debajo */
+header.simple+main .grid .card{display:flex;flex-direction:column;height:auto;border:1px solid var(--ac);border-radius:0;clip-path:none;box-shadow:none;background:#04202c}
+header.simple+main .grid .card:hover{box-shadow:0 0 18px var(--ac)}
+header.simple+main .grid .card .card-img{position:static;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;background:#000}
+header.simple+main .grid .card .info{position:static;flex:1;background:none;padding:8px 10px 10px}

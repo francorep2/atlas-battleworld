@@ -117,3 +117,11 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Estilos en `src/holo.css`.
 
 ![Portada holográfica](vista-v15-holograma.jpg)
+
+## Versión 16 (29/12/2026): sol, luna, muro y tarjetas
+
+- Sol (Johnny Storm) y luna (Knowhere) fuera del planeta, y muro 41 de roca (La Mole). Al tocarlos se abre su ficha con arte del cómic. Modelos propios en `src/cielo.js`.
+- La luna es la cabeza de un Celestial según la wiki, no de un Centinela.
+- Tarjetas rectas, todas iguales, con la imagen completa y el texto debajo.
+
+![Sol, luna, muro y tarjetas](vista-v16-cielo.jpg)

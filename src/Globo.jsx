@@ -6,17 +6,18 @@ import alto from './planeta/alto.webp'
 import ids from './planeta/ids.png'
 import CENTROS from './planeta/centros.js'
 import {monumentos} from './monumentos.js'
+import {CIELO,LUGAR,sol as astroSol,luna,muralla} from './cielo.js'
 import {D} from './data.js'
 import './globo.css'
 
 const RAD=Math.PI/180
 const punto=(lat,lon,r)=>{const p=(lon+180)*RAD,t=(90-lat)*RAD;return new THREE.Vector3(-Math.cos(p)*Math.sin(t)*r,Math.cos(t)*r,Math.sin(p)*Math.sin(t)*r)}
-const dominios=num=>num===20?D.filter(d=>/^20[a-d]$/.test(d.num)):D.filter(d=>d.num===String(num))
+const dominios=num=>typeof num!=='number'?[]:num===20?D.filter(d=>/^20[a-d]$/.test(d.num)):D.filter(d=>d.num===String(num))
 const cargar=src=>new Promise((ok,mal)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=mal;i.src=src})
 const limitar=(v,a,b)=>Math.min(b,Math.max(a,v))
 
 export default function Globo({abrir,marcados,pausa,falla}){
- const caja=useRef(null),api=useRef(null),marcas=useRef({})
+ const caja=useRef(null),api=useRef(null),marcas=useRef({}),astros=useRef({})
  const [sel,setSel]=useState(null),[listo,setListo]=useState(false)
  const pausado=useRef(pausa);pausado.current=pausa
  const holo=useRef(null),elegidoRef=useRef(sel);elegidoRef.current=sel
@@ -27,6 +28,7 @@ export default function Globo({abrir,marcados,pausa,falla}){
   r.setPixelRatio(Math.min(devicePixelRatio,1.5));el.prepend(r.domElement)
   const escena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50)
   const inclina=new THREE.Group(),gira=new THREE.Group();inclina.add(gira);escena.add(inclina)
+  escena.add(astroSol(),luna())
   // solo se vuelve a dibujar cuando algo cambió: quieto no gasta batería
   let sucio=true
   const carga=new THREE.TextureLoader()
@@ -40,9 +42,14 @@ export default function Globo({abrir,marcados,pausa,falla}){
   const luz=new THREE.CanvasTexture(lienzo);luz.colorSpace=THREE.SRGBColorSpace
   const capa=new THREE.Mesh(esfera,new THREE.MeshLambertMaterial({color:0x000000,emissive:0xffffff,map:luz,emissiveMap:luz,displacementMap:relieve,displacementScale:.055,transparent:true,depthWrite:false}))
   capa.scale.setScalar(1.003);capa.visible=false;gira.add(capa)
+  let mapa=null
+  const idsListo=cargar(ids).then(i=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0)
+   mapa={w:i.width,h:i.height,d:x.getImageData(0,0,i.width,i.height).data};api.current?.repintar()})
   cargar(alto).then(i=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0)
    const radio=(lat,lon)=>1+x.getImageData(Math.floor((lon/360+.5)*i.width)%i.width,Math.floor((.5-lat/180)*i.height),1,1).data[0]/255*.055
-   if(api.current){gira.add(monumentos(CENTROS,punto,radio));sucio=true}})
+   if(!api.current)return
+   gira.add(monumentos(CENTROS,punto,radio));sucio=true
+   idsListo.then(()=>{if(api.current){gira.add(muralla(mapa,punto,radio));sucio=true}})})
   const aire=new THREE.Mesh(new THREE.SphereGeometry(1.16,40,28),new THREE.ShaderMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
    vertexShader:'varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
    fragmentShader:'varying vec3 n;void main(){float k=pow(clamp(-n.z*1.9,0.,1.),2.2);gl_FragColor=vec4(.3,.7,1.,k);}'}))
@@ -53,9 +60,7 @@ export default function Globo({abrir,marcados,pausa,falla}){
   escena.add(new THREE.Points(cielo,new THREE.PointsMaterial({color:0xffffff,size:.07,transparent:true,opacity:.7})))
   const sol=new THREE.DirectionalLight(0xfff2dc,2.3);sol.position.set(-2,2,3);escena.add(sol,new THREE.AmbientLight(0x9fb4ff,1.1))
 
-  let mapa=null
-  cargar(ids).then(i=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0)
-   mapa={w:i.width,h:i.height,d:x.getImageData(0,0,i.width,i.height).data};api.current?.repintar()})
+
 
   const v={yaw:-Math.PI/2+10*RAD,pitch:.18,dist:3.9,vy:0,meta:null}
   let elegido=null,buscados=[]
@@ -110,14 +115,17 @@ export default function Globo({abrir,marcados,pausa,falla}){
    r.render(escena,cam)
    // el holograma flota encima del territorio elegido y lo sigue al girar
    const h=holo.current,n0=elegidoRef.current
-   if(h&&n0){const [lat,lon]=CENTROS[n0]
-    w.copy(punto(lat,lon,1.06)).applyMatrix4(gira.matrixWorld)
-    const frente=ojo.copy(cam.position).sub(w).normalize().dot(w.clone().normalize());w.project(cam)
+   if(h&&n0){const astro=LUGAR[n0]
+    if(astro)w.copy(astro);else w.copy(punto(...CENTROS[n0],1.06)).applyMatrix4(gira.matrixWorld)
+    const frente=astro?1:ojo.copy(cam.position).sub(w).normalize().dot(w.clone().normalize());w.project(cam)
     const W=el.clientWidth,H=el.clientHeight,x=(w.x+1)/2*W,y=(1-w.y)/2*H,a=h.offsetWidth,b=h.offsetHeight
     const izq=limitar(x-a/2,6,W-a-6),sube=y-b-34,abajo=sube<6&&y+44+b<H
     h.style.transform=`translate(${izq}px,${abajo?y+44:limitar(sube,6,H-b-6)}px)`
     h.style.setProperty('--x',`${limitar(x-izq,14,a-14)}px`)
     h.classList.toggle('abajo',abajo);h.classList.toggle('oculto',frente<.1)}
+   for(const [n,m] of Object.entries(astros.current)){if(!m)continue
+    w.copy(LUGAR[n]);w.y-=.2;w.project(cam)
+    m.style.transform=`translate(${(w.x+1)/2*el.clientWidth}px,${(1-w.y)/2*el.clientHeight}px) translate(-50%,0)`}
    for(const [n,m] of Object.entries(marcas.current)){if(!m)continue
     const [lat,lon]=CENTROS[n]
     w.copy(punto(lat,lon,1.06)).applyMatrix4(gira.matrixWorld)
@@ -135,18 +143,22 @@ export default function Globo({abrir,marcados,pausa,falla}){
  useEffect(()=>{api.current?.marcar(sel,clave?clave.split(',').map(Number):[])},[sel,clave])
  // al buscar, el planeta gira hasta el primer resultado
  useEffect(()=>{if(clave)api.current?.mirar(+clave.split(',')[0])},[clave])
- useEffect(()=>{if(sel)api.current?.mirar(sel)},[sel])
+ useEffect(()=>{if(typeof sel==='number')api.current?.mirar(sel)},[sel])
  const elegidos=sel?dominios(sel):[]
+ const astro=typeof sel==='string'?CIELO[sel]:null,extra=astro||(sel===41?CIELO.muro:null)
 
  return <div className="globo">
   <div className="globo-caja" ref={caja} role="application" aria-label="Planeta Battleworld en 3D. Arrastrá para girarlo.">
    {!listo&&<p className="globo-carga">Armando el planeta…</p>}
    {Object.keys(CENTROS).map(n=><button key={n} ref={e=>marcas.current[n]=e} className={`globo-num${+n===sel?' activo':''}`} onClick={()=>setSel(+n)} aria-label={`${n}, ${+n===20?'Manhattan':dominios(+n)[0]?.name}`}>{n}</button>)}
+   {Object.keys(LUGAR).map(k=><button key={k} ref={e=>astros.current[k]=e} className="globo-astro" onClick={()=>setSel(k)}>{k==='sol'?'Sol':'Luna'}</button>)}
    <div className="globo-zoom"><button onClick={()=>api.current?.zoom(.8)} aria-label="Acercar">+</button><button onClick={()=>api.current?.zoom(1.25)} aria-label="Alejar">−</button></div>
-   {sel&&<div className="holo" ref={holo} key={sel} role="dialog" aria-label={`Territorio ${sel}`}>
+   {sel&&<div className="holo" ref={holo} key={sel} role="dialog" aria-label={astro?astro.nombre:`Territorio ${sel}`}>
     <div className="holo-panel">
      <button className="holo-x" onClick={()=>setSel(null)} aria-label="Cerrar">×</button>
      {elegidos.length>1&&<b className="holo-titulo">20 · Manhattan</b>}
+     {astro&&<b className="holo-titulo">{astro.nombre}</b>}
+     {extra&&<div className="holo-extra"><img src={extra.img} alt=""/><small>{extra.sub}</small><p>{extra.texto}</p></div>}
      {elegidos.map(d=><div className={elegidos.length>1?'holo-fila':'holo-uno'} key={d.n}><span><small>{d.num}</small><strong>{d.name}</strong><em>{d.baron}</em></span><button onClick={()=>abrir(d.n)}>Entrar</button></div>)}
     </div>
    </div>}

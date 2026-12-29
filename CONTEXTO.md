@@ -115,3 +115,9 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 
 - El usuario pidió que la portada deje el estilo Doom: "futurista tipo holograma, tipo panel de visualización".
 - Último paquete: atlas-battleworld-v15.zip (con LEVANTAR.bat). Sin publicar en el artifact y sin repo en GitHub.
+
+### Versión 16 (rama claude/cielo-y-tarjetas, la más nueva)
+
+- Pedidos: sumar el muro (The Thing), el sol (Johnny Storm) y la luna; tarjetas cuadradas sin perder imágenes.
+- Arte en `public/img/cielo/`, textos en `src/cielo.js`. Miniaturas en `public/img/mini/` sin recorte.
+- Último paquete: atlas-battleworld-v16.zip.
