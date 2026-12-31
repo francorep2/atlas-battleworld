@@ -207,3 +207,9 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 ## Versión 27 (31/12/2026): Doomstadt en mármol y dorado
 
 ![Versión 27](vista-v27-marmol.jpg)
+
+## Versión 28 (31/12/2026): mejores portadas
+
+New Mars, The Hidden Isle of Agamotto, Manhattan 1610, The Far East y The Shield.
+
+![Versión 28](vista-v28-portadas.jpg)

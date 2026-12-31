@@ -187,3 +187,8 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Versión 27 (rama claude/doomstadt-marmol)
 
 - Pedido: Doomstadt en blanco tipo mármol con dorado, como God Emperor Doom. Tema claro en `themes.js` y bloque `.s-iron` al final de `dominio.css`. La barra de abajo sigue en holograma.
+
+### Versión 28 (rama claude/portadas-mejores)
+
+- New Mars no tiene portada propia: se usa su única viñeta, recortada sin el globo.
+- Agamotto usa una portada de Doctor Strange vol. 4 #3 (no es de Secret Wars); la isla quedó en la historia.
