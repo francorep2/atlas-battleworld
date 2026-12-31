@@ -139,5 +139,5 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 
 - El usuario eligió una URL pública con GitHub Pages, haciendo público el repo (avisado: código e imágenes de Marvel quedan a la vista).
 - `.github/workflows/pages.yml` compila y publica en cada cambio de `main`.
-- Pasos a cargo del usuario: repo público, Settings → Pages → Source: GitHub Actions, y unir el pull request.
-- URL esperada: https://francorep2.github.io/atlas-battleworld/
+- **Publicada el 31/12/2026:** https://francorep2.github.io/atlas-battleworld/ (repo público, pull request #1 unido). Se actualiza sola al unir cambios en `main`.
+- Donde arriba dice que la web o el repo son privados, ya no corre.
