@@ -98,16 +98,13 @@ header.simple+main{padding-top:14px}
 /* dominio: los botones llevan el color, la letra y la forma de cada dominio (tema en themes.js) */
 .detail{--bf:color-mix(in srgb,var(--c2) 60%,#000);--bt-txt:color-mix(in srgb,var(--ac) 25%,#fff);--bd:2px solid var(--ac);--br:6px}
 .detail.light{--bf:var(--ac);--bt-txt:#fff}
-.detail .bar{background:color-mix(in srgb,var(--c1) 80%,#000);border-top:3px solid var(--ac)}
-.detail.light .bar{background:var(--c1)}
-.detail .bar button,.detail .d-visor .cerrar,.detail .d-visor footer button,.detail .d-zonas button{background:var(--bf);color:var(--bt-txt);font-family:var(--df),sans-serif;letter-spacing:.03em;border:var(--bd);border-left:var(--bl,var(--bd));border-top:var(--bt,var(--bd));border-radius:var(--br);clip-path:var(--cp,none);box-shadow:var(--so,none)}
-.detail .bar button{min-height:46px;min-width:0;padding-inline:2px;white-space:nowrap;letter-spacing:0;font-size:calc(.95rem*var(--esc,1));line-height:1.15}
+.detail .d-visor .cerrar,.detail .d-visor footer button,.detail .d-zonas button{background:var(--bf);color:var(--bt-txt);font-family:var(--df),sans-serif;letter-spacing:.03em;border:var(--bd);border-left:var(--bl,var(--bd));border-top:var(--bt,var(--bd));border-radius:var(--br);clip-path:var(--cp,none);box-shadow:var(--so,none)}
 .detail .d-zonas button[aria-pressed=true]{background:var(--ac);color:var(--c1)}
 .detail .d-mapa button,.detail .d-mapa button.on,.detail .d-zonas i,.detail .d-zonas button[aria-pressed=true] i{background:var(--bf);color:var(--bt-txt);border:2px solid var(--ac);font-family:var(--df),sans-serif}
 .detail .d-zonas i{line-height:18px}
 .detail .d-mapa button.on,.detail .d-zonas button[aria-pressed=true] i{background:var(--ac);color:var(--c1);border-color:var(--c1)}
 .detail .d-mapa button{box-shadow:0 0 0 2px #0008}
-.detail .bar button:active,.detail .d-visor button:active,.detail .d-zonas button:active{filter:brightness(1.4)}
+.detail .d-visor button:active,.detail .d-zonas button:active{filter:brightness(1.4)}
 .detail.s-claw{--br:2px 16px 4px 18px}
 .detail.s-poster{--br:0;--bd:4px double var(--ac)}
 .detail.s-web{--br:16px 3px}
@@ -130,3 +127,7 @@ header.simple+main{padding-top:14px}
 .detail.s-deco{--br:0;--cp:polygon(8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px),0 8px,8px 8px)}
 .detail.s-hex{--br:0;--cp:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
 .detail.s-cut{--br:0;--cp:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+/* la barra de abajo va en holograma en todos los dominios */
+.detail .bar{background:#020a14;border-top:1px solid #5ff0ff66;box-shadow:0 -6px 24px #00c8ff33}
+.detail .bar button{min-height:46px;min-width:0;padding-inline:2px;white-space:nowrap;background:linear-gradient(#0d3a52cc,#051826ee);border:1px solid #5ff0ff99;border-radius:0;color:#d8fbff;font:600 .7rem/1.2 Orbitron,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 8px #00e0ff;box-shadow:inset 0 0 14px #00c8ff40,0 0 10px #00c8ff33;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.detail .bar button:active{filter:brightness(1.6)}

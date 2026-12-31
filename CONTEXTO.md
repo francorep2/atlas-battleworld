@@ -146,3 +146,8 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 
 - Pedidos: siguiente y botones de cada dominio (primero pidió holograma; después aclaró que adentro todo, botones incluidos, lleva el estilo de cada dominio), "La Mole" → "The Thing", quitar "Tus imágenes", sin imágenes en el panel del mapa, animación de carga al inicio.
 - Se borraron `src/images.js` y la galería. La carga está en `Carga` (src/main.jsx); no aparece si se entra directo a un dominio.
+
+### Versión 19 (rama claude/sin-dialogos)
+
+- **Regla del usuario:** ninguna imagen con diálogos, en ninguna parte. La primera imagen de cada dominio debe ser una portada o un arte que lo represente, no una viñeta. Revisar esto en cada imagen nueva (las versiones "Textless" de marvel.fandom.com suelen servir).
+- **Botones:** la barra Anterior / Ver atlas / Siguiente va en holograma (último pedido); los demás botones del dominio llevan el estilo de cada dominio.

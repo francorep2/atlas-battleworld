@@ -148,3 +148,11 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 
 ![Carga](vista-v18-carga.jpg)
 ![Botones de cada dominio](vista-v18-botones.jpg)
+
+## Versión 19 (31/12/2026): sin diálogos en las imágenes
+
+- Se cambiaron por portadas sin diálogos: Greenland (resumen y dinosaurio), Egypta y New Mars.
+- En Thors #4 se borró el globo de diálogo; en el mapa de Greenland, el texto del recuadro.
+- Anterior / Ver atlas / Siguiente vuelven al estilo holograma en todos los dominios.
+
+![Versión 19](vista-v19-sin-dialogos.jpg)
