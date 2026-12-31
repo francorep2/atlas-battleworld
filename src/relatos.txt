@@ -8,7 +8,6 @@ R: Una tierra salvaje, arrasada por la radiación gamma y llena de Hulks. Es el 
 B: El Red King, que manda desde su castillo en Mud Kingdom.
 H: Greenland no siempre fue así. Alguna vez fue un mundo en paz, hasta que A.I.M., una organización de científicos criminales, lo bombardeó entero con bombas gamma. Buena parte quedó convertida en un páramo, poblado por monstruos y por Hulks de todo tipo. Hoy es el dominio más grande de Battleworld, y el Red King es su barón: gobierna desde el Mud Kingdom, en guerra con las tribus Hulk.
 H: Lejos de ahí, en la arena de gladiadores de Doom, pelea Steve Rogers junto a Devil, su dinosaurio rojo. Steve busca a Bucky, su mejor amigo. Después de cometer crímenes en la arena, el propio dios emperador le encarga un trabajo: entrar a Greenland y matar al Red King, que según le dicen tiene prisionero a Bucky.
-I: dino|Devil Dinosaur en el Mud Kingdom
 H: Apenas cruzan la frontera los atacan insectos Hulk. Los salva Doc Green, un Hulk que, a diferencia del resto, puede pensar y hablar. Se ofrece a guiarlos, y Steve acepta.
 H: El camino casi los mata varias veces. Primero es una planta que se come Hulks. Después, una estampida de Hulks toro que los separa de Devil. Steve y Doc Green escapan por un río, terminan en el lago gamma y una criatura con tentáculos arrastra a Steve al fondo, hasta que Devil aparece y la mata de un mordisco.
 I: singh|Los Hulks de Greenland
