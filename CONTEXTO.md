@@ -196,3 +196,8 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Versión 29 (rama claude/footer-copyright)
 
 - Pie de página con © MARVEL y aclaración de guía de fans no oficial. No quitar la aclaración: el sitio no es de Marvel.
+
+### Versión 30 (rama claude/holograma-animado)
+
+- Pedido: holograma más inmersivo. Todo está en `src/efectos.css`; respeta "reducir movimiento".
+- El usuario se quejó antes de lentitud: animar solo transform/opacity y probar en su celular.

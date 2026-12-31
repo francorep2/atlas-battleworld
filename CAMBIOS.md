@@ -217,3 +217,9 @@ New Mars, The Hidden Isle of Agamotto, Manhattan 1610, The Far East y The Shield
 ## Versión 29 (31/12/2026): pie con derechos
 
 ![Versión 29](vista-v29-footer.jpg)
+
+## Versión 30 (31/12/2026): holograma animado
+
+- Interferencia en el título, barrido de escaneo, aros del proyector, onda en el número elegido, paneles que se proyectan y reflejos en pestañas y barra.
+
+![Versión 30](vista-v30-holograma.gif)
