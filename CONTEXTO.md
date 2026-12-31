@@ -248,3 +248,7 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Versión 41 (rama claude/que-es-battleworld)
 
 - El usuario eligió "Botón bajo el título". Textos en `src/Historia.jsx`; no cuenta el final de Secret Wars.
+
+### Versión 42 (rama claude/boton-historia-abajo)
+
+- "¿Qué es Battleworld?" va abajo de todo, antes del pie, en holograma amarillo.
