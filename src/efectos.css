@@ -6,28 +6,23 @@
  header.simple h1::after{animation:ef-linea 3.2s ease-in-out infinite}
  @keyframes ef-interf{0%,90%,100%{transform:none;opacity:1}91%{transform:translateX(-3px) skewX(-8deg);text-shadow:4px 0 #ff4fd8aa,-4px 0 #5ff2ff}93%{transform:translateX(3px);opacity:.7}95%{transform:none;opacity:1}}
  @keyframes ef-linea{50%{opacity:.35;transform:scaleX(.7)}}
- /* visor: barrido de escaneo y esquinas que laten */
- header.simple+main .visor{clip-path:inset(-4px)}
+ /* visor: esquinas que laten */
  header.simple+main .visor::before{animation:ef-esquinas 2.6s ease-in-out infinite}
- header.simple+main .visor::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(transparent 82%,#5ff2ff14 92%,#bffaff3d 99%,transparent);animation:ef-barrido 4.5s linear infinite}
  @keyframes ef-esquinas{50%{opacity:.4;transform:scale(1.008)}}
- @keyframes ef-barrido{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
  /* aros del proyector detrás del planeta */
  header.simple+main .globo-caja::before{content:'';position:absolute;left:2%;top:50%;width:96%;aspect-ratio:1;margin-top:-48%;border-radius:50%;border:1px dashed #5ff2ff55;box-shadow:0 0 0 10px #5ff2ff0a,inset 0 0 0 14px #5ff2ff08;animation:ef-giro 40s linear infinite;pointer-events:none}
  @keyframes ef-giro{to{rotate:360deg}}
  /* número elegido: onda que se expande */
  header.simple+main .globo-num.activo::after,.m2-num.activo::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid #5ff2ff;animation:ef-onda 1.3s ease-out infinite}
  @keyframes ef-onda{from{transform:scale(1);opacity:.9}to{transform:scale(2.4);opacity:0}}
- /* paneles: se proyectan, se escanean y su contenido entra de a uno */
- .holo-panel::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 70%,#5ff2ff26 88%,#dffcff55 90%,transparent 92%);animation:ef-barrido 2.8s linear infinite}
+ /* paneles: se proyectan y su contenido entra de a uno */
  .holo-panel>*,.m2-panel>*{animation:ef-entra .4s .12s both}
  .holo-panel>:nth-child(3),.m2-panel>:nth-child(3){animation-delay:.2s}
  .holo-panel>:nth-child(n+4),.m2-panel>:nth-child(n+4){animation-delay:.28s}
  .holo-panel>.holo-x,.m2-panel>.m2-x{animation:none}
  @keyframes ef-entra{from{opacity:0;transform:translateX(-14px)}}
- .m2-panel{background:linear-gradient(transparent 40%,#5ff2ff1f 50%,transparent 60%) 0 0/100% 260%,#04202cf2;animation:ef-proyecta .35s ease-out,ef-fondo 3s .35s linear infinite}
+ .m2-panel{animation:ef-proyecta .35s ease-out}
  @keyframes ef-proyecta{from{opacity:0;transform:scaleY(.05)}60%{opacity:1;transform:scaleY(1.04)}}
- @keyframes ef-fondo{from{background-position:0 160%,0 0}to{background-position:0 -60%,0 0}}
  /* pestaña activa y botones: reflejo que pasa */
  header.simple+main .views button[aria-pressed=true],.detail .bar button{position:relative;overflow:hidden}
  header.simple+main .views button[aria-pressed=true]::after,.detail .bar button::after{content:'';position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent,#dffcff55,transparent);transform:translateX(-120%);animation:ef-reflejo 4.2s ease-in-out infinite}
