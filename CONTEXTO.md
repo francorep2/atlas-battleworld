@@ -206,3 +206,45 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 
 - El usuario no quiere animaciones de escaneo/barrido.
 - Se probaron objetos 3D repartidos por cada territorio y **no le gustaron**: queda un solo monumento por territorio.
+
+### Versión 32 (rama claude/sol-luna-orbita)
+
+- El usuario eligió "Sol y Luna chicos y que roten". Posición en `LUGAR` (`src/cielo.js`): latitud, longitud, distancia.
+- Los hijos de los paneles se animan con transform; la cruz necesita `z-index` (ver `src/efectos.css`).
+
+### Versión 33 (rama claude/transicion-telon)
+
+- Pedido: que parezca que la pantalla se cierra y se abre otra, estilo holograma de Tony Stark. `useTelon` en `src/main.jsx` y `.telon` en `src/efectos.css`.
+- Con "reducir movimiento" el cambio es directo.
+
+### Versión 34 (rama claude/zoom-al-tocar)
+
+- El usuario eligió zoom para territorios, Sol y Luna (`enfocar`/`soltar` en `src/Globo.jsx`).
+
+### Versión 35 (rama claude/panel-escudo)
+
+- La ficha del mapa del 41 (The Shield) no lleva explicación: nombre y "The Thing".
+
+### Versión 36 (rama claude/astros-fijos)
+
+- Reemplaza la órbita de la v32: el usuario no quiere Sol ni Luna sobre el planeta. Fijos en `LUGAR` (`src/cielo.js`); el zoom mueve la cámara (`tx/ty` en `src/Globo.jsx`).
+
+### Versión 37 (rama claude/entrada-directa)
+
+- El usuario eligió "La portada es el inicio": no hay pantalla previa; `Escena` en `src/Dominio.jsx` lleva el nombre animado sobre `a1`.
+
+### Versión 38 (rama claude/mapa-zonas-popup)
+
+- Ficha de zona sobre el mapa interno (`.d-ficha`); ya no hay cartel de texto debajo. La lista de nombres sigue.
+
+### Versión 39 (rama claude/saga-comics)
+
+- La saga sale de `comics` en `src/data.js` sin número de ejemplar. 20b usa "Last Days" (sus cuatro series llevaron ese rótulo); 23 no tiene saga.
+
+### Versión 40 (rama claude/mapa-limpio)
+
+- El botón "Mapa" reinicia (`alMapa` en `src/main.jsx`); desde Tarjetas lleva al 3D.
+
+### Versión 41 (rama claude/que-es-battleworld)
+
+- El usuario eligió "Botón bajo el título". Textos en `src/Historia.jsx`; no cuenta el final de Secret Wars.

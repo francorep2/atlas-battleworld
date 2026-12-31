@@ -74,7 +74,7 @@ export default function Mapa2D({zonas,D,abrir,marcados}){
   {sel!==null&&<div className="m2-ui m2-panel" role="dialog" aria-label={`Territorio ${num}`}>
    <button className="m2-x" onClick={()=>setSel(null)} aria-label="Cerrar">×</button>
    {num==='20'&&<b className="m2-titulo">20 · Manhattan</b>}
-   {elegidos.map(d=><div className="m2-fila" key={d.n}><span><small>{d.num}</small><strong>{d.name}</strong>{num!=='20'&&<em>{d.baron}</em>}</span><button onClick={()=>abrir(d.n)}>Entrar</button></div>)}
+   {elegidos.map(d=><div className="m2-fila" key={d.n}><span><small>{d.num}</small><strong>{d.name}</strong>{num!=='20'&&<em>{d.num==='41'?'The Thing':d.baron}</em>}</span><button onClick={()=>abrir(d.n)}>Entrar</button></div>)}
   </div>}
  </div>
 }

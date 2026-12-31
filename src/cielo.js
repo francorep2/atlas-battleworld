@@ -6,10 +6,10 @@ import modelo from './luna.glb?url'
 
 export const CIELO={
  sol:{nombre:'El Sol',sub:'Johnny Storm',texto:'Doom condenó a Johnny Storm por rebelde y dejó que Susan eligiera el castigo: ella lo subió al cielo, donde arde como el sol de Battleworld.'},
- luna:{nombre:'La Luna',sub:'Knowhere',texto:'La cabeza de un Celestial que vino a reclamar este mundo. Doom lo destruyó y dejó la cabeza flotando como advertencia.'},
- muro:{sub:'El muro es The Thing',texto:'Doom convenció a Ben Grimm de volverse parte del Escudo, la muralla que separa los dominios de los horrores del otro lado.'}
+ luna:{nombre:'La Luna',sub:'Knowhere',texto:'La cabeza de un Celestial que vino a reclamar este mundo. Doom lo destruyó y dejó la cabeza flotando como advertencia.'}
 }
-export const LUGAR={sol:new THREE.Vector3(-.95,.96,0),luna:new THREE.Vector3(.97,.9,0)}
+// fijos en el espacio, a los costados del planeta
+export const LUGAR={sol:new THREE.Vector3(-1.04,1,0),luna:new THREE.Vector3(1.04,.98,0)}
 
 const azar=i=>{const s=Math.sin(i*91.7)*43758.5;return s-Math.floor(s)}
 
@@ -25,7 +25,7 @@ export function sol(){
  const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),r=x.createRadialGradient(64,64,10,64,64,64)
  r.addColorStop(0,'rgba(255,220,120,.9)');r.addColorStop(1,'rgba(255,120,0,0)');x.fillStyle=r;x.fillRect(0,0,128,128)
  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),blending:THREE.AdditiveBlending,depthWrite:false}))
- halo.scale.setScalar(.62);g.add(halo);g.position.copy(LUGAR.sol);return g
+ halo.scale.setScalar(.62);g.add(halo);g.scale.setScalar(.42);g.position.copy(LUGAR.sol);return g
 }
 
 // modelo hecho en Blender (herramientas/luna.py)
@@ -38,7 +38,7 @@ export function luna(listo){
     o.material=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,emissive:0x0a1418})}})
   scene.scale.setScalar(.16);scene.rotation.y=1;g.add(scene);listo()
  })
- g.position.copy(LUGAR.luna);return g
+ g.scale.setScalar(.48);g.position.copy(LUGAR.luna);return g
 }
 
 // rocas naranjas a lo largo de la franja 41 (se lee del mapa de identificadores)

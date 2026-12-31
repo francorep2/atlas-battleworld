@@ -10,6 +10,7 @@ import Mapa2D from './Mapa2D.jsx'
 import Globo from './Globo.jsx'
 import './holo.css'
 import './efectos.css'
+import Historia from './Historia.jsx'
 const ZONAS=[['1', 936, 294], ['2', 1019, 335], ['3', 368, 564], ['4', 477, 462], ['5', 477, 605], ['6', 505, 531], ['7', 602, 427], ['8', 564, 573], ['9', 628, 518], ['10', 716, 662], ['11', 624, 582], ['12', 741, 537], ['13', 835, 689], ['14', 836, 518], ['15', 834, 598], ['16', 772, 712], ['17', 730, 786], ['18', 869, 472], ['19', 944, 553], ['20', 891, 563], ['21', 909, 633], ['22', 982, 713], ['23', 808, 762], ['24', 845, 786], ['25', 937, 792], ['26', 1055, 765], ['27', 1214, 605], ['28', 1137, 702], ['29', 1100, 556], ['30', 1247, 487], ['31', 1379, 639], ['32', 1368, 484], ['33', 1451, 505], ['34', 1137, 492], ['35', 1239, 809], ['36', 1239, 721], ['37', 509, 836], ['38', 577, 909], ['39', 713, 909], ['40', 974, 894], ['41', 760, 843], ['3', 1529, 575], ['37', 1376, 810], ['38', 1252, 907], ['7', 568, 452], ['17', 765, 760], ['28', 1100, 748], ['18', 869, 510]]
 
 const fromHash=()=>{const m=location.hash.match(/^#dominio-(\d+)$/);return m&&D[m[1]-1]?+m[1]:null}
@@ -28,7 +29,7 @@ function Detail({n,go,close}){
   <Dominio key={n} d={d} th={th} entrada={ENTRY[th.entry]} swipe={(e,i)=>{if(e.pointerType==='touch'&&Math.abs(i.offset.x)>70&&Math.abs(i.offset.x)>Math.abs(i.offset.y)*1.5)go(i.offset.x<0?1:-1)}}/>
   <nav className="bar">
    <button onClick={()=>go(-1)}>← Anterior</button>
-   <button onClick={close}>Ver atlas</button>
+   <button onClick={close}>Mapa</button>
    <button onClick={()=>go(1)}>Siguiente →</button>
   </nav>
  </motion.div>
@@ -46,31 +47,44 @@ function Carga({listo,fin}){
  </motion.button>
 }
 
+// la pantalla se cierra, cambia lo que hay detrás y se vuelve a abrir
+function useTelon(){
+ const [fase,setFase]=useState(null),ocupado=useRef(false),relojes=useRef([])
+ useEffect(()=>()=>relojes.current.forEach(clearTimeout),[])
+ const telon=useCallback(cambio=>{
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return cambio()
+  if(ocupado.current)return
+  ocupado.current=true;setFase('cierra')
+  relojes.current=[setTimeout(()=>{cambio();setFase('abre')},330),setTimeout(()=>{setFase(null);ocupado.current=false},920)]
+ },[])
+ return [telon,fase&&<div className={`telon ${fase}`} aria-hidden="true"><i/><b/><span><u/><u/><u/></span></div>]
+}
 function App(){
  const [sel,setSel]=useState(fromHash),[,setDir]=useState(1),[q,setQ]=useState(''),[view,setView]=useState('globo'),[cargando,setCargando]=useState(()=>!fromHash()),[armado,setArmado]=useState(false)
  const open=n=>{location.hash=n?`dominio-${n}`:'atlas';setSel(n)}
  const go=useCallback(s=>{setDir(s);setSel(c=>{const n=(c-1+s+D.length)%D.length+1;history.replaceState(null,'',`#dominio-${n}`);return n})},[])
+ const [telon,cortina]=useTelon()
+ // "Mapa" vuelve al mapa como al principio: sin búsqueda ni nada elegido
+ const [reinicio,setReinicio]=useState(0),[historia,setHistoria]=useState(false)
+ const alMapa=()=>{setQ('');setView(v=>v==='tarjetas'?'globo':v);setReinicio(n=>n+1);open(null)}
  useEffect(()=>{const f=()=>setSel(fromHash());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[])
  useEffect(()=>{document.body.style.overflow=sel?'hidden':''
   if(!sel)return
-  const k=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')open(null)}
+  const k=e=>{if(e.key==='ArrowRight')telon(()=>go(1));if(e.key==='ArrowLeft')telon(()=>go(-1));if(e.key==='Escape')telon(alMapa)}
   addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[sel,go])
  const list=D.filter(d=>norm(`${d.num} ${d.name} ${d.baron} ${d.comics}`).includes(norm(q)))
  return <MotionConfig reducedMotion="user">
   <AnimatePresence>{cargando&&<Carga key="carga" listo={armado} fin={()=>setCargando(false)}/>}</AnimatePresence>
-  <header inert={!!sel} className="simple"><h1>Battleworld</h1></header>
-  <main inert={!!sel}>
+  <header inert={!!sel||historia} className="simple"><h1>Battleworld</h1><button className="que-es" onClick={()=>telon(()=>setHistoria(true))}>¿Qué es Battleworld?</button></header>
+  <main inert={!!sel||historia}>
    <div className="tools">
     <input id="q" type="search" placeholder="Buscar dominio, barón o cómic" value={q} onChange={e=>setQ(e.target.value)} aria-label="Buscar"/>
    </div>
-   <div className="views">{[['globo','3D'],['mapa','2D'],['tarjetas','Tarjetas']].map(([k,l])=><button key={k} aria-pressed={view===k} onClick={()=>setView(k)}>{l}</button>)}</div>
-   <AnimatePresence mode="wait" initial={false}><motion.div key={view} className="vista"
-    initial={{opacity:0,scale:.86,y:24,skewX:-5}} animate={{opacity:[0,1,.45,1],scale:1,y:0,skewX:0}}
-    exit={{opacity:0,scale:1.08,skewX:5,transition:{duration:.18}}} transition={{duration:.42,ease:'easeOut'}}>
-   {view==='globo'&&<div className="visor"><Globo pausa={!!sel} abrir={n=>{setDir(1);open(n)}} falla={()=>{setView('mapa');setArmado(true)}} alListo={()=>setArmado(true)} marcados={q?[...new Set(list.map(d=>parseInt(d.num)))]:[]}/></div>}
+   <div className="views">{[['globo','3D'],['mapa','2D'],['tarjetas','Tarjetas']].map(([k,l])=><button key={k} aria-pressed={view===k} onClick={()=>view!==k&&telon(()=>setView(k))}>{l}</button>)}</div>
+   {view==='globo'&&<div className="visor"><Globo reinicio={reinicio} pausa={!!sel||historia} abrir={n=>{setDir(1);open(n)}} falla={()=>{setView('mapa');setArmado(true)}} alListo={()=>setArmado(true)} marcados={q?[...new Set(list.map(d=>parseInt(d.num)))]:[]}/></div>}
    {view==='mapa'&&<>
     <motion.div className="visor" initial={{opacity:.4,scale:.97}} animate={{opacity:1,scale:1}}>
-     <Mapa2D zonas={ZONAS} D={D} abrir={n=>{setDir(1);open(n)}} marcados={q?list.map(d=>d.num):[]}/>
+     <Mapa2D key={reinicio} zonas={ZONAS} D={D} abrir={n=>{setDir(1);open(n)}} marcados={q?list.map(d=>d.num):[]}/>
     </motion.div>
     <p className="globo-ayuda">Arrastrá para moverte, pellizcá o tocá dos veces para acercar y tocá un número.</p>
    </>}
@@ -80,11 +94,12 @@ function App(){
       <img className="card-img" src={`img/mini/${d.num}.webp`} alt="" loading="lazy" decoding="async"/><span className="info"><span className="num">{d.num}</span><strong>{d.name}</strong><small>{d.baron}</small></span>
      </button></motion.li>)}</AnimatePresence>
    </motion.ul>}
-   </motion.div></AnimatePresence>
    {!list.length&&<p className="empty">Ningún dominio coincide. Probá con otra palabra.</p>}
    <footer><p>Marvel Comics y sus personajes e imágenes © MARVEL. Todos los derechos reservados.</p><p>Guía de fans, no oficial y sin relación con Marvel.</p></footer>
   </main>
-  <AnimatePresence>{sel&&<Detail key="detail" n={sel} go={go} close={()=>open(null)}/>}</AnimatePresence>
+  <AnimatePresence>{sel&&<Detail key="detail" n={sel} go={x=>telon(()=>go(x))} close={()=>telon(alMapa)}/>}</AnimatePresence>
+  <AnimatePresence>{historia&&<Historia cerrar={()=>telon(()=>setHistoria(false))}/>}</AnimatePresence>
+  {cortina}
  </MotionConfig>
 }
 createRoot(document.getElementById('root')).render(<App/>)

@@ -26,8 +26,7 @@
 .holo-fila{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border-top:1px solid #5ff2ff44;padding:4px 0}
 .holo-fila em{display:none}
 .holo-fila strong{font-size:.88rem}
-.globo-astro{position:absolute;left:0;top:0;min-width:52px;padding:3px 10px;border:1px solid #5ff2ff;border-radius:20px;background:#04202ccc;color:#dffcff;font:700 11px/1.4 system-ui,sans-serif;cursor:pointer}
+.globo-astro{position:absolute;left:0;top:0;min-width:40px;padding:2px 8px;border:1px solid #5ff2ff;border-radius:20px;background:#04202ccc;color:#dffcff;font:700 10px/1.4 system-ui,sans-serif;cursor:pointer}
 .holo-extra p{font-size:.76rem;line-height:1.35;margin:2px 0 4px;text-align:left}
-.holo.sin-rayo::after{display:none}
-.holo.sin-rayo{width:calc(100% - 12px)}
-.holo.sin-rayo .holo-titulo{margin-bottom:0}
+.holo.ancho{width:calc(100% - 12px)}
+.holo.ancho .holo-titulo{margin-bottom:0}

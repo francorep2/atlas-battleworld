@@ -231,3 +231,66 @@ New Mars, The Hidden Isle of Agamotto, Manhattan 1610, The Far East y The Shield
 - Los objetos 3D extra se probaron y se sacaron a pedido.
 
 ![Versión 31](vista-v31-3d.jpg)
+
+## Versión 32 (31/12/2026): Sol y Luna en órbita
+
+- Más chicos y giran junto con el mapa.
+- Arreglo: la cruz de los paneles de Sol, Luna y Manhattan no respondía.
+
+![Versión 32](vista-v32-sol-luna.jpg)
+
+## Versión 33 (31/12/2026): la pantalla se cierra y se abre
+
+- Al cambiar entre 3D, 2D y Tarjetas, y con Anterior, Siguiente y Mapa.
+- "Ver atlas" ahora se llama "Mapa".
+
+![Versión 33](vista-v33-telon.jpg)
+
+## Versión 34 (31/12/2026): zoom al tocar
+
+- El mapa 3D se acerca al territorio, al Sol o a la Luna, y vuelve al zoom normal al cerrar o tocar afuera.
+- El Sol y la Luna se abren tocando el nombre o el modelo, y el panel sale de ellos.
+
+![Versión 34](vista-v34-zoom.jpg)
+
+## Versión 35 (31/12/2026): ficha del muro
+
+Al tocarlo en los mapas muestra solo el nombre y "The Thing".
+
+![Versión 35](vista-v35-escudo.jpg)
+
+## Versión 36 (31/12/2026): Sol y Luna fijos en el espacio
+
+Más chicos, a los costados del planeta; al tocarlos la cámara va hasta ellos.
+
+![Versión 36](vista-v36-astros.jpg)
+
+## Versión 37 (31/12/2026): sin "Tocá para entrar"
+
+La portada es el inicio de cada dominio: se anima igual que antes y el resumen está justo debajo.
+
+![Versión 37](vista-v37-entrada.jpg)
+
+## Versión 38 (31/12/2026): mapa de Greenland
+
+La información de cada zona aparece sobre el mapa, junto al número, como en el de Battleworld.
+
+![Versión 38](vista-v38-mapa-zonas.jpg)
+
+## Versión 39 (31/12/2026): saga en Cómics Relacionados
+
+El nombre del arco o saga va en grande, con la letra y el color del dominio.
+
+![Versión 39](vista-v39-saga.jpg)
+
+## Versión 40 (31/12/2026): "Mapa" vuelve al mapa limpio
+
+Sin territorio elegido, sin búsqueda y con el zoom normal.
+
+![Versión 40](vista-v40-mapa-limpio.jpg)
+
+## Versión 41 (31/12/2026): ¿Qué es Battleworld?
+
+Botón bajo el título que abre la historia contada por pasos, con estilo holograma.
+
+![Versión 41](vista-v41-historia.jpg)
