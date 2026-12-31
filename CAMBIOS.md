@@ -196,3 +196,10 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Imágenes corregidas: New Mars, The Hidden Isle of Agamotto, Doomstadt y The Far East. Valley of Flame pasa a tener carpeta propia.
 
 ![Versión 25](vista-v25-imagenes.jpg)
+
+## Versión 26 (31/12/2026): Doomstadt y las "O"
+
+- Al entrar a Doomstadt aparece God Emperor Doom en su trono; la ciudad queda en la historia.
+- Ahora sí: las dos O de Doom se ven separadas.
+
+![Versión 26](vista-v26-doomstadt.jpg)

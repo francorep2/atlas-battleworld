@@ -248,6 +248,7 @@ P: Los Thors|La policía.
 R: La capital de Battleworld y el trono del dios emperador.
 B: Victor Von Doom, que creó este mundo y lo gobierna.
 H: El multiverso se está terminando. Los universos chocan de a dos y el último choque enfrenta a la Tierra 616 con la Ultimate. Mientras los héroes pelean, Reed Richards prepara una balsa salvavidas para un puñado de personas. Antes, Doom se había plantado frente a los Beyonders, los responsables de la destrucción.
+I: ciudad|Castle Doom, en Doomstadt
 H: Doom les quitó el poder y con los restos del multiverso armó Battleworld. Desde Doomstadt reina como dios, con Stephen Strange de sheriff, Valeria a cargo de la ciencia y los Thors como policía. Nadie recuerda el mundo de antes. Hasta que se abre la balsa y aparecen sobrevivientes que sí lo recuerdan.
 H: Strange sabe quiénes son y muere por protegerlos. Doom manda buscarlos por todos los dominios, mientras guarda abajo de su jardín el secreto de su poder: el Hombre Molécula.
 H!: Los sobrevivientes juntan fuerzas, los dominios se rebelan y Reed Richards llega hasta Doom. Termina ganándole la disputa por ese poder y el multiverso vuelve a nacer.

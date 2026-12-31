@@ -123,4 +123,4 @@ header.simple+main{padding-top:14px}
 .detail .bar button:active{filter:brightness(1.6)}
 
 /* sin ligaduras: Cinzel Decorative entrelazaba las dos O de Doom */
-body,body *{font-variant-ligatures:none}
+body,body *{font-variant-ligatures:none!important;font-kerning:none!important}
