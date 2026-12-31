@@ -105,3 +105,8 @@
 .d-caida img{height:62%;object-fit:contain;margin-top:2%}
 .d-estante img{height:auto;object-fit:contain}
 .d-visor img{max-height:100%;object-fit:contain}
+
+/* las imágenes grandes se funden con el fondo, sin borde recto abajo */
+.d-escena.con-arte .d-vista,.d-caida img,.d-historia img{-webkit-mask-image:linear-gradient(#000 68%,#000c 80%,#0005 91%,#0000);mask-image:linear-gradient(#000 68%,#000c 80%,#0005 91%,#0000)}
+.d-escena.con-arte .d-relato{margin-top:-28px}
+.d-historia img{box-shadow:none}

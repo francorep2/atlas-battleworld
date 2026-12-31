@@ -170,3 +170,9 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Números de tamaño fijo y con más margen para acertar.
 
 ![Versión 21](vista-v21-mapa2d.jpg)
+
+## Versión 22 (31/12/2026): imágenes fundidas con el fondo
+
+- Entrada, resumen e historia: las imágenes se pierden de a poco en el fondo, sin corte recto abajo.
+
+![Versión 22](vista-v22-degradado.jpg)
