@@ -24,9 +24,9 @@ export const portada=num=>{const dir=RELATOS[num]?.img||num;return hay(dir,'a1')
 export const CHICA={'Press Start 2P':.5,Monoton:.7,Audiowide:.72,Orbitron:.68,'Cinzel Decorative':.68,'Playfair Display':.8,'Uncial Antiqua':.8,UnifrakturCook:.95,'Special Elite':.82,Rye:.78,'Russo One':.8,Creepster:.95,Fredoka:.85,'Ma Shan Zheng':.95,Cinzel:.75,Nosifer:.62}
 
 function Escena({img,num,children,temblor}){
- return <motion.section className="d-escena" initial="fuera" whileInView="dentro" viewport={{amount:.45}}>
+ return <motion.section className={`d-escena${img?' con-arte':''}`} initial="fuera" whileInView="dentro" viewport={{amount:.2}}>
   {img?<><img className="d-bruma" src={img} alt=""/>
-   <motion.img className="d-vista" src={img} alt="" variants={{fuera:{scale:1.25,opacity:.25},dentro:{scale:1.02,opacity:1,x:temblor?[0,-9,7,-4,0]:0}}} transition={{duration:1.6,ease:'easeOut',x:{duration:.5,delay:.2}}}/></>:<Scene num={num}/>}
+   <motion.img className="d-vista" src={img} alt="" variants={{fuera:{scale:1.08,opacity:.25},dentro:{scale:1,opacity:1,x:temblor?[0,-9,7,-4,0]:0}}} transition={{duration:1.6,ease:'easeOut',x:{duration:.5,delay:.2}}}/></>:<Scene num={num}/>}
   <motion.div className="d-relato" variants={{fuera:{opacity:0,y:60},dentro:{opacity:1,y:0}}} transition={{duration:.7,delay:.25}}>{children}</motion.div>
  </motion.section>
 }
