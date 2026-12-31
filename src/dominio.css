@@ -134,7 +134,8 @@
 .d-escena:not(.con-arte) .d-portada{position:absolute;inset:0}
 .d-escena:not(.con-arte) .d-caida{position:absolute;inset:0}
 .d-escena.con-arte .d-relato{margin-top:0}
-.d-escena.con-arte{min-height:0}
+/* reserva la pantalla mientras carga la portada: si no, por un instante asoma "La historia" */
+.d-escena.con-arte{min-height:100%}
 
 /* mapa interno: la información de cada zona aparece sobre el mapa */
 .d-mapabox{position:relative;max-width:620px;margin:16px auto 0}

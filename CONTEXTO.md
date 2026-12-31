@@ -252,3 +252,7 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Versión 42 (rama claude/boton-historia-abajo)
 
 - "¿Qué es Battleworld?" va abajo de todo, antes del pie, en holograma amarillo.
+
+### Versión 43 (rama claude/parpadeo-entrada)
+
+- `.d-escena.con-arte{min-height:100%}`: no quitar, evita que la historia se vea un instante al entrar.
