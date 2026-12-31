@@ -31,4 +31,3 @@
 .holo.sin-rayo::after{display:none}
 .holo.sin-rayo{width:calc(100% - 12px)}
 .holo.sin-rayo .holo-titulo{margin-bottom:0}
-.globo-caja.cerca .globo-num{visibility:hidden!important}

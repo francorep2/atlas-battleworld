@@ -182,3 +182,24 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Egypta → Egyptia, The Eye of Agamotto → The Hidden Isle of Agamotto, Attilan → New Attilan, Marvel 616 / 1610 → Manhattan 616 / 1610.
 
 ![Versión 23](vista-v23-nombres.jpg)
+
+## Versión 24 (31/12/2026): la luna no se mueve
+
+- Al tocar la luna se queda en su lugar; solo aparece la ficha.
+
+![Versión 24](vista-v24-luna.jpg)
+
+## Versión 25 (31/12/2026): imágenes revisadas y de borde a borde
+
+- Las imágenes ocupan todo el ancho.
+- Doom ya no sale con las dos O entrelazadas.
+- Imágenes corregidas: New Mars, The Hidden Isle of Agamotto, Doomstadt y The Far East. Valley of Flame pasa a tener carpeta propia.
+
+![Versión 25](vista-v25-imagenes.jpg)
+
+## Versión 26 (31/12/2026): Doomstadt y las "O"
+
+- Al entrar a Doomstadt aparece God Emperor Doom en su trono; la ciudad queda en la historia.
+- Ahora sí: las dos O de Doom se ven separadas.
+
+![Versión 26](vista-v26-doomstadt.jpg)

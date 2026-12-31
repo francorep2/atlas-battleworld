@@ -64,8 +64,6 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
 
   const v={yaw:-Math.PI/2+10*RAD,pitch:.18,dist:3.9,vy:0,meta:null}
   let elegido=null,buscados=[]
-  // al elegir la luna se acerca para poder ver el modelo
-  const acercar=si=>{laLuna.position.copy(si?new THREE.Vector3(0,.3,1.2):LUGAR.luna);laLuna.scale.setScalar(si?2:1);sucio=true}
   const pintar=()=>{if(!mapa)return
    const x=lienzo.getContext('2d'),img=x.createImageData(mapa.w,mapa.h),set=new Set([...buscados,elegido])
    for(let p=0;p<mapa.w*mapa.h;p++){const n=mapa.d[p*4];if(!n||!set.has(n))continue
@@ -74,7 +72,7 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
    x.putImageData(img,0,0);luz.needsUpdate=true;capa.visible=set.size>1||elegido!==null;sucio=true}
   api.current={
    repintar:pintar,
-   marcar(e,b){elegido=e;acercar(e==='luna');buscados=b;pintar()},
+   marcar(e,b){elegido=e;buscados=b;pintar()},
    zoom(f){v.dist=limitar(v.dist*f,1.75,6);sucio=true},
    mirar(n){const [lat,lon]=CENTROS[n];let y=-Math.PI/2-lon*RAD
     y+=Math.round((v.yaw-y)/(2*Math.PI))*2*Math.PI
@@ -128,7 +126,6 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
     h.classList.toggle('abajo',abajo);h.classList.toggle('oculto',frente<.1)}
    for(const [n,m] of Object.entries(astros.current)){if(!m)continue
     w.copy(LUGAR[n]);w.y-=.22;w.project(cam)
-    m.style.visibility=elegidoRef.current==='luna'?'hidden':''
     m.style.transform=`translate(${(w.x+1)/2*el.clientWidth}px,${(1-w.y)/2*el.clientHeight}px) translate(-50%,0)`}
    for(const [n,m] of Object.entries(marcas.current)){if(!m)continue
     const [lat,lon]=CENTROS[n]
@@ -152,7 +149,7 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
  const astro=typeof sel==='string'?CIELO[sel]:null,extra=astro||(sel===41?CIELO.muro:null)
 
  return <div className="globo">
-  <div className={`globo-caja${sel==='luna'?' cerca':''}`} ref={caja} role="application" aria-label="Planeta Battleworld en 3D. Arrastrá para girarlo.">
+  <div className="globo-caja" ref={caja} role="application" aria-label="Planeta Battleworld en 3D. Arrastrá para girarlo.">
    {!listo&&<p className="globo-carga">Armando el planeta…</p>}
    {Object.keys(CENTROS).map(n=><button key={n} ref={e=>marcas.current[n]=e} className={`globo-num${+n===sel?' activo':''}`} onClick={()=>setSel(+n)} aria-label={`${n}, ${+n===20?'Manhattan':dominios(+n)[0]?.name}`}>{n}</button>)}
    {Object.keys(LUGAR).map(k=><button key={k} ref={e=>astros.current[k]=e} className="globo-astro" onClick={()=>setSel(k)}>{k==='sol'?'Sol':'Luna'}</button>)}

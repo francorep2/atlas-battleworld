@@ -98,21 +98,16 @@
 .d-estante b{font-size:calc(1.5rem*var(--esc));line-height:1.25;overflow-wrap:anywhere}
 .d-estante span{min-width:0}
 
-/* portadas enteras: el arte se ve completo y el texto va debajo, sin taparlo */
+/* portadas enteras y de borde a borde: el arte se funde abajo y el texto va debajo */
 .d-escena.con-arte{height:auto;min-height:100%;flex-direction:column;justify-content:flex-start;align-items:center}
 .d-escena.con-arte::after{display:none}
-.d-escena.con-arte .d-vista{position:relative;inset:auto;flex:none;width:100%;height:auto;max-height:calc(100dvh - 190px);object-fit:contain}
-.d-caida img{height:62%;object-fit:contain;margin-top:2%}
+.d-escena.con-arte .d-vista{position:relative;inset:auto;flex:none;width:100%;height:auto}
+.d-escena.con-arte .d-relato{margin-top:-28px}
+.d-caida img{display:block;width:100%;height:auto}
 .d-estante img{height:auto;object-fit:contain}
 .d-visor img{max-height:100%;object-fit:contain}
-
-/* las imágenes grandes se funden con el fondo, sin borde recto abajo */
 .d-escena.con-arte .d-vista,.d-caida img,.d-historia img{-webkit-mask-image:linear-gradient(#000 68%,#000c 80%,#0005 91%,#0000);mask-image:linear-gradient(#000 68%,#000c 80%,#0005 91%,#0000)}
-.d-escena.con-arte .d-relato{margin-top:-28px}
-.d-historia img{box-shadow:none}
-/* también los laterales. La caja de la imagen tiene que medir lo mismo que el dibujo para que el degradado caiga en su borde */
-.d-escena.con-arte .d-vista{width:auto;max-width:100%}
-.d-caida img{display:block;width:auto;height:auto;max-width:100%;max-height:62%;margin:2% auto 0}
-.d-escena.con-arte .d-vista,.d-caida img,.d-historia img{
- -webkit-mask-image:linear-gradient(#000 68%,#000c 80%,#0005 91%,#0000),linear-gradient(90deg,#0000,#0008 5%,#000 14%,#000 86%,#0008 95%,#0000);-webkit-mask-composite:source-in;
- mask-image:linear-gradient(#000 68%,#000c 80%,#0005 91%,#0000),linear-gradient(90deg,#0000,#0008 5%,#000 14%,#000 86%,#0008 95%,#0000);mask-composite:intersect}
+.d-historia img{width:calc(100% + 44px);max-width:none;margin-inline:-22px;box-shadow:none}
+/* en pantallas anchas no se estira a todo el ancho */
+@media (min-width:700px){.d-escena.con-arte .d-vista,.d-caida img{width:auto;max-width:100%;max-height:calc(100dvh - 190px);margin-inline:auto}}
+.d-personajes{overflow-x:clip}

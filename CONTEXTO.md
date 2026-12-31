@@ -168,3 +168,18 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Versión 23 (rama claude/nombres-territorios)
 
 - Pedido: revisar los nombres; van en inglés. Referencia: https://marvel.fandom.com/wiki/Battleworld_(Latverion). Se mantiene "The" en The City, The Warzone, etc.
+
+### Versión 24 (rama claude/luna-quieta)
+
+- Pedido: la luna no debe saltar al centro al tocarla. Se quitó el acercamiento (posición y tamaño x2).
+
+### Versión 25 (rama claude/imagenes-revisadas)
+
+- Pedido: imagen de borde a borde, arreglar las "O" de Doom y revisar territorio por territorio que cada imagen sea de ese lugar.
+- Regla: antes de poner una imagen, comprobar en la wiki (página del lugar) que corresponda a ese territorio. Nunca repetir la carpeta de otro dominio solo porque comparten cómic.
+- New Mars usa la viñeta de la wiki recortada para dejar afuera un globo de diálogo.
+- The Far East: la única imagen propia es chica (381 px de ancho) y se ve algo suave.
+
+### Versión 26
+
+- La "O" entrelazada de Cinzel Decorative se apaga con `font-kerning:none!important` y `font-variant-ligatures:none!important`; sin `!important` los `font:` abreviados lo anulan. Verificar ampliando el título.
