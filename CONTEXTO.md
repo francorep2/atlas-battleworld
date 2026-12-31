@@ -183,3 +183,21 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Versión 26
 
 - La "O" entrelazada de Cinzel Decorative se apaga con `font-kerning:none!important` y `font-variant-ligatures:none!important`; sin `!important` los `font:` abreviados lo anulan. Verificar ampliando el título.
+
+### Versión 27 (rama claude/doomstadt-marmol)
+
+- Pedido: Doomstadt en blanco tipo mármol con dorado, como God Emperor Doom. Tema claro en `themes.js` y bloque `.s-iron` al final de `dominio.css`. La barra de abajo sigue en holograma.
+
+### Versión 28 (rama claude/portadas-mejores)
+
+- New Mars no tiene portada propia: se usa su única viñeta, recortada sin el globo.
+- Agamotto usa una portada de Doctor Strange vol. 4 #3 (no es de Secret Wars); la isla quedó en la historia.
+
+### Versión 29 (rama claude/footer-copyright)
+
+- Pie de página con © MARVEL y aclaración de guía de fans no oficial. No quitar la aclaración: el sitio no es de Marvel.
+
+### Versión 30 (rama claude/holograma-animado)
+
+- Pedido: holograma más inmersivo. Todo está en `src/efectos.css`; respeta "reducir movimiento".
+- El usuario se quejó antes de lentitud: animar solo transform/opacity y probar en su celular.

@@ -203,3 +203,23 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Ahora sí: las dos O de Doom se ven separadas.
 
 ![Versión 26](vista-v26-doomstadt.jpg)
+
+## Versión 27 (31/12/2026): Doomstadt en mármol y dorado
+
+![Versión 27](vista-v27-marmol.jpg)
+
+## Versión 28 (31/12/2026): mejores portadas
+
+New Mars, The Hidden Isle of Agamotto, Manhattan 1610, The Far East y The Shield.
+
+![Versión 28](vista-v28-portadas.jpg)
+
+## Versión 29 (31/12/2026): pie con derechos
+
+![Versión 29](vista-v29-footer.jpg)
+
+## Versión 30 (31/12/2026): holograma animado
+
+- Interferencia en el título, barrido de escaneo, aros del proyector, onda en el número elegido, paneles que se proyectan y reflejos en pestañas y barra.
+
+![Versión 30](vista-v30-holograma.gif)

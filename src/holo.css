@@ -39,3 +39,5 @@ header.simple+main .grid .card .info{position:static;flex:1;background:none;padd
 @keyframes barrido{from{top:-40px}to{top:100%}}
 @keyframes avance{from{background-size:0 100%}to{background-size:92% 100%}}
 @media (prefers-reduced-motion:reduce){.carga *{animation:none!important}.carga-globo b{display:none}.carga-barra{background-size:100% 100%}}
+
+footer p{margin:4px 0}

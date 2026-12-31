@@ -10,7 +10,7 @@
 .m2-num.activo{background:#5ff2ff;color:#02141c;z-index:1;box-shadow:0 0 0 4px #5ff2ff55,0 0 16px #5ff2ff}
 .m2-zoom{position:absolute;right:8px;top:8px;z-index:2;display:flex;flex-direction:column;gap:6px}
 .m2-zoom button{width:42px;height:42px;border:1px solid #5ff2ff;background:#04202ce6;color:#5ff2ff;font-size:1.25rem}
-.m2-panel{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;max-height:55%;overflow:auto;cursor:auto;touch-action:pan-y;padding:12px;border:1px solid #5ff2ff;background:#04202cf2;box-shadow:0 0 22px #00c8ff55,inset 0 0 18px #00c8ff22;color:#dffcff;animation:m2sube .2s ease-out}
+.m2-panel{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;max-height:62%;overflow:auto;cursor:auto;touch-action:pan-y;padding:12px;border:1px solid #5ff2ff;background:#04202cf2;box-shadow:0 0 22px #00c8ff55,inset 0 0 18px #00c8ff22;color:#dffcff;animation:m2sube .2s ease-out}
 @keyframes m2sube{from{opacity:0;translate:0 14px}}
 .m2-x{position:absolute;right:4px;top:2px;border:0;background:none;color:#dffcff;font-size:1.3rem;padding:4px 10px}
 .m2-titulo{display:block;margin:0 0 6px;font:700 .85rem Orbitron,sans-serif;letter-spacing:.1em;text-transform:uppercase}
