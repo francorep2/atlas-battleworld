@@ -141,3 +141,8 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 - `.github/workflows/pages.yml` compila y publica en cada cambio de `main`.
 - **Publicada el 31/12/2026:** https://francorep2.github.io/atlas-battleworld/ (repo público, pull request #1 unido). Se actualiza sola al unir cambios en `main`.
 - Donde arriba dice que la web o el repo son privados, ya no corre.
+
+### Versión 18 (rama claude/holograma-botones)
+
+- Pedidos: siguiente y botones de cada dominio en estilo holograma (eligió solo barra y botones; el resto conserva su estilo), "La Mole" → "The Thing", quitar "Tus imágenes", sin imágenes en el panel del mapa, animación de carga al inicio.
+- Se borraron `src/images.js` y la galería. La carga está en `Carga` (src/main.jsx); no aparece si se entra directo a un dominio.

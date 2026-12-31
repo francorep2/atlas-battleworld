@@ -25,3 +25,32 @@ header.simple+main .grid .card{display:flex;flex-direction:column;height:auto;bo
 header.simple+main .grid .card:hover{box-shadow:0 0 18px var(--ac)}
 header.simple+main .grid .card .card-img{position:static;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;background:#000}
 header.simple+main .grid .card .info{position:static;flex:1;background:none;padding:8px 10px 10px}
+
+/* dominio: barra y botones tipo holograma */
+.detail .bar{background:#020a14;border-top:1px solid #5ff0ff66;box-shadow:0 -6px 24px #00c8ff33}
+.detail .bar button,.d-visor .cerrar,.d-visor footer button,.d-zonas button,.d-zonas button[aria-pressed=true]{
+ background:linear-gradient(#0d3a52cc,#051826ee);border:1px solid #5ff0ff99;border-radius:0;color:#d8fbff;text-shadow:0 0 8px #00e0ff;
+ box-shadow:inset 0 0 14px #00c8ff40,0 0 10px #00c8ff33;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.detail .bar button{font:600 .7rem/1.2 Orbitron,sans-serif;letter-spacing:.08em;text-transform:uppercase;min-height:44px}
+.d-zonas button[aria-pressed=true]{background:linear-gradient(#12809c,#0a4a66);border-color:#d8fbff}
+.d-zonas i,.d-zonas button[aria-pressed=true] i,.d-mapa button,.d-mapa button.on{background:#04202ff2;border:1px solid #5ff0ff;color:#d8fbff;box-shadow:0 0 8px #00e0ff}
+.d-zonas i{line-height:20px}
+.d-mapa button.on,.d-zonas button[aria-pressed=true] i{background:#5ff0ff;color:#02131d}
+.detail .bar button:active,.d-visor button:active,.d-zonas button:active{filter:brightness(1.6)}
+
+/* carga inicial */
+.carga{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;padding:0;color:#dffcff;cursor:pointer;
+ background:linear-gradient(#5ff2ff0d 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,#5ff2ff0d 1px,transparent 1px) 50% 0/34px 100%,radial-gradient(circle,#0b3c55,#020a12 70%)}
+.carga-globo{position:relative;width:190px;height:190px;border-radius:50%;border:1px solid #5ff2ff;box-shadow:0 0 28px #5ff2ff66,inset 0 0 36px #5ff2ff40;overflow:hidden;margin-bottom:10px}
+.carga-globo i{position:absolute;inset:0;border-radius:50%;border:1px solid #5ff2ff88;animation:meridiano 3s linear infinite}
+.carga-globo i:nth-child(2){animation-delay:-1s}.carga-globo i:nth-child(3){animation-delay:-2s}
+.carga-globo i:nth-child(4),.carga-globo i:nth-child(5){animation:none;transform:scaleY(.34)}
+.carga-globo i:nth-child(5){transform:scaleY(.72)}
+.carga-globo b{position:absolute;left:0;right:0;height:40px;background:linear-gradient(transparent,#5ff2ff66,#dffcff);animation:barrido 1.6s ease-in-out infinite}
+.carga strong{font:700 1.5rem Orbitron,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 0 14px #5ff2ff}
+.carga small{font:600 .72rem Orbitron,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#79b8c4}
+.carga-barra{width:200px;height:4px;border:1px solid #5ff2ff66;background:linear-gradient(90deg,#5ff2ff,#5ff2ff) no-repeat;animation:avance 1.8s ease-out forwards}
+@keyframes meridiano{from{transform:scaleX(1)}50%{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes barrido{from{top:-40px}to{top:100%}}
+@keyframes avance{from{background-size:0 100%}to{background-size:92% 100%}}
+@media (prefers-reduced-motion:reduce){.carga *{animation:none!important}.carga-globo b{display:none}.carga-barra{background-size:100% 100%}}
