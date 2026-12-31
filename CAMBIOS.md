@@ -264,3 +264,9 @@ Al tocarlo en los mapas muestra solo el nombre y "The Thing".
 Más chicos, a los costados del planeta; al tocarlos la cámara va hasta ellos.
 
 ![Versión 36](vista-v36-astros.jpg)
+
+## Versión 37 (31/12/2026): sin "Tocá para entrar"
+
+La portada es el inicio de cada dominio: se anima igual que antes y el resumen está justo debajo.
+
+![Versión 37](vista-v37-entrada.jpg)

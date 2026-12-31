@@ -228,3 +228,7 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Versión 36 (rama claude/astros-fijos)
 
 - Reemplaza la órbita de la v32: el usuario no quiere Sol ni Luna sobre el planeta. Fijos en `LUGAR` (`src/cielo.js`); el zoom mueve la cámara (`tx/ty` en `src/Globo.jsx`).
+
+### Versión 37 (rama claude/entrada-directa)
+
+- El usuario eligió "La portada es el inicio": no hay pantalla previa; `Escena` en `src/Dominio.jsx` lleva el nombre animado sobre `a1`.

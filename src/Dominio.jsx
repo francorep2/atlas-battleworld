@@ -23,11 +23,20 @@ const url=(dir,n)=>`img/${dir}/${n}.webp`
 export const portada=num=>{const dir=RELATOS[num]?.img||num;return hay(dir,'a1')?url(dir,'a1'):null}
 export const CHICA={'Press Start 2P':.5,Monoton:.7,Audiowide:.72,Orbitron:.68,'Cinzel Decorative':.68,'Playfair Display':.8,'Uncial Antiqua':.8,UnifrakturCook:.95,'Special Elite':.82,Rye:.78,'Russo One':.8,Creepster:.95,Fredoka:.85,'Ma Shan Zheng':.95,Cinzel:.75,Nosifer:.62}
 
-function Escena({img,num,children,temblor}){
+// la portada es el inicio de la página: entra animada, con el nombre encima y el resumen debajo
+function Escena({img,num,entrada,d,th,children}){
  return <motion.section className={`d-escena${img?' con-arte':''}`} initial="fuera" whileInView="dentro" viewport={{amount:.2}}>
-  {img?<><img className="d-bruma" src={img} alt=""/>
-   <motion.img className="d-vista" src={img} alt="" variants={{fuera:{scale:1.08,opacity:.25},dentro:{scale:1,opacity:1,x:temblor?[0,-9,7,-4,0]:0}}} transition={{duration:1.6,ease:'easeOut',x:{duration:.5,delay:.2}}}/></>:<Scene num={num}/>}
-  <motion.div className="d-relato" variants={{fuera:{opacity:0,y:60},dentro:{opacity:1,y:0}}} transition={{duration:.7,delay:.25}}>{children}</motion.div>
+  {img&&<img className="d-bruma" src={img} alt=""/>}
+  <div className="d-portada">
+   <motion.span className="d-caida" initial={{opacity:0}} animate={{opacity:1,...entrada}} transition={{duration:.8,ease:'easeOut'}}>{img?<img src={img} alt=""/>:<Scene num={num}/>}</motion.span>
+   <motion.span className="d-onda" initial={{scale:0,opacity:0}} animate={{scale:[0,9],opacity:[1,0]}} transition={{delay:.4,duration:.9,ease:'easeOut'}}/>
+   <span className="d-titular">
+    <motion.small initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.45}}>Estás en</motion.small>
+    <strong>{d.name.split(' ').map((w,j,todas)=><span key={j}>{[...w].map((c,k)=><motion.i key={k} initial={{opacity:0,y:-60,scale:2}} animate={{opacity:1,y:0,scale:1}} transition={{delay:.55+(todas.slice(0,j).join('').length+k)*.045,type:'spring',stiffness:420,damping:18}}>{c}</motion.i>)}</span>)}</strong>
+    <motion.q initial={{opacity:0}} animate={{opacity:1}} transition={{delay:1.1}}>{th.motto}</motion.q>
+   </span>
+  </div>
+ <motion.div className="d-relato" variants={{fuera:{opacity:0,y:60},dentro:{opacity:1,y:0}}} transition={{duration:.7,delay:.25}}>{children}</motion.div>
  </motion.section>
 }
 
@@ -38,17 +47,16 @@ export default function Dominio({d,th,entrada,swipe}){
  const comics=r.c.filter(([n])=>hay(dir,'c'+n)).map(([n,t,l])=>({src:url(dir,'c'+n),t:`#${n} · ${t}`,l}))
  const fuente=green?'Bebas Neue':th.font,escala=green?1:CHICA[th.font]||1
  const primerFin=r.h.findIndex(p=>p.fin)
- const [entrando,setEntrando]=useState(true),[zona,setZona]=useState(null),[grande,setGrande]=useState(null)
+ const [zona,setZona]=useState(null),[grande,setGrande]=useState(null)
  const pasar=s=>setGrande(g=>(g+s+comics.length)%comics.length)
  const caja=useRef()
  const {scrollYProgress}=useScroll({container:caja})
  const tinte=useTransform(scrollYProgress,[0,1],[0,.22])
- useEffect(()=>{const t=setTimeout(()=>setEntrando(false),2800);return()=>clearTimeout(t)},[])
  // la imagen del medio: la segunda que no se haya usado en el relato
  const medio=r.h.some(p=>p.foto)?-1:Math.min(1,r.h.length-1)
  return <motion.div className={`dom${th.light?' claro':''}`} style={{'--bg':th.c1,'--c2':th.c2,'--ac':th.ac,'--df':`"${fuente}"`,'--esc':escala}} onPanEnd={swipe}>
   <motion.article ref={caja} className="d-viaje">
-   <Escena img={a2} num={d.num} temblor>
+   <Escena img={a1} num={d.num} entrada={entrada} d={d} th={th}>
     <small>En resumen</small><h3>{d.name}</h3><p>{r.r}</p>
     <dl className="d-baron"><dt>Barón</dt><dd><b>{d.baron==='Sin dato'?'No registrado':d.baron==='No aplica'?'No tiene':d.baron}</b>{r.b}</dd></dl>
     <span className="d-pista">Deslizá para conocer su historia ↓</span>
@@ -58,7 +66,7 @@ export default function Dominio({d,th,entrada,swipe}){
     {r.h.map((p,k)=>p.foto?<img key={k} src={url(dir,p.foto)} alt={p.alt} loading="lazy"/>:<div key={k}>
      {k===primerFin&&<p className="d-aviso">De acá en adelante se cuenta el final.</p>}
      <p className={k===0?'d-capitular':''}>{p.p}</p>
-     {k===medio&&a1&&a1!==a2&&<img src={a1} alt={`Arte de ${d.name}`} loading="lazy"/>}
+     {k===medio&&a2&&a1!==a2&&<img src={a2} alt={`Arte de ${d.name}`} loading="lazy"/>}
     </div>)}
    </section>
    <section className="d-personajes">
@@ -92,17 +100,6 @@ export default function Dominio({d,th,entrada,swipe}){
   </motion.article>
   <motion.div className="d-tinte" style={{opacity:tinte}}/>
   <div className="d-brasas" aria-hidden="true">{Array.from({length:18},(_,n)=><i key={n} style={{left:`${(n*41)%100}%`,animationDelay:`${-n*.8}s`,animationDuration:`${7+n%6}s`,scale:String(.6+(n%3)*.4)}}/>)}</div>
-  <AnimatePresence>{entrando&&<motion.button className="d-portal" onClick={()=>setEntrando(false)} exit={{opacity:0,scale:1.6}} transition={{duration:.6}} aria-label={`Entrar a ${d.name}`}>
-   <motion.span className="d-caida" initial={{opacity:0}} animate={{opacity:1,...entrada}} transition={{duration:.8,ease:'easeOut'}}>{a1?<img src={a1} alt=""/>:<Scene num={d.num}/>}</motion.span>
-   <span className="d-sombra"/>
-   <motion.span className="d-onda" initial={{scale:0,opacity:0}} animate={{scale:[0,9],opacity:[1,0]}} transition={{delay:.6,duration:.9,ease:'easeOut'}}/>
-   <span className="d-titular">
-    <motion.small initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.7}}>Estás en</motion.small>
-    <strong>{d.name.split(' ').map((w,j,todas)=><span key={j}>{[...w].map((c,k)=><motion.i key={k} initial={{opacity:0,y:-60,scale:2}} animate={{opacity:1,y:0,scale:1}} transition={{delay:.75+(todas.slice(0,j).join('').length+k)*.045,type:'spring',stiffness:420,damping:18}}>{c}</motion.i>)}</span>)}</strong>
-    <motion.q initial={{opacity:0}} animate={{opacity:1}} transition={{delay:1.4}}>{th.motto}</motion.q>
-    <motion.em initial={{opacity:0}} animate={{opacity:1}} transition={{delay:1.7}}>Tocá para entrar</motion.em>
-   </span>
-  </motion.button>}</AnimatePresence>
   <AnimatePresence>{grande!==null&&<motion.div className="d-visor" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onPointerDownCapture={e=>e.stopPropagation()}>
    <button className="cerrar" onClick={()=>setGrande(null)}>Cerrar ×</button>
    <div><motion.img key={grande} src={comics[grande].src} alt={comics[grande].t} initial={{opacity:0,scale:.92}} animate={{opacity:1,scale:1}}/></div>

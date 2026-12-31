@@ -127,3 +127,13 @@
 .s-iron .d-escena .d-bruma{display:none}
 .detail.s-iron .d-estante button{background:#fffdf7;border:1px solid #b78f2e;box-shadow:0 8px 20px #6b552040}
 .s-iron .d-estante b{color:#7a5a0c}
+
+/* portada como inicio de la página (sin pantalla previa) */
+.d-portada{position:relative;flex:none;width:100%;overflow:hidden}
+.d-portada>.d-caida{display:block}
+.d-portada>.d-onda{position:absolute;pointer-events:none}
+.d-portada>.d-titular{position:absolute;bottom:14px;pointer-events:none}
+.d-escena:not(.con-arte) .d-portada{position:absolute;inset:0}
+.d-escena:not(.con-arte) .d-caida{position:absolute;inset:0}
+.d-escena.con-arte .d-relato{margin-top:0}
+.d-escena.con-arte{min-height:0}
