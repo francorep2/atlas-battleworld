@@ -298,3 +298,9 @@ Botón bajo el título que abre la historia contada por pasos, con estilo hologr
 ## Versión 42 (31/12/2026): botón de historia abajo y en amarillo
 
 ![Versión 42](vista-v42-boton.jpg)
+
+## Versión 43 (31/12/2026): sin parpadeo al entrar
+
+Ya no asoma "La historia" mientras carga la portada.
+
+![Versión 43](vista-v43-parpadeo.jpg)
