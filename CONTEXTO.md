@@ -151,3 +151,12 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 
 - **Regla del usuario:** ninguna imagen con diálogos, en ninguna parte. La primera imagen de cada dominio debe ser una portada o un arte que lo represente, no una viñeta. Revisar esto en cada imagen nueva (las versiones "Textless" de marvel.fandom.com suelen servir).
 - **Botones:** la barra Anterior / Ver atlas / Siguiente va en holograma (último pedido); los demás botones del dominio llevan el estilo de cada dominio.
+
+### Versión 20 (rama claude/portadas-enteras)
+
+- Pedido: las portadas no se recortan ni se tapan. Usar `object-fit: contain` en cualquier lugar nuevo donde aparezca una portada.
+
+### Versión 21 (rama claude/mapa-2d)
+
+- Pedido: el mapa 2D era molesto. El usuario eligió mejorar zoom y desplazamiento, evitar entrar sin querer y que sea más fácil acertar (no pidió pantalla completa).
+- Está en `src/Mapa2D.jsx` + `src/mapa2d.css`; las posiciones siguen en `ZONAS` (src/main.jsx). Falta probarlo en un celular real.

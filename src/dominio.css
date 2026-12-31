@@ -97,3 +97,11 @@
 .d-personajes b{display:block;color:var(--ac);font:400 calc(1.35rem*var(--esc))/1.3 var(--df),sans-serif}
 .d-estante b{font-size:calc(1.5rem*var(--esc));line-height:1.25;overflow-wrap:anywhere}
 .d-estante span{min-width:0}
+
+/* portadas enteras: el arte se ve completo y el texto va debajo, sin taparlo */
+.d-escena.con-arte{height:auto;min-height:100%;flex-direction:column;justify-content:flex-start;align-items:center}
+.d-escena.con-arte::after{display:none}
+.d-escena.con-arte .d-vista{position:relative;inset:auto;flex:none;width:100%;height:auto;max-height:calc(100dvh - 190px);object-fit:contain}
+.d-caida img{height:62%;object-fit:contain;margin-top:2%}
+.d-estante img{height:auto;object-fit:contain}
+.d-visor img{max-height:100%;object-fit:contain}

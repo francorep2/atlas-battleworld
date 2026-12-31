@@ -156,3 +156,17 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Anterior / Ver atlas / Siguiente vuelven al estilo holograma en todos los dominios.
 
 ![Versión 19](vista-v19-sin-dialogos.jpg)
+
+## Versión 20 (31/12/2026): portadas enteras
+
+- En la entrada, el resumen y la lista de cómics las portadas se ven completas; el texto va debajo.
+
+![Versión 20](vista-v20-portadas.jpg)
+
+## Versión 21 (31/12/2026): mapa 2D
+
+- Arrastrar, pellizcar y doble toque; botones +, − y "ver todo".
+- Al tocar un número aparece un panel con el nombre y "Entrar" (ya no entra directo).
+- Números de tamaño fijo y con más margen para acertar.
+
+![Versión 21](vista-v21-mapa2d.jpg)
