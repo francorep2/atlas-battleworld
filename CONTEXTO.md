@@ -168,3 +168,7 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Versión 23 (rama claude/nombres-territorios)
 
 - Pedido: revisar los nombres; van en inglés. Referencia: https://marvel.fandom.com/wiki/Battleworld_(Latverion). Se mantiene "The" en The City, The Warzone, etc.
+
+### Versión 24 (rama claude/luna-quieta)
+
+- Pedido: la luna no debe saltar al centro al tocarla. Se quitó el acercamiento (posición y tamaño x2).

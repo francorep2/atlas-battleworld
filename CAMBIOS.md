@@ -182,3 +182,9 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Egypta → Egyptia, The Eye of Agamotto → The Hidden Isle of Agamotto, Attilan → New Attilan, Marvel 616 / 1610 → Manhattan 616 / 1610.
 
 ![Versión 23](vista-v23-nombres.jpg)
+
+## Versión 24 (31/12/2026): la luna no se mueve
+
+- Al tocar la luna se queda en su lugar; solo aparece la ficha.
+
+![Versión 24](vista-v24-luna.jpg)
