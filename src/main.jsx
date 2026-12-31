@@ -75,7 +75,7 @@ function App(){
  const list=D.filter(d=>norm(`${d.num} ${d.name} ${d.baron} ${d.comics}`).includes(norm(q)))
  return <MotionConfig reducedMotion="user">
   <AnimatePresence>{cargando&&<Carga key="carga" listo={armado} fin={()=>setCargando(false)}/>}</AnimatePresence>
-  <header inert={!!sel||historia} className="simple"><h1>Battleworld</h1><button className="que-es" onClick={()=>telon(()=>setHistoria(true))}>¿Qué es Battleworld?</button></header>
+  <header inert={!!sel||historia} className="simple"><h1>Battleworld</h1></header>
   <main inert={!!sel||historia}>
    <div className="tools">
     <input id="q" type="search" placeholder="Buscar dominio, barón o cómic" value={q} onChange={e=>setQ(e.target.value)} aria-label="Buscar"/>
@@ -95,6 +95,7 @@ function App(){
      </button></motion.li>)}</AnimatePresence>
    </motion.ul>}
    {!list.length&&<p className="empty">Ningún dominio coincide. Probá con otra palabra.</p>}
+   <button className="que-es" onClick={()=>telon(()=>setHistoria(true))}>¿Qué es Battleworld?</button>
    <footer><p>Marvel Comics y sus personajes e imágenes © MARVEL. Todos los derechos reservados.</p><p>Guía de fans, no oficial y sin relación con Marvel.</p></footer>
   </main>
   <AnimatePresence>{sel&&<Detail key="detail" n={sel} go={x=>telon(()=>go(x))} close={()=>telon(alMapa)}/>}</AnimatePresence>

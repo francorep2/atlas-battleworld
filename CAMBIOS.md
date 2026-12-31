@@ -294,3 +294,7 @@ Sin territorio elegido, sin búsqueda y con el zoom normal.
 Botón bajo el título que abre la historia contada por pasos, con estilo holograma.
 
 ![Versión 41](vista-v41-historia.jpg)
+
+## Versión 42 (31/12/2026): botón de historia abajo y en amarillo
+
+![Versión 42](vista-v42-boton.jpg)
