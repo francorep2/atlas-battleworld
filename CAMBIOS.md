@@ -173,6 +173,6 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 
 ## Versión 22 (31/12/2026): imágenes fundidas con el fondo
 
-- Entrada, resumen e historia: las imágenes se pierden de a poco en el fondo, sin corte recto abajo.
+- Entrada, resumen e historia: las imágenes se pierden de a poco en el fondo, sin corte recto abajo ni en los laterales.
 
 ![Versión 22](vista-v22-degradado.jpg)
