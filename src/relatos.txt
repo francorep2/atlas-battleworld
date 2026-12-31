@@ -260,7 +260,6 @@ C: 5|Owen Reece murió por nuestros pecados|El secreto de Doom.
 P: Doctor Strange|Sheriff de Doom y guardián de secretos.
 P: Doom|Su señor.
 P: Los sobrevivientes|Los que Strange decide esconder.
-IMG: 19
 R: El refugio del Doctor Strange, el hombre que más sabe de Battleworld.
 B: El sheriff Strange, mano derecha de Doom.
 H: Stephen Strange estaba con Doom cuando enfrentaron a los Beyonders. Vio cómo nació este mundo y es de los pocos que recuerdan el anterior. Ahora es el sheriff: manda sobre los Thors y cada semana le rinde cuentas al emperador.
@@ -389,7 +388,6 @@ P: Karl Kaufmann|Piloto caído en el valle.
 P: Clemmie Franklin-Cox|Su pasajera.
 P: Las amazonas|Guerreras del lugar.
 P: Los dinosaurios|El peligro constante.
-IMG: 24
 R: Una tierra volcánica y prehistórica llena de dinosaurios.
 B: No hay barón registrado.
 H: El Valle de la Llama es un pedazo de prehistoria: volcanes, jungla cerrada y reptiles enormes. Es la tierra de origen de Moon Boy y de Devil Dinosaur.

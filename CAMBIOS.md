@@ -188,3 +188,11 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Al tocar la luna se queda en su lugar; solo aparece la ficha.
 
 ![Versión 24](vista-v24-luna.jpg)
+
+## Versión 25 (31/12/2026): imágenes revisadas y de borde a borde
+
+- Las imágenes ocupan todo el ancho.
+- Doom ya no sale con las dos O entrelazadas.
+- Imágenes corregidas: New Mars, The Hidden Isle of Agamotto, Doomstadt y The Far East. Valley of Flame pasa a tener carpeta propia.
+
+![Versión 25](vista-v25-imagenes.jpg)
