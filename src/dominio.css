@@ -105,3 +105,14 @@
 .d-caida img{height:62%;object-fit:contain;margin-top:2%}
 .d-estante img{height:auto;object-fit:contain}
 .d-visor img{max-height:100%;object-fit:contain}
+
+/* las imágenes grandes se funden con el fondo, sin borde recto abajo */
+.d-escena.con-arte .d-vista,.d-caida img,.d-historia img{-webkit-mask-image:linear-gradient(#000 68%,#000c 80%,#0005 91%,#0000);mask-image:linear-gradient(#000 68%,#000c 80%,#0005 91%,#0000)}
+.d-escena.con-arte .d-relato{margin-top:-28px}
+.d-historia img{box-shadow:none}
+/* también los laterales. La caja de la imagen tiene que medir lo mismo que el dibujo para que el degradado caiga en su borde */
+.d-escena.con-arte .d-vista{width:auto;max-width:100%}
+.d-caida img{display:block;width:auto;height:auto;max-width:100%;max-height:62%;margin:2% auto 0}
+.d-escena.con-arte .d-vista,.d-caida img,.d-historia img{
+ -webkit-mask-image:linear-gradient(#000 68%,#000c 80%,#0005 91%,#0000),linear-gradient(90deg,#0000,#0008 5%,#000 14%,#000 86%,#0008 95%,#0000);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(#000 68%,#000c 80%,#0005 91%,#0000),linear-gradient(90deg,#0000,#0008 5%,#000 14%,#000 86%,#0008 95%,#0000);mask-composite:intersect}

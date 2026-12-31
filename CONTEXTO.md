@@ -160,3 +160,11 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 
 - Pedido: el mapa 2D era molesto. El usuario eligió mejorar zoom y desplazamiento, evitar entrar sin querer y que sea más fácil acertar (no pidió pantalla completa).
 - Está en `src/Mapa2D.jsx` + `src/mapa2d.css`; las posiciones siguen en `ZONAS` (src/main.jsx). Falta probarlo en un celular real.
+
+### Versión 22 (rama claude/degradado-imagenes)
+
+- Pedido (con captura de su celular, Bar Sinister): el borde inferior de las imágenes grandes era muy brusco; va en degradado hacia el fondo, abajo y (pedido después) también a los costados. No se aplica a mapas, lista de cómics ni tarjetas.
+
+### Versión 23 (rama claude/nombres-territorios)
+
+- Pedido: revisar los nombres; van en inglés. Referencia: https://marvel.fandom.com/wiki/Battleworld_(Latverion). Se mantiene "The" en The City, The Warzone, etc.

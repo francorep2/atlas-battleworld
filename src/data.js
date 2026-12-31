@@ -3,7 +3,7 @@ export const BIOMES={selva:['Selva y prehistoria',130],tec:['Tecnología',200],u
 const R=`Greenland|Red King|Planet Hulk|selva|Una selva radiactiva donde todos pueden volverse Hulks. Steve Rogers la cruza junto a Devil Dinosaur en una misión casi suicida.
 Dystopia|Maestro|Future Imperfect|arena|Un futuro devastado bajo el dominio del Maestro, un Hulk viejo, brillante y tirano. La resistencia busca derrocarlo.
 Domain of Apocalypse|Apocalypse|Age of Apocalypse|arena|Los mutantes sobreviven bajo un régimen que solo valora a los fuertes. Magneto y sus X-Men se le oponen.
-Egypta|Khonshu|Secret Wars Journal #1|arena|Un reino al estilo del Antiguo Egipto gobernado por la diosa Khonshu, donde los mutantes son usados como esclavos.
+Egyptia|Khonshu|Secret Wars Journal #1|arena|Un reino al estilo del Antiguo Egipto gobernado por la diosa Khonshu, donde los mutantes son usados como esclavos.
 Technopolis|Tony Stark|Armor Wars|tec|Una ciudad futurista donde todos usan armadura. Tony Stark y su hermano Arno están enfrentados.
 Valley of Doom|Sin dato|1872|arena|El Lejano Oeste de Marvel: el sheriff Steve Rogers enfrenta la corrupción en el pueblo de Timely.
 Spider-Island|Spider-Queen, luego Peter Parker|Spider-Island|urbe|Manhattan se llena de gente con poderes de araña bajo el control de la Reina Araña. Después pasa a llamarse Thompsonville.
@@ -17,11 +17,11 @@ Doomgard|Sin dato|Thors|cielo|El hogar de los Thors, la policía de Doom, formad
 Higher Avalon|Brian Braddock (antes James Braddock)|Captain Britain and the Mighty Defenders|fantasia|Un reino artúrico donde Faiza Hussain empuña Excalibur como Captain Britain.
 Arachnia|Norman Osborn|Spider-Verse|urbe|Una ciudad donde Gwen Stacy y otras arañas de distintas realidades descubren que no están solas.
 Marville|Sin dato|Giant-Size Little Marvel: AvX|urbe|Versiones infantiles de héroes y villanos, con los Avengers y los X-Men peleando como en un patio de escuela.
-The Eye of Agamotto|Sheriff Strange|Secret Wars (serie principal)|fantasia|El refugio de Doctor Strange, que sirve a Doom como sheriff mientras guarda secretos sobre el mundo anterior.
+The Hidden Isle of Agamotto|Sheriff Strange|Secret Wars (serie principal)|fantasia|El refugio de Doctor Strange, que sirve a Doom como sheriff mientras guarda secretos sobre el mundo anterior.
 Doomstadt|God Emperor Doom|Secret Wars|poder|La capital: el trono del God Emperor Doom, desde donde gobierna todo el planeta.
-Attilan|Medusa, luego Black Bolt|Inhumans: Attilan Rising|cielo|La ciudad de los Inhumanos, donde conviven la política, el espionaje y una rebelión en marcha.
-Marvel 616|No aplica|Ms. Marvel, Magneto, Loki: Agent of Asgard, Silver Surfer|urbe|Lo que queda del universo Marvel principal, representado por Manhattan.
-Marvel 1610|No aplica|Ultimate End|urbe|El universo Ultimate, cuya Nueva York quedó fusionada con la del 616.
+New Attilan|Medusa, luego Black Bolt|Inhumans: Attilan Rising|cielo|La ciudad de los Inhumanos, donde conviven la política, el espionaje y una rebelión en marcha.
+Manhattan 616|No aplica|Ms. Marvel, Magneto, Loki: Agent of Asgard, Silver Surfer|urbe|Lo que queda del universo Marvel principal, representado por Manhattan.
+Manhattan 1610|No aplica|Ultimate End|urbe|El universo Ultimate, cuya Nueva York quedó fusionada con la del 616.
 Monster Metropolis|Drácula|Mrs. Deadpool and the Howling Commandos|horror|Una ciudad subterránea de monstruos a la que va a parar Shiklah, con sus Howling Commandos.
 The City|Wonder Man y Korvac|Korvac Saga|tec|Un futuro lejano donde los Guardianes y los Vengadores del porvenir chocan alrededor de Korvac.
 The Warzone|Presidente Tony Stark|Civil War|urbe|La Guerra Civil de superhéroes nunca terminó y el país sigue partido en dos.
