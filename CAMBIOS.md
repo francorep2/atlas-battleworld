@@ -176,3 +176,9 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Entrada, resumen e historia: las imágenes se pierden de a poco en el fondo, sin corte recto abajo ni en los laterales.
 
 ![Versión 22](vista-v22-degradado.jpg)
+
+## Versión 23 (31/12/2026): nombres de territorios
+
+- Egypta → Egyptia, The Eye of Agamotto → The Hidden Isle of Agamotto, Attilan → New Attilan, Marvel 616 / 1610 → Manhattan 616 / 1610.
+
+![Versión 23](vista-v23-nombres.jpg)
