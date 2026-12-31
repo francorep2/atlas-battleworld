@@ -16,7 +16,7 @@ const dominios=num=>typeof num!=='number'?[]:num===20?D.filter(d=>/^20[a-d]$/.te
 const cargar=src=>new Promise((ok,mal)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=mal;i.src=src})
 const limitar=(v,a,b)=>Math.min(b,Math.max(a,v))
 
-export default function Globo({abrir,marcados,pausa,falla}){
+export default function Globo({abrir,marcados,pausa,falla,alListo}){
  const caja=useRef(null),api=useRef(null),marcas=useRef({}),astros=useRef({})
  const [sel,setSel]=useState(null),[listo,setListo]=useState(false)
  const pausado=useRef(pausa);pausado.current=pausa
@@ -32,7 +32,7 @@ export default function Globo({abrir,marcados,pausa,falla}){
   // solo se vuelve a dibujar cuando algo cambió: quieto no gasta batería
   let sucio=true
   const carga=new THREE.TextureLoader()
-  const tex=carga.load(color,()=>{sucio=true;setListo(true)}),relieve=carga.load(alto,()=>sucio=true)
+  const tex=carga.load(color,()=>{sucio=true;setListo(true);alListo?.()}),relieve=carga.load(alto,()=>sucio=true)
   tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=Math.min(4,r.capabilities.getMaxAnisotropy())
   const esfera=new THREE.SphereGeometry(1,160,112)
   const tierra=new THREE.Mesh(esfera,new THREE.MeshLambertMaterial({map:tex,displacementMap:relieve,displacementScale:.055}))
@@ -162,7 +162,7 @@ export default function Globo({abrir,marcados,pausa,falla}){
      <button className="holo-x" onClick={()=>setSel(null)} aria-label="Cerrar">×</button>
      {elegidos.length>1&&<b className="holo-titulo">20 · Manhattan</b>}
      {astro&&<b className="holo-titulo">{astro.nombre}</b>}
-     {extra&&<div className="holo-extra"><img src={extra.img} alt="" onLoad={()=>api.current?.repintar()}/><small>{extra.sub}</small><p>{extra.texto}</p></div>}
+     {extra&&<div className="holo-extra"><small>{extra.sub}</small><p>{extra.texto}</p></div>}
      {elegidos.map(d=><div className={elegidos.length>1?'holo-fila':'holo-uno'} key={d.n}><span><small>{d.num}</small><strong>{d.name}</strong><em>{d.baron}</em></span><button onClick={()=>abrir(d.n)}>Entrar</button></div>)}
     </div>
    </div>}

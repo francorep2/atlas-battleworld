@@ -31,7 +31,6 @@ main{max-width:1140px;margin:auto;padding:20px 16px 40px}
 .spot.hit{border-color:#000;background:#2fdc7a66;box-shadow:0 0 12px 5px var(--doom)}
 .manhattan{display:grid;gap:6px;background:var(--iron);border:1px solid var(--gold);padding:12px;margin-bottom:10px}
 .manhattan button{text-align:left;background:#0006;border:0;padding:10px 12px}
-.note{color:var(--mute);font-size:.85rem}.empty,footer{color:var(--mute);padding:32px 0;text-align:center}footer{font-size:.85rem}
 .grid{list-style:none;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .grid li{display:flex;min-width:0}
 .card{position:relative;flex:1;height:200px;overflow:hidden;border:2px solid var(--ac);background:var(--c1);text-align:left;color:#fff;transition:box-shadow .3s}
@@ -65,6 +64,7 @@ main{max-width:1140px;margin:auto;padding:20px 16px 40px}
 .s-drip.card,.s-drip .panel{border-radius:4px 4px 40px 12px/4px 4px 22px 40px}
 /* detalle */
 .detail{position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--c2) 45%,transparent),transparent 70%),color-mix(in srgb,var(--c1) 75%,#000);display:flex;flex-direction:column;overflow:hidden;perspective:1200px}
+.empty,footer{color:var(--mute);padding:32px 0;text-align:center}footer{font-size:.85rem}
 .detail.light{background:var(--c1);color:#241407}
 .detail article{flex:1;min-height:0;width:100%;overflow:hidden auto;touch-action:pan-y}
 .hero{position:relative;height:52%;min-height:270px;border-bottom:4px solid var(--ac);box-shadow:0 0 30px var(--ac)}
@@ -79,13 +79,8 @@ h2{font:400 clamp(1.7rem,7.5vw,4rem)/1.25 var(--df),serif;color:var(--ac);text-s
 .story{font-size:1.15rem}
 dl{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 dt{font-size:.8rem;opacity:.8}dd{font:400 1.05rem/1.5 var(--df),serif;color:var(--ac)}
-.gallery h3{font:400 1.1rem var(--df),'Cinzel Decorative',serif}
-.thumbs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin:10px 0}
 figure{position:relative}figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border:2px solid var(--ac);display:block}
 figure button{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:#000b;color:#fff}
-.add{display:grid;place-items:center;min-height:100px;border:2px dashed var(--ac);cursor:pointer;text-align:center}
-.add input{position:absolute;opacity:0;width:1px;height:1px}.add:focus-within{outline:2px solid var(--doom)}
-.light .note{color:#5a3a1a}
 .bar{display:flex;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--iron);color:var(--ink);border-top:2px solid var(--gold)}
 .bar button{flex:1;max-width:190px;padding:11px 4px;font-size:.85rem}
 @media (max-width:600px){.grid{grid-template-columns:1fr 1fr}}
@@ -99,3 +94,39 @@ header.simple+main{padding-top:14px}
 .views{justify-content:center}.views button{padding:6px 18px;font-size:.85rem;min-height:40px}
 .card{height:230px}
 .card .card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+
+/* dominio: los botones llevan el color, la letra y la forma de cada dominio (tema en themes.js) */
+.detail{--bf:color-mix(in srgb,var(--c2) 60%,#000);--bt-txt:color-mix(in srgb,var(--ac) 25%,#fff);--bd:2px solid var(--ac);--br:6px}
+.detail.light{--bf:var(--ac);--bt-txt:#fff}
+.detail .bar{background:color-mix(in srgb,var(--c1) 80%,#000);border-top:3px solid var(--ac)}
+.detail.light .bar{background:var(--c1)}
+.detail .bar button,.detail .d-visor .cerrar,.detail .d-visor footer button,.detail .d-zonas button{background:var(--bf);color:var(--bt-txt);font-family:var(--df),sans-serif;letter-spacing:.03em;border:var(--bd);border-left:var(--bl,var(--bd));border-top:var(--bt,var(--bd));border-radius:var(--br);clip-path:var(--cp,none);box-shadow:var(--so,none)}
+.detail .bar button{min-height:46px;min-width:0;padding-inline:2px;white-space:nowrap;letter-spacing:0;font-size:calc(.95rem*var(--esc,1));line-height:1.15}
+.detail .d-zonas button[aria-pressed=true]{background:var(--ac);color:var(--c1)}
+.detail .d-mapa button,.detail .d-mapa button.on,.detail .d-zonas i,.detail .d-zonas button[aria-pressed=true] i{background:var(--bf);color:var(--bt-txt);border:2px solid var(--ac);font-family:var(--df),sans-serif}
+.detail .d-zonas i{line-height:18px}
+.detail .d-mapa button.on,.detail .d-zonas button[aria-pressed=true] i{background:var(--ac);color:var(--c1);border-color:var(--c1)}
+.detail .d-mapa button{box-shadow:0 0 0 2px #0008}
+.detail .bar button:active,.detail .d-visor button:active,.detail .d-zonas button:active{filter:brightness(1.4)}
+.detail.s-claw{--br:2px 16px 4px 18px}
+.detail.s-poster{--br:0;--bd:4px double var(--ac)}
+.detail.s-web{--br:16px 3px}
+.detail.s-file{--br:0 12px 0 0;--bd:1px solid var(--ac);--bl:8px solid var(--ac)}
+.detail.s-parchment{--br:3px 14px 5px 11px}
+.detail.s-blob{--br:22px 11px 26px 9px}
+.detail.s-scroll{--br:12px/5px;--bd:1px solid var(--ac);--bt:6px solid var(--ac)}
+.detail.s-capsule{--br:999px}
+.detail.s-shield{--br:5px 5px 50% 50%/5px 5px 45% 45%}
+.detail.s-arch{--br:50% 50% 4px 4px/60% 60% 4px 4px}
+.detail.s-bubble{--br:999px;--bd:3px solid var(--ac);--so:0 4px 0 var(--ac)}
+.detail.s-circle{--br:999px 999px 10px 10px/70% 70% 10px 10px}
+.detail.s-iron{--br:0;--bd:4px ridge var(--ac)}
+.detail.s-comic{--br:0;--bd:3px solid #000;--so:4px 4px 0 var(--ac)}
+.detail.s-drip{--br:3px 3px 22px 8px/3px 3px 14px 24px}
+.detail.s-hud{--br:0;--bd:1px dashed var(--ac)}
+.detail.s-torn{--br:0;--cp:polygon(0 8%,22% 0,40% 9%,63% 2%,84% 10%,100% 0,96% 50%,100% 94%,72% 100%,50% 91%,26% 100%,0 92%,4% 45%)}
+.detail.s-blade{--br:0;--cp:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.detail.s-temple{--br:0;--cp:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.detail.s-deco{--br:0;--cp:polygon(8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px),0 8px,8px 8px)}
+.detail.s-hex{--br:0;--cp:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
+.detail.s-cut{--br:0;--cp:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}

@@ -34,15 +34,15 @@ C: 5|La crónica|El cierre de la misión.
 @2
 P: El Maestro|Barón tirano, un Hulk viejo y brillante.
 P: Ruby Summers|Rebelde que lo lleva sin saberlo a su escondite.
-P: La Mole|Cabeza de la resistencia.
+P: The Thing|Cabeza de la resistencia.
 P: Layla Miller|Aliada que sabe cómo entrar a la fortaleza.
 R: Un futuro devastado bajo el puño de un Hulk viejo, brillante y cruel.
 B: El Maestro manda con mano de hierro y destierra a los que le discuten.
-H: En Dystopia no queda mucho en pie. El Maestro, una versión anciana de Hulk que conserva toda la inteligencia de Banner, gobierna la ciudad y manda a Greenland a cualquiera que se le oponga. La única resistencia es un grupo de rebeldes que recoge a quienes él descarta, con la Mole a la cabeza.
+H: En Dystopia no queda mucho en pie. El Maestro, una versión anciana de Hulk que conserva toda la inteligencia de Banner, gobierna la ciudad y manda a Greenland a cualquiera que se le oponga. La única resistencia es un grupo de rebeldes que recoge a quienes él descarta, con The Thing a la cabeza.
 H: Ruby Summers, una de esas rebeldes, encuentra en los páramos a un viejo que dice ser Odín, despojado de sus poderes. Lo lleva al escondite bajo la ciudad. Un telépata intenta leerle la mente y descubre la verdad: es el propio Maestro, que venía vigilando a Ruby desde hacía tiempo.
-H: La pelea entre el barón y la Mole rompe el refugio y sube hasta las calles. Desde ahí los rebeldes pasan a la ofensiva: intentan infiltrar la fortaleza y salen a buscar el Destructor en Norseheim, donde los esperan un ejército de trols. Al final, el Maestro apunta a lo único que le falta conquistar: matar a un dios, Doom.
+H: La pelea entre el barón y The Thing rompe el refugio y sube hasta las calles. Desde ahí los rebeldes pasan a la ofensiva: intentan infiltrar la fortaleza y salen a buscar el Destructor en Norseheim, donde los esperan un ejército de trols. Al final, el Maestro apunta a lo único que le falta conquistar: matar a un dios, Doom.
 C: 1|El infiltrado|Un falso Odín llega a la resistencia.
-C: 2|Batalla de monstruos|El Maestro contra la Mole.
+C: 2|Batalla de monstruos|El Maestro contra The Thing.
 C: 3|Asalto a la fortaleza|Los rebeldes intentan entrar.
 C: 4|El Destructor|Viaje a Norseheim en busca de un arma.
 C: 5|¿Sos un dios?|El Maestro va por Doom.
@@ -608,12 +608,12 @@ C: 4|Guerra por las gemas|La familia al centro.
 C: 5|Las seis juntas|Contra Thanos.
 @41
 P: Abigail Brand|Comandante del muro.
-P: La Mole|El muro viviente.
+P: The Thing|El muro viviente.
 P: Miss America y Lady Kate|Combatientes desterradas.
 P: Thanos|El enemigo del asedio.
 R: El muro viviente que separa el mundo de los zombis, las máquinas y los insectos.
 B: La comandante Abigail Brand.
-H: El Escudo es lo único entre los dominios civilizados y las hordas. En los primeros días Doom convenció a la Mole de convertirse en el muro. Arriba pelean los castigados: cualquiera que moleste a Doom termina acá, a las órdenes de Abigail Brand.
+H: El Escudo es lo único entre los dominios civilizados y las hordas. En los primeros días Doom convenció a The Thing de convertirse en el muro. Arriba pelean los castigados: cualquiera que moleste a Doom termina acá, a las órdenes de Abigail Brand.
 H: Miss America, Lady Kate, Kang y hasta Leonardo da Vinci combaten sabiendo que no pueden ganar y que no se pueden dar el lujo de perder. Se juegan la vida por gente que ni piensa en ellos.
 H: Hasta que un enemigo organizado pone el Escudo bajo asedio. Aparece Thanos, cosa que nunca es buena noticia, y empieza la última defensa del muro.
 C: 1|No pueden ganar|La guardia del muro.

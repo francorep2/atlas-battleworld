@@ -2,11 +2,10 @@ import {createRoot} from 'react-dom/client'
 import {useEffect,useState,useCallback,useRef} from 'react'
 import {AnimatePresence,motion,MotionConfig} from 'motion/react'
 import {D} from './data.js'
-import {load,save} from './images.js'
 import './fonts.js'
 import {THEMES} from './themes.js'
 import './style.css'
-import Dominio from './Dominio.jsx'
+import Dominio,{CHICA} from './Dominio.jsx'
 import mapa from './mapa.webp'
 import Globo from './Globo.jsx'
 import './holo.css'
@@ -14,27 +13,6 @@ const ZONAS=[['1', 936, 294], ['2', 1019, 335], ['3', 368, 564], ['4', 477, 462]
 
 const fromHash=()=>{const m=location.hash.match(/^#dominio-(\d+)$/);return m&&D[m[1]-1]?+m[1]:null}
 const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
-
-function Gallery({n,title='Tus imágenes'}){
- const [urls,setUrls]=useState([]),[err,setErr]=useState('')
- const blobs=useRef([])
- const show=list=>{blobs.current=list;setUrls(u=>{u.forEach(URL.revokeObjectURL);return list.map(b=>URL.createObjectURL(b))})}
- useEffect(()=>{load(n).then(v=>show(v||[])).catch(()=>setErr('Este navegador no permite guardar imágenes.'))},[n])
- const put=async list=>{show(list);try{await save(n,list);setErr('')}catch{setErr('No se pudo guardar. La imagen se pierde al cerrar.')}}
- return <section className="gallery">
-  <h3>{title}</h3>
-  <div className="thumbs">
-   <AnimatePresence>{urls.map((u,i)=><motion.figure key={u} initial={{opacity:0,scale:.9}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.9}}>
-    <img src={u} alt={`Imagen ${i+1} que cargaste`}/>
-    <button onClick={()=>put(blobs.current.filter((_,j)=>j!==i))} aria-label={`Quitar imagen ${i+1}`}>×</button>
-   </motion.figure>)}</AnimatePresence>
-   <label className="add">+ Agregar imagen
-    <input id={`file-${n}`} type="file" accept="image/*" multiple onChange={e=>{put([...blobs.current,...e.target.files]);e.target.value=''}}/>
-   </label>
-  </div>
-  <p className="note">{err||'Quedan guardadas solo en este navegador y dispositivo.'}</p>
- </section>
-}
 
 const ENTRY={
  shake:{x:[60,-18,10,-4,0],opacity:[0,1,1,1,1]},drop:{y:[-120,0],opacity:[0,1]},slash:{clipPath:['polygon(0 0,0 0,0 100%,0 100%)','polygon(0 0,160% 0,100% 100%,0 100%)']},
@@ -45,8 +23,8 @@ const vars=th=>({'--c1':th.c1,'--c2':th.c2,'--ac':th.ac,'--df':`"${th.font}"`})
 
 function Detail({n,go,close}){
  const d=D[n-1],th=THEMES[d.num]
- return <motion.div className={`detail s-${th.shape}${th.light?' light':''}`} style={vars(th)} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} role="dialog" aria-modal="true" aria-label={d.name}>
-  <Dominio key={n} d={d} th={th} entrada={ENTRY[th.entry]} swipe={(e,i)=>{if(e.pointerType==='touch'&&Math.abs(i.offset.x)>70&&Math.abs(i.offset.x)>Math.abs(i.offset.y)*1.5)go(i.offset.x<0?1:-1)}}><Gallery n={n}/></Dominio>
+ return <motion.div className={`detail s-${th.shape}${th.light?' light':''}`} style={{...vars(d.num==='1'?{...th,font:'Bebas Neue'}:th),'--esc':d.num==='1'?1:CHICA[th.font]||1}} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} role="dialog" aria-modal="true" aria-label={d.name}>
+  <Dominio key={n} d={d} th={th} entrada={ENTRY[th.entry]} swipe={(e,i)=>{if(e.pointerType==='touch'&&Math.abs(i.offset.x)>70&&Math.abs(i.offset.x)>Math.abs(i.offset.y)*1.5)go(i.offset.x<0?1:-1)}}/>
   <nav className="bar">
    <button onClick={()=>go(-1)}>← Anterior</button>
    <button onClick={close}>Ver atlas</button>
@@ -55,8 +33,20 @@ function Detail({n,go,close}){
  </motion.div>
 }
 
+// pantalla de arranque: se va cuando el planeta está armado (mínimo 1,8 s, máximo 7 s; se puede saltar tocando)
+function Carga({listo,fin}){
+ const [minimo,setMinimo]=useState(false)
+ useEffect(()=>{const a=setTimeout(()=>setMinimo(true),1800),b=setTimeout(fin,7000);return()=>{clearTimeout(a);clearTimeout(b)}},[])
+ useEffect(()=>{if(listo&&minimo)fin()},[listo,minimo])
+ return <motion.button className="carga" onClick={fin} exit={{opacity:0,scale:1.15}} transition={{duration:.6}} aria-label="Saltar la carga">
+  <span className="carga-globo" aria-hidden="true"><i/><i/><i/><i/><i/><b/></span>
+  <strong>Battleworld</strong><small role="status">Cargando el mapa…</small>
+  <span className="carga-barra" aria-hidden="true"/>
+ </motion.button>
+}
+
 function App(){
- const [sel,setSel]=useState(fromHash),[,setDir]=useState(1),[q,setQ]=useState(''),[view,setView]=useState('globo'),[zoom,setZoom]=useState(1),[manhattan,setManhattan]=useState(false)
+ const [sel,setSel]=useState(fromHash),[,setDir]=useState(1),[q,setQ]=useState(''),[view,setView]=useState('globo'),[zoom,setZoom]=useState(1),[manhattan,setManhattan]=useState(false),[cargando,setCargando]=useState(()=>!fromHash()),[armado,setArmado]=useState(false)
  const open=n=>{location.hash=n?`dominio-${n}`:'atlas';setSel(n)}
  const go=useCallback(s=>{setDir(s);setSel(c=>{const n=(c-1+s+D.length)%D.length+1;history.replaceState(null,'',`#dominio-${n}`);return n})},[])
  useEffect(()=>{const f=()=>setSel(fromHash());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[])
@@ -66,13 +56,14 @@ function App(){
   addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[sel,go])
  const list=D.filter(d=>norm(`${d.num} ${d.name} ${d.baron} ${d.comics}`).includes(norm(q)))
  return <MotionConfig reducedMotion="user">
+  <AnimatePresence>{cargando&&<Carga key="carga" listo={armado} fin={()=>setCargando(false)}/>}</AnimatePresence>
   <header inert={!!sel} className="simple"><h1>Battleworld</h1></header>
   <main inert={!!sel}>
    <div className="tools">
     <input id="q" type="search" placeholder="Buscar dominio, barón o cómic" value={q} onChange={e=>setQ(e.target.value)} aria-label="Buscar"/>
    </div>
    <div className="views">{[['globo','3D'],['mapa','2D'],['tarjetas','Tarjetas']].map(([k,l])=><button key={k} aria-pressed={view===k} onClick={()=>setView(k)}>{l}</button>)}</div>
-   {view==='globo'&&<div className="visor"><Globo pausa={!!sel} abrir={n=>{setDir(1);open(n)}} falla={()=>setView('mapa')} marcados={q?[...new Set(list.map(d=>parseInt(d.num)))]:[]}/></div>}
+   {view==='globo'&&<div className="visor"><Globo pausa={!!sel} abrir={n=>{setDir(1);open(n)}} falla={()=>{setView('mapa');setArmado(true)}} alListo={()=>setArmado(true)} marcados={q?[...new Set(list.map(d=>parseInt(d.num)))]:[]}/></div>}
    {view==='mapa'&&<>
     <div className="zoom"><button onClick={()=>setZoom(z=>Math.max(1,z-.5))} disabled={zoom===1} aria-label="Alejar">−</button><button onClick={()=>setZoom(z=>Math.min(4,z+.5))} disabled={zoom===4} aria-label="Acercar">+</button><span>Tocá un número para abrir el dominio.</span></div>
     <AnimatePresence>{manhattan&&<motion.div className="manhattan" initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}}><strong>20. Manhattan</strong>

@@ -21,7 +21,7 @@ const archivos=Object.keys(import.meta.glob('/public/img/*/*.webp',{query:'?url'
 const hay=(dir,n)=>archivos.includes(`/public/img/${dir}/${n}.webp`)
 const url=(dir,n)=>`img/${dir}/${n}.webp`
 export const portada=num=>{const dir=RELATOS[num]?.img||num;return hay(dir,'a1')?url(dir,'a1'):null}
-const CHICA={'Press Start 2P':.5,Monoton:.7,Audiowide:.72,Orbitron:.68,'Cinzel Decorative':.68,'Playfair Display':.8,'Uncial Antiqua':.8,UnifrakturCook:.95,'Special Elite':.82,Rye:.78,'Russo One':.8,Creepster:.95,Fredoka:.85,'Ma Shan Zheng':.95,Cinzel:.75,Nosifer:.62}
+export const CHICA={'Press Start 2P':.5,Monoton:.7,Audiowide:.72,Orbitron:.68,'Cinzel Decorative':.68,'Playfair Display':.8,'Uncial Antiqua':.8,UnifrakturCook:.95,'Special Elite':.82,Rye:.78,'Russo One':.8,Creepster:.95,Fredoka:.85,'Ma Shan Zheng':.95,Cinzel:.75,Nosifer:.62}
 
 function Escena({img,num,children,temblor}){
  return <motion.section className="d-escena" initial="fuera" whileInView="dentro" viewport={{amount:.45}}>
@@ -31,7 +31,7 @@ function Escena({img,num,children,temblor}){
  </motion.section>
 }
 
-export default function Dominio({d,th,entrada,swipe,children}){
+export default function Dominio({d,th,entrada,swipe}){
  const r=RELATOS[d.num],dir=r.img||d.num,green=d.num==='1'
  const arte=n=>hay(dir,n)?url(dir,n):null
  const a1=arte('a1'),a2=arte('a2')||a1,mapa=arte('mapa')
@@ -88,7 +88,6 @@ export default function Dominio({d,th,entrada,swipe,children}){
     {comics.length?<><p>{r.s||(d.comics==='Secret Wars (serie principal)'?'Secret Wars':d.comics)}. Tocá una portada para verla grande.</p>
      <div className="d-estante">{comics.map((c,k)=><motion.button key={k} initial={{opacity:0,y:40}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} whileTap={{scale:.98}} onClick={()=>setGrande(k)}><img src={c.src} alt={`Portada ${c.t}`} loading="lazy"/><span><b>{c.t}</b>{c.l}</span></motion.button>)}</div></>
     :<p className="d-vacio">Este dominio no tiene una serie propia identificada.</p>}
-    {children}
    </section>
   </motion.article>
   <motion.div className="d-tinte" style={{opacity:tinte}}/>

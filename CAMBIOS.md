@@ -137,3 +137,14 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 ## Publicación web (31/12/2026)
 
 - Publicación automática en GitHub Pages desde `main`. No cambia la interfaz.
+
+## Versión 18 (31/12/2026): botones holograma y pantalla de carga
+
+- Pantalla de carga al abrir la web: planeta de líneas y barrido; dura entre 2 y 3 segundos y se puede saltar tocando.
+- En los dominios, la barra (Anterior / Ver atlas / Siguiente) y los botones toman el color, la letra y la forma de cada dominio.
+- "La Mole" ahora es "The Thing".
+- Se quitó "Tus imágenes".
+- El panel del mapa 3D ya no muestra imágenes.
+
+![Carga](vista-v18-carga.jpg)
+![Botones de cada dominio](vista-v18-botones.jpg)
