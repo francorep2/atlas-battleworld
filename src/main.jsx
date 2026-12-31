@@ -77,7 +77,7 @@ function App(){
      </button></motion.li>)}</AnimatePresence>
    </motion.ul>}
    {!list.length&&<p className="empty">Ningún dominio coincide. Probá con otra palabra.</p>}
-   <footer>Guía personal no oficial. Algunas series y detalles conviene verificarlos.</footer>
+   <footer><p>Marvel Comics y sus personajes e imágenes © MARVEL. Todos los derechos reservados.</p><p>Guía de fans, no oficial y sin relación con Marvel.</p></footer>
   </main>
   <AnimatePresence>{sel&&<Detail key="detail" n={sel} go={go} close={()=>open(null)}/>}</AnimatePresence>
  </MotionConfig>

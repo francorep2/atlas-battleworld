@@ -192,3 +192,7 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 
 - New Mars no tiene portada propia: se usa su única viñeta, recortada sin el globo.
 - Agamotto usa una portada de Doctor Strange vol. 4 #3 (no es de Secret Wars); la isla quedó en la historia.
+
+### Versión 29 (rama claude/footer-copyright)
+
+- Pie de página con © MARVEL y aclaración de guía de fans no oficial. No quitar la aclaración: el sitio no es de Marvel.

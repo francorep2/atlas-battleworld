@@ -213,3 +213,7 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 New Mars, The Hidden Isle of Agamotto, Manhattan 1610, The Far East y The Shield.
 
 ![Versión 28](vista-v28-portadas.jpg)
+
+## Versión 29 (31/12/2026): pie con derechos
+
+![Versión 29](vista-v29-footer.jpg)
