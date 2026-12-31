@@ -220,3 +220,7 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Versión 34 (rama claude/zoom-al-tocar)
 
 - El usuario eligió zoom para territorios, Sol y Luna (`enfocar`/`soltar` en `src/Globo.jsx`).
+
+### Versión 35 (rama claude/panel-escudo)
+
+- La ficha del mapa del 41 (The Shield) no lleva explicación: nombre y "The Thing".

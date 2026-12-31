@@ -169,7 +169,7 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
   addEventListener('click',fuera);return()=>removeEventListener('click',fuera)
  },[sel])
  const elegidos=sel?dominios(sel):[]
- const astro=typeof sel==='string'?CIELO[sel]:null,extra=astro||(sel===41?CIELO.muro:null)
+ const astro=typeof sel==='string'?CIELO[sel]:null,extra=astro
 
  return <div className="globo">
   <div className="globo-caja" ref={caja} role="application" aria-label="Planeta Battleworld en 3D. Arrastrá para girarlo.">
@@ -183,7 +183,7 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
      {elegidos.length>1&&<b className="holo-titulo">20 · Manhattan</b>}
      {astro&&<b className="holo-titulo">{astro.nombre}</b>}
      {extra&&<div className="holo-extra"><small>{extra.sub}</small><p>{extra.texto}</p></div>}
-     {elegidos.map(d=><div className={elegidos.length>1?'holo-fila':'holo-uno'} key={d.n}><span><small>{d.num}</small><strong>{d.name}</strong><em>{d.baron}</em></span><button onClick={()=>abrir(d.n)}>Entrar</button></div>)}
+     {elegidos.map(d=><div className={elegidos.length>1?'holo-fila':'holo-uno'} key={d.n}><span><small>{d.num}</small><strong>{d.name}</strong><em>{d.num==='41'?'The Thing':d.baron}</em></span><button onClick={()=>abrir(d.n)}>Entrar</button></div>)}
     </div>
    </div>}
   </div>

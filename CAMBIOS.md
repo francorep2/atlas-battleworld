@@ -252,3 +252,9 @@ New Mars, The Hidden Isle of Agamotto, Manhattan 1610, The Far East y The Shield
 - El Sol y la Luna se abren tocando el nombre o el modelo, y el panel sale de ellos.
 
 ![Versión 34](vista-v34-zoom.jpg)
+
+## Versión 35 (31/12/2026): ficha del muro
+
+Al tocarlo en los mapas muestra solo el nombre y "The Thing".
+
+![Versión 35](vista-v35-escudo.jpg)
