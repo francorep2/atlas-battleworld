@@ -216,3 +216,7 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 
 - Pedido: que parezca que la pantalla se cierra y se abre otra, estilo holograma de Tony Stark. `useTelon` en `src/main.jsx` y `.telon` en `src/efectos.css`.
 - Con "reducir movimiento" el cambio es directo.
+
+### Versión 34 (rama claude/zoom-al-tocar)
+
+- El usuario eligió zoom para territorios, Sol y Luna (`enfocar`/`soltar` en `src/Globo.jsx`).

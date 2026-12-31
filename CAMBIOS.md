@@ -245,3 +245,10 @@ New Mars, The Hidden Isle of Agamotto, Manhattan 1610, The Far East y The Shield
 - "Ver atlas" ahora se llama "Mapa".
 
 ![Versión 33](vista-v33-telon.jpg)
+
+## Versión 34 (31/12/2026): zoom al tocar
+
+- El mapa 3D se acerca al territorio, al Sol o a la Luna, y vuelve al zoom normal al cerrar o tocar afuera.
+- El Sol y la Luna se abren tocando el nombre o el modelo, y el panel sale de ellos.
+
+![Versión 34](vista-v34-zoom.jpg)

@@ -77,10 +77,15 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
   api.current={
    repintar:pintar,
    marcar(e,b){elegido=e;buscados=b;pintar()},
-   zoom(f){v.dist=limitar(v.dist*f,1.75,6);sucio=true},
+   zoom(f){v.meta=null;v.dist=limitar(v.dist*f,1.75,6);sucio=true},
    mirar(n){const [lat,lon]=CENTROS[n];let y=-Math.PI/2-lon*RAD
     y+=Math.round((v.yaw-y)/(2*Math.PI))*2*Math.PI
-    v.meta={yaw:y,pitch:limitar(lat*RAD,-1.2,1.2)}}
+    v.meta={yaw:y,pitch:limitar(lat*RAD,-1.2,1.2),dist:v.dist}},
+   // se acerca al territorio, al Sol o a la Luna, dejándolo abajo del centro para que entre el panel
+   enfocar(n){const [lat,lon]=LUGAR[n]||CENTROS[n];let y=-Math.PI/2-lon*RAD
+    y+=Math.round((v.yaw-y)/(2*Math.PI))*2*Math.PI
+    v.vy=0;v.meta={yaw:y,pitch:limitar(lat*RAD+.2,-1.2,1.2),dist:LUGAR[n]?2.85:2.6}},
+   soltar(){v.meta={yaw:v.yaw,pitch:.18,dist:3.9}}
   }
 
   const medir=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();sucio=true}
@@ -98,7 +103,9 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
    if(e.type!=='pointerup'||movido>8||dedos.size||!mapa)return
    const b=lz.getBoundingClientRect()
    rayo.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam)
-   const t=rayo.intersectObject(tierra)[0]
+   const t=rayo.intersectObjects([tierra,...Object.values(astrosM)],true)[0]
+   const tocado=t&&Object.keys(astrosM).find(k=>{for(let o=t.object;o;o=o.parent)if(o===astrosM[k])return true;return false})
+   if(tocado)return setSel(tocado)
    const n=t?mapa.d[(Math.min(mapa.h-1,Math.floor((1-t.uv.y)*mapa.h))*mapa.w+Math.floor(t.uv.x*mapa.w)%mapa.w)*4]:0
    setSel(n||null)}
   const rueda=e=>{e.preventDefault();api.current.zoom(Math.exp(e.deltaY*.0012))}
@@ -109,7 +116,7 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
   const w=new THREE.Vector3(),ojo=new THREE.Vector3()
   r.setAnimationLoop(()=>{
    if(!visible||pausado.current)return
-   if(v.meta){sucio=true;v.yaw+=(v.meta.yaw-v.yaw)*.09;v.pitch+=(v.meta.pitch-v.pitch)*.09;if(Math.abs(v.meta.yaw-v.yaw)<.002)v.meta=null}
+   if(v.meta){sucio=true;let falta=0;for(const k of ['yaw','pitch','dist']){const d=v.meta[k]-v[k];v[k]+=d*.11;falta=Math.max(falta,Math.abs(d))}if(falta<.003)v.meta=null}
    else if(!dedos.size&&Math.abs(v.vy)>.0002){v.yaw+=v.vy;v.vy*=.92}
    else if(!sucio)return
    sucio=false
@@ -126,10 +133,9 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
     if(astro)w.copy(astro).applyMatrix4(gira.matrixWorld);else w.copy(punto(...CENTROS[n0],1.06)).applyMatrix4(gira.matrixWorld)
     const frente=astro?1:ojo.copy(cam.position).sub(w).normalize().dot(w.clone().normalize());w.project(cam)
     const W=el.clientWidth,H=el.clientHeight,x=(w.x+1)/2*W,y=(1-w.y)/2*H,a=h.offsetWidth,b=h.offsetHeight
-    const izq=limitar(x-a/2,6,W-a-6),sube=y-b-34,abajo=sube<6&&y+44+b<H
+    const izq=limitar(x-a/2,6,W-a-6),sube=y-b-(astro?52:34),abajo=sube<6&&y+44+b<H
     h.style.transform=`translate(${izq}px,${abajo?y+44:limitar(sube,6,H-b-6)}px)`
     h.style.setProperty('--x',`${limitar(x-izq,14,a-14)}px`)
-    if(n0==='luna')h.style.transform=`translate(${(W-a)/2}px,${H-b-4}px)`
     h.classList.toggle('abajo',abajo);h.classList.toggle('oculto',frente<.1)}
    for(const [n,m] of Object.entries(astros.current)){if(!m)continue
     w.copy(ORBITA[n]).applyMatrix4(gira.matrixWorld)
@@ -153,7 +159,15 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
  useEffect(()=>{api.current?.marcar(sel,clave?clave.split(',').map(Number):[])},[sel,clave])
  // al buscar, el planeta gira hasta el primer resultado
  useEffect(()=>{if(clave)api.current?.mirar(+clave.split(',')[0])},[clave])
- useEffect(()=>{if(typeof sel==='number')api.current?.mirar(sel)},[sel])
+ const habia=useRef(false)
+ useEffect(()=>{
+  if(sel){habia.current=true;api.current?.enfocar(sel)}
+  else if(habia.current){habia.current=false;api.current?.soltar()}
+  if(!sel)return
+  // tocar fuera del mapa también cierra
+  const fuera=e=>{if(caja.current&&!e.composedPath().includes(caja.current)&&!pausado.current)setSel(null)}
+  addEventListener('click',fuera);return()=>removeEventListener('click',fuera)
+ },[sel])
  const elegidos=sel?dominios(sel):[]
  const astro=typeof sel==='string'?CIELO[sel]:null,extra=astro||(sel===41?CIELO.muro:null)
 
@@ -163,7 +177,7 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
    {Object.keys(CENTROS).map(n=><button key={n} ref={e=>marcas.current[n]=e} className={`globo-num${+n===sel?' activo':''}`} onClick={()=>setSel(+n)} aria-label={`${n}, ${+n===20?'Manhattan':dominios(+n)[0]?.name}`}>{n}</button>)}
    {Object.keys(LUGAR).map(k=><button key={k} ref={e=>astros.current[k]=e} className="globo-astro" onClick={()=>setSel(k)}>{k==='sol'?'Sol':'Luna'}</button>)}
    <div className="globo-zoom"><button onClick={()=>api.current?.zoom(.8)} aria-label="Acercar">+</button><button onClick={()=>api.current?.zoom(1.25)} aria-label="Alejar">−</button></div>
-   {sel&&<div className={`holo${sel==='luna'?' sin-rayo':''}`} ref={holo} key={sel} role="dialog" aria-label={astro?astro.nombre:`Territorio ${sel}`}>
+   {sel&&<div className={`holo${sel==='luna'?' ancho':''}`} ref={holo} key={sel} role="dialog" aria-label={astro?astro.nombre:`Territorio ${sel}`}>
     <div className="holo-panel">
      <button className="holo-x" onClick={()=>setSel(null)} aria-label="Cerrar">×</button>
      {elegidos.length>1&&<b className="holo-titulo">20 · Manhattan</b>}
