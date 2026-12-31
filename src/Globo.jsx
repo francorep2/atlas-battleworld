@@ -18,7 +18,7 @@ const limitar=(v,a,b)=>Math.min(b,Math.max(a,v))
 // ¿el planeta está entre la cámara y el punto?
 const tapado=(p,c)=>{const d=p.clone().sub(c),t=limitar(-c.dot(d)/d.lengthSq(),0,1);return d.multiplyScalar(t).add(c).length()<1.03}
 
-export default function Globo({abrir,marcados,pausa,falla,alListo}){
+export default function Globo({reinicio,abrir,marcados,pausa,falla,alListo}){
  const caja=useRef(null),api=useRef(null),marcas=useRef({}),astros=useRef({})
  const [sel,setSel]=useState(null),[listo,setListo]=useState(false)
  const pausado=useRef(pausa);pausado.current=pausa
@@ -88,7 +88,8 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
     const [lat,lon]=CENTROS[n];let y=-Math.PI/2-lon*RAD
     y+=Math.round((v.yaw-y)/(2*Math.PI))*2*Math.PI
     v.meta={yaw:y,pitch:limitar(lat*RAD+.2,-1.2,1.2),dist:2.6}},
-   soltar(){v.tx=v.ty=0;v.meta={yaw:v.yaw,pitch:.18,dist:3.9}}
+   soltar(){v.tx=v.ty=0;v.meta={yaw:v.yaw,pitch:.18,dist:3.9}},
+   reiniciar(){Object.assign(v,{yaw:-Math.PI/2+10*RAD,pitch:.18,dist:3.9,vy:0,meta:null,px:0,py:0,tx:0,ty:0});sucio=true}
   }
 
   const medir=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();sucio=true}
@@ -157,11 +158,12 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
    escena.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});tex.dispose();relieve.dispose();luz.dispose();r.dispose();r.domElement.remove()}
  },[])
 
+ const habia=useRef(false)
  const clave=marcados.join()
+ useEffect(()=>{if(!reinicio)return;habia.current=false;setSel(null);api.current?.reiniciar()},[reinicio])
  useEffect(()=>{api.current?.marcar(sel,clave?clave.split(',').map(Number):[])},[sel,clave])
  // al buscar, el planeta gira hasta el primer resultado
  useEffect(()=>{if(clave)api.current?.mirar(+clave.split(',')[0])},[clave])
- const habia=useRef(false)
  useEffect(()=>{
   if(sel){habia.current=true;api.current?.enfocar(sel)}
   else if(habia.current){habia.current=false;api.current?.soltar()}

@@ -282,3 +282,9 @@ La información de cada zona aparece sobre el mapa, junto al número, como en el
 El nombre del arco o saga va en grande, con la letra y el color del dominio.
 
 ![Versión 39](vista-v39-saga.jpg)
+
+## Versión 40 (31/12/2026): "Mapa" vuelve al mapa limpio
+
+Sin territorio elegido, sin búsqueda y con el zoom normal.
+
+![Versión 40](vista-v40-mapa-limpio.jpg)

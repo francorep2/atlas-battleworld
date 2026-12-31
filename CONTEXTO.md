@@ -240,3 +240,7 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Versión 39 (rama claude/saga-comics)
 
 - La saga sale de `comics` en `src/data.js` sin número de ejemplar. 20b usa "Last Days" (sus cuatro series llevaron ese rótulo); 23 no tiene saga.
+
+### Versión 40 (rama claude/mapa-limpio)
+
+- El botón "Mapa" reinicia (`alMapa` en `src/main.jsx`); desde Tarjetas lleva al 3D.

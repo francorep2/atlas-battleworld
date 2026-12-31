@@ -63,10 +63,13 @@ function App(){
  const open=n=>{location.hash=n?`dominio-${n}`:'atlas';setSel(n)}
  const go=useCallback(s=>{setDir(s);setSel(c=>{const n=(c-1+s+D.length)%D.length+1;history.replaceState(null,'',`#dominio-${n}`);return n})},[])
  const [telon,cortina]=useTelon()
+ // "Mapa" vuelve al mapa como al principio: sin búsqueda ni nada elegido
+ const [reinicio,setReinicio]=useState(0)
+ const alMapa=()=>{setQ('');setView(v=>v==='tarjetas'?'globo':v);setReinicio(n=>n+1);open(null)}
  useEffect(()=>{const f=()=>setSel(fromHash());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[])
  useEffect(()=>{document.body.style.overflow=sel?'hidden':''
   if(!sel)return
-  const k=e=>{if(e.key==='ArrowRight')telon(()=>go(1));if(e.key==='ArrowLeft')telon(()=>go(-1));if(e.key==='Escape')telon(()=>open(null))}
+  const k=e=>{if(e.key==='ArrowRight')telon(()=>go(1));if(e.key==='ArrowLeft')telon(()=>go(-1));if(e.key==='Escape')telon(alMapa)}
   addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[sel,go])
  const list=D.filter(d=>norm(`${d.num} ${d.name} ${d.baron} ${d.comics}`).includes(norm(q)))
  return <MotionConfig reducedMotion="user">
@@ -77,10 +80,10 @@ function App(){
     <input id="q" type="search" placeholder="Buscar dominio, barón o cómic" value={q} onChange={e=>setQ(e.target.value)} aria-label="Buscar"/>
    </div>
    <div className="views">{[['globo','3D'],['mapa','2D'],['tarjetas','Tarjetas']].map(([k,l])=><button key={k} aria-pressed={view===k} onClick={()=>view!==k&&telon(()=>setView(k))}>{l}</button>)}</div>
-   {view==='globo'&&<div className="visor"><Globo pausa={!!sel} abrir={n=>{setDir(1);open(n)}} falla={()=>{setView('mapa');setArmado(true)}} alListo={()=>setArmado(true)} marcados={q?[...new Set(list.map(d=>parseInt(d.num)))]:[]}/></div>}
+   {view==='globo'&&<div className="visor"><Globo reinicio={reinicio} pausa={!!sel} abrir={n=>{setDir(1);open(n)}} falla={()=>{setView('mapa');setArmado(true)}} alListo={()=>setArmado(true)} marcados={q?[...new Set(list.map(d=>parseInt(d.num)))]:[]}/></div>}
    {view==='mapa'&&<>
     <motion.div className="visor" initial={{opacity:.4,scale:.97}} animate={{opacity:1,scale:1}}>
-     <Mapa2D zonas={ZONAS} D={D} abrir={n=>{setDir(1);open(n)}} marcados={q?list.map(d=>d.num):[]}/>
+     <Mapa2D key={reinicio} zonas={ZONAS} D={D} abrir={n=>{setDir(1);open(n)}} marcados={q?list.map(d=>d.num):[]}/>
     </motion.div>
     <p className="globo-ayuda">Arrastrá para moverte, pellizcá o tocá dos veces para acercar y tocá un número.</p>
    </>}
@@ -93,7 +96,7 @@ function App(){
    {!list.length&&<p className="empty">Ningún dominio coincide. Probá con otra palabra.</p>}
    <footer><p>Marvel Comics y sus personajes e imágenes © MARVEL. Todos los derechos reservados.</p><p>Guía de fans, no oficial y sin relación con Marvel.</p></footer>
   </main>
-  <AnimatePresence>{sel&&<Detail key="detail" n={sel} go={x=>telon(()=>go(x))} close={()=>telon(()=>open(null))}/>}</AnimatePresence>
+  <AnimatePresence>{sel&&<Detail key="detail" n={sel} go={x=>telon(()=>go(x))} close={()=>telon(alMapa)}/>}</AnimatePresence>
   {cortina}
  </MotionConfig>
 }
