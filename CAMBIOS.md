@@ -258,3 +258,9 @@ New Mars, The Hidden Isle of Agamotto, Manhattan 1610, The Far East y The Shield
 Al tocarlo en los mapas muestra solo el nombre y "The Thing".
 
 ![Versión 35](vista-v35-escudo.jpg)
+
+## Versión 36 (31/12/2026): Sol y Luna fijos en el espacio
+
+Más chicos, a los costados del planeta; al tocarlos la cámara va hasta ellos.
+
+![Versión 36](vista-v36-astros.jpg)

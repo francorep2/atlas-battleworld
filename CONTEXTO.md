@@ -224,3 +224,7 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Versión 35 (rama claude/panel-escudo)
 
 - La ficha del mapa del 41 (The Shield) no lleva explicación: nombre y "The Thing".
+
+### Versión 36 (rama claude/astros-fijos)
+
+- Reemplaza la órbita de la v32: el usuario no quiere Sol ni Luna sobre el planeta. Fijos en `LUGAR` (`src/cielo.js`); el zoom mueve la cámara (`tx/ty` en `src/Globo.jsx`).

@@ -15,9 +15,8 @@ const punto=(lat,lon,r)=>{const p=(lon+180)*RAD,t=(90-lat)*RAD;return new THREE.
 const dominios=num=>typeof num!=='number'?[]:num===20?D.filter(d=>/^20[a-d]$/.test(d.num)):D.filter(d=>d.num===String(num))
 const cargar=src=>new Promise((ok,mal)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=mal;i.src=src})
 const limitar=(v,a,b)=>Math.min(b,Math.max(a,v))
-const ORBITA=Object.fromEntries(Object.entries(LUGAR).map(([k,v])=>[k,punto(...v)]))
-// ¿el planeta está entre la cámara (sobre el eje z) y el punto?
-const tapado=(p,z)=>{const dz=p.z-z,t=limitar(-z*dz/(p.x*p.x+p.y*p.y+dz*dz),0,1);return Math.hypot(p.x*t,p.y*t,z+dz*t)<1.03}
+// ¿el planeta está entre la cámara y el punto?
+const tapado=(p,c)=>{const d=p.clone().sub(c),t=limitar(-c.dot(d)/d.lengthSq(),0,1);return d.multiplyScalar(t).add(c).length()<1.03}
 
 export default function Globo({abrir,marcados,pausa,falla,alListo}){
  const caja=useRef(null),api=useRef(null),marcas=useRef({}),astros=useRef({})
@@ -31,8 +30,8 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
   r.setPixelRatio(Math.min(devicePixelRatio,1.5));el.prepend(r.domElement)
   const escena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50)
   const inclina=new THREE.Group(),gira=new THREE.Group();inclina.add(gira);escena.add(inclina)
-  const astrosM={sol:astroSol(),luna:luna(()=>sucio=true)},giro=new THREE.Quaternion()
-  for(const [k,g] of Object.entries(astrosM)){g.position.copy(ORBITA[k]);gira.add(g)}
+  const astrosM={sol:astroSol(),luna:luna(()=>sucio=true)}
+  escena.add(...Object.values(astrosM))
   // solo se vuelve a dibujar cuando algo cambió: quieto no gasta batería
   let sucio=true
   const carga=new THREE.TextureLoader()
@@ -66,7 +65,7 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
 
 
 
-  const v={yaw:-Math.PI/2+10*RAD,pitch:.18,dist:3.9,vy:0,meta:null}
+  const v={yaw:-Math.PI/2+10*RAD,pitch:.18,dist:3.9,vy:0,meta:null,px:0,py:0,tx:0,ty:0}
   let elegido=null,buscados=[]
   const pintar=()=>{if(!mapa)return
    const x=lienzo.getContext('2d'),img=x.createImageData(mapa.w,mapa.h),set=new Set([...buscados,elegido])
@@ -80,12 +79,16 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
    zoom(f){v.meta=null;v.dist=limitar(v.dist*f,1.75,6);sucio=true},
    mirar(n){const [lat,lon]=CENTROS[n];let y=-Math.PI/2-lon*RAD
     y+=Math.round((v.yaw-y)/(2*Math.PI))*2*Math.PI
-    v.meta={yaw:y,pitch:limitar(lat*RAD,-1.2,1.2),dist:v.dist}},
+    v.tx=v.ty=0;v.meta={yaw:y,pitch:limitar(lat*RAD,-1.2,1.2),dist:v.dist}},
    // se acerca al territorio, al Sol o a la Luna, dejándolo abajo del centro para que entre el panel
-   enfocar(n){const [lat,lon]=LUGAR[n]||CENTROS[n];let y=-Math.PI/2-lon*RAD
+   enfocar(n){v.vy=0
+    // Sol y Luna: la cámara viaja hasta ellos sin girar el planeta
+    const a=LUGAR[n];if(a){v.tx=a.x;v.ty=a.y+.2;v.meta={yaw:v.yaw,pitch:v.pitch,dist:1.7};return}
+    v.tx=v.ty=0
+    const [lat,lon]=CENTROS[n];let y=-Math.PI/2-lon*RAD
     y+=Math.round((v.yaw-y)/(2*Math.PI))*2*Math.PI
-    v.vy=0;v.meta={yaw:y,pitch:limitar(lat*RAD+.2,-1.2,1.2),dist:LUGAR[n]?2.85:2.6}},
-   soltar(){v.meta={yaw:v.yaw,pitch:.18,dist:3.9}}
+    v.meta={yaw:y,pitch:limitar(lat*RAD+.2,-1.2,1.2),dist:2.6}},
+   soltar(){v.tx=v.ty=0;v.meta={yaw:v.yaw,pitch:.18,dist:3.9}}
   }
 
   const medir=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();sucio=true}
@@ -116,21 +119,20 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
   const w=new THREE.Vector3(),ojo=new THREE.Vector3()
   r.setAnimationLoop(()=>{
    if(!visible||pausado.current)return
+   const dx=v.tx-v.px,dy=v.ty-v.py
+   if(Math.abs(dx)+Math.abs(dy)>.002){v.px+=dx*.11;v.py+=dy*.11;sucio=true}
    if(v.meta){sucio=true;let falta=0;for(const k of ['yaw','pitch','dist']){const d=v.meta[k]-v[k];v[k]+=d*.11;falta=Math.max(falta,Math.abs(d))}if(falta<.003)v.meta=null}
    else if(!dedos.size&&Math.abs(v.vy)>.0002){v.yaw+=v.vy;v.vy*=.92}
    else if(!sucio)return
    sucio=false
    inclina.rotation.x=v.pitch;gira.rotation.y=v.yaw
-   // giran alrededor del planeta pero siempre de frente a la cámara
-   inclina.updateMatrixWorld();gira.getWorldQuaternion(giro).invert()
-   for(const g of Object.values(astrosM))g.quaternion.copy(giro)
    // en pantallas angostas la cámara se aleja para que entre el planeta
-   cam.position.z=v.dist*Math.max(1,1/cam.aspect);cam.updateMatrixWorld();inclina.updateMatrixWorld()
+   cam.position.set(v.px,v.py,v.dist*Math.max(1,1/cam.aspect));cam.updateMatrixWorld();inclina.updateMatrixWorld()
    r.render(escena,cam)
    // el holograma flota encima del territorio elegido y lo sigue al girar
    const h=holo.current,n0=elegidoRef.current
-   if(h&&n0){const astro=ORBITA[n0]
-    if(astro)w.copy(astro).applyMatrix4(gira.matrixWorld);else w.copy(punto(...CENTROS[n0],1.06)).applyMatrix4(gira.matrixWorld)
+   if(h&&n0){const astro=LUGAR[n0]
+    if(astro)w.copy(astro);else w.copy(punto(...CENTROS[n0],1.06)).applyMatrix4(gira.matrixWorld)
     const frente=astro?1:ojo.copy(cam.position).sub(w).normalize().dot(w.clone().normalize());w.project(cam)
     const W=el.clientWidth,H=el.clientHeight,x=(w.x+1)/2*W,y=(1-w.y)/2*H,a=h.offsetWidth,b=h.offsetHeight
     const izq=limitar(x-a/2,6,W-a-6),sube=y-b-(astro?52:34),abajo=sube<6&&y+44+b<H
@@ -138,8 +140,8 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
     h.style.setProperty('--x',`${limitar(x-izq,14,a-14)}px`)
     h.classList.toggle('abajo',abajo);h.classList.toggle('oculto',frente<.1)}
    for(const [n,m] of Object.entries(astros.current)){if(!m)continue
-    w.copy(ORBITA[n]).applyMatrix4(gira.matrixWorld)
-    const oculto=tapado(w,cam.position.z);w.y-=.13;w.project(cam)
+    w.copy(LUGAR[n])
+    const oculto=tapado(w,cam.position);w.y-=.12;w.project(cam)
     m.style.visibility=oculto?'hidden':'visible'
     m.style.transform=`translate(${(w.x+1)/2*el.clientWidth}px,${(1-w.y)/2*el.clientHeight}px) translate(-50%,0)`}
    for(const [n,m] of Object.entries(marcas.current)){if(!m)continue
