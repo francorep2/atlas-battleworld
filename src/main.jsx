@@ -64,6 +64,9 @@ function App(){
     <input id="q" type="search" placeholder="Buscar dominio, barón o cómic" value={q} onChange={e=>setQ(e.target.value)} aria-label="Buscar"/>
    </div>
    <div className="views">{[['globo','3D'],['mapa','2D'],['tarjetas','Tarjetas']].map(([k,l])=><button key={k} aria-pressed={view===k} onClick={()=>setView(k)}>{l}</button>)}</div>
+   <AnimatePresence mode="wait" initial={false}><motion.div key={view} className="vista"
+    initial={{opacity:0,scale:.86,y:24,skewX:-5}} animate={{opacity:[0,1,.45,1],scale:1,y:0,skewX:0}}
+    exit={{opacity:0,scale:1.08,skewX:5,transition:{duration:.18}}} transition={{duration:.42,ease:'easeOut'}}>
    {view==='globo'&&<div className="visor"><Globo pausa={!!sel} abrir={n=>{setDir(1);open(n)}} falla={()=>{setView('mapa');setArmado(true)}} alListo={()=>setArmado(true)} marcados={q?[...new Set(list.map(d=>parseInt(d.num)))]:[]}/></div>}
    {view==='mapa'&&<>
     <motion.div className="visor" initial={{opacity:.4,scale:.97}} animate={{opacity:1,scale:1}}>
@@ -77,6 +80,7 @@ function App(){
       <img className="card-img" src={`img/mini/${d.num}.webp`} alt="" loading="lazy" decoding="async"/><span className="info"><span className="num">{d.num}</span><strong>{d.name}</strong><small>{d.baron}</small></span>
      </button></motion.li>)}</AnimatePresence>
    </motion.ul>}
+   </motion.div></AnimatePresence>
    {!list.length&&<p className="empty">Ningún dominio coincide. Probá con otra palabra.</p>}
    <footer><p>Marvel Comics y sus personajes e imágenes © MARVEL. Todos los derechos reservados.</p><p>Guía de fans, no oficial y sin relación con Marvel.</p></footer>
   </main>

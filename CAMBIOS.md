@@ -223,3 +223,11 @@ New Mars, The Hidden Isle of Agamotto, Manhattan 1610, The Far East y The Shield
 - Interferencia en el título, barrido de escaneo, aros del proyector, onda en el número elegido, paneles que se proyectan y reflejos en pestañas y barra.
 
 ![Versión 30](vista-v30-holograma.gif)
+
+## Versión 31 (31/12/2026): transición entre vistas
+
+- Se quitó el barrido de escaneo.
+- Animación al cambiar entre 3D, 2D y Tarjetas.
+- Los objetos 3D extra se probaron y se sacaron a pedido.
+
+![Versión 31](vista-v31-3d.jpg)
