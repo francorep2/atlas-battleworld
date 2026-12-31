@@ -33,3 +33,21 @@
 }
 /* la cruz queda por encima del contenido animado, si no no se puede tocar */
 .holo-panel>.holo-x,.m2-panel>.m2-x{z-index:2}
+
+/* telón holográfico: dos placas que se cierran, un visor que gira y se vuelven a abrir */
+.telon{position:fixed;inset:0;z-index:60;overflow:hidden}
+.telon i,.telon b{position:absolute;left:0;right:0;height:50.5%;background:linear-gradient(#5ff2ff14 1px,transparent 1px) 0 0/100% 26px,linear-gradient(90deg,#5ff2ff14 1px,transparent 1px) 50% 0/26px 100%,#031722}
+.telon i{top:0;border-bottom:2px solid #9ff6ff;box-shadow:0 2px 18px #5ff2ff,inset 0 -40px 60px #5ff2ff26;--de:-101%}
+.telon b{bottom:0;border-top:2px solid #9ff6ff;box-shadow:0 -2px 18px #5ff2ff,inset 0 40px 60px #5ff2ff26;--de:101%}
+.telon span{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px}
+.telon u{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:#9ff6ff;border-bottom-color:#5ff2ff;filter:drop-shadow(0 0 6px #5ff2ff);animation:tl-giro .8s linear infinite}
+.telon u:nth-child(2){inset:18px;border-style:dashed;border-color:#5ff2ff;animation-duration:1.6s;animation-direction:reverse}
+.telon u:nth-child(3){inset:58px;background:radial-gradient(#dffcff,#5ff2ff55 45%,transparent 70%);border:1px solid #5ff2ff;animation:none}
+.telon.cierra i,.telon.cierra b{animation:tl-cierra .33s cubic-bezier(.7,0,.3,1) both}
+.telon.abre i,.telon.abre b{animation:tl-abre .4s .18s cubic-bezier(.7,0,.3,1) both}
+.telon.cierra span{animation:tl-visor .26s .12s ease-out both}
+.telon.abre span{animation:tl-visor .22s .12s ease-in reverse both}
+@keyframes tl-cierra{from{transform:translateY(var(--de))}}
+@keyframes tl-abre{to{transform:translateY(var(--de))}}
+@keyframes tl-visor{from{opacity:0;transform:scale(1.7) rotate(-60deg)}}
+@keyframes tl-giro{to{transform:rotate(360deg)}}

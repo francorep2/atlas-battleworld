@@ -211,3 +211,8 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 
 - El usuario eligió "Sol y Luna chicos y que roten". Posición en `LUGAR` (`src/cielo.js`): latitud, longitud, distancia.
 - Los hijos de los paneles se animan con transform; la cruz necesita `z-index` (ver `src/efectos.css`).
+
+### Versión 33 (rama claude/transicion-telon)
+
+- Pedido: que parezca que la pantalla se cierra y se abre otra, estilo holograma de Tony Stark. `useTelon` en `src/main.jsx` y `.telon` en `src/efectos.css`.
+- Con "reducir movimiento" el cambio es directo.

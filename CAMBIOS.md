@@ -238,3 +238,10 @@ New Mars, The Hidden Isle of Agamotto, Manhattan 1610, The Far East y The Shield
 - Arreglo: la cruz de los paneles de Sol, Luna y Manhattan no respondía.
 
 ![Versión 32](vista-v32-sol-luna.jpg)
+
+## Versión 33 (31/12/2026): la pantalla se cierra y se abre
+
+- Al cambiar entre 3D, 2D y Tarjetas, y con Anterior, Siguiente y Mapa.
+- "Ver atlas" ahora se llama "Mapa".
+
+![Versión 33](vista-v33-telon.jpg)
