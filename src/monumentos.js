@@ -65,67 +65,13 @@ const M={
  40:()=>[cil(.55,.6,.14,'#c9a23a'),cupula(.3,'#ffd45a',0,0,.14),aro(.5,.035,'#7ae0ff',0,.6,0,Math.PI/2.4),...torre(-.35,-.2,.55,'#d8b450','#ffd45a',.07),...torre(.38,-.2,.75,'#d8b450','#ffd45a',.07)],
  41:()=>[[0,.3,0,.36],[-.42,.22,.05,.26],[.42,.22,.05,.26],[-.15,.7,0,.24],[.2,.68,.04,.2],[.02,1,0,.17]].map(([x,y,z,r],i)=>pieza(new THREE.DodecahedronGeometry(r),i%2?'#c25f1f':'#e07b2e',x,y,z,i,i*.7))
 }
-
-// detalles chicos que se reparten por el resto de cada territorio
-const roca=(c,r=.3)=>[pieza(new THREE.DodecahedronGeometry(r),c,0,r*.6,0)]
-const pino=(c)=>()=>arbol(0,0,.9,c)
-const casa=(m,t)=>()=>[caja(.45,.3,.35,m),cono(.36,.28,t,0,0,.3,4)]
-const piramide=(c)=>()=>[cono(.45,.55,c,0,0,0,4)]
-const edificio=(c,luz,h=.7)=>()=>[caja(.26,h,.26,c),caja(.27,.05,.27,luz,0,0,h*.6),caja(.18,h*.6,.18,c,.3,.1)]
-const mastil=(c,punta)=>()=>[cil(.035,.05,.7,c),bola(.1,punta,0,.75,0)]
-const cristal=(c)=>()=>[pieza(new THREE.OctahedronGeometry(.28),c,0,.3,0),pieza(new THREE.OctahedronGeometry(.16),c,.28,.18,.1)]
-const hongo=(tallo,sombrero)=>()=>[cil(.07,.1,.35,tallo),cupula(.28,sombrero,0,0,.32)]
-const domo=(c,base)=>()=>[cil(.3,.32,.1,base),cupula(.28,c,0,0,.1)]
-const fuego=()=>[cono(.18,.55,'#ff6a1a',0,0,0),cono(.11,.4,'#ffd23a',.14,.08,0),cono(.1,.3,'#ff3a1a',-.14,.05,0)]
-const lapida=()=>[caja(.22,.34,.08,'#aeb4ba'),caja(.06,.4,.06,'#5a3f2c',.3,.1),caja(.22,.06,.06,'#5a3f2c',.3,.1,.26)]
-const ruina=(c)=>()=>[caja(.18,.55,.18,c,-.18,0,0,.3),caja(.18,.3,.18,c,.15,.08),caja(.5,.08,.2,c,.05,-.22)]
-const pagoda=()=>[caja(.34,.22,.34,'#e9d8b4'),cono(.38,.18,'#b3261e',0,0,.22,4),cono(.24,.16,'#b3261e',0,0,.4,4)]
-const cactus=()=>[cil(.08,.08,.6,'#3f8f4a'),caja(.24,.08,.08,'#3f8f4a',.1,0,.28),cil(.05,.05,.22,'#3f8f4a',.2,0,.3)]
-const bloques=()=>[caja(.26,.26,.26,'#ff5a5a',-.14),caja(.26,.26,.26,'#4ab3ff',.18,.1),bola(.15,'#ffd23a',0,.4,0)]
-const volcan=()=>[cil(.1,.4,.45,'#5a3b30',0,0,0,8),cil(.11,.11,.04,'#ff6a1a',0,0,.45,8)]
-const capsula=(c)=>()=>[cil(.15,.15,.08,'#3a3a42'),cil(.11,.11,.4,c,0,0,.08,9),cupula(.13,'#3a3a42',0,0,.48)]
-const portico=(c)=>()=>[caja(.09,.5,.09,c,-.22),caja(.09,.5,.09,c,.22),caja(.6,.1,.12,c,0,0,.5)]
-const EXTRA={
- 1:[pino('#a8ff5a'),()=>roca('#d6ff5a')],2:[ruina('#6a645c'),()=>roca('#585349')],3:[piramide('#ffd0f0'),fuego],4:[piramide('#d8b155'),portico('#e8c66a')],
- 5:[edificio('#a9c3cc','#35d6ff'),mastil('#cfe6ee','#35d6ff')],6:[cactus,casa('#a8693a','#6b3a22')],7:[edificio('#59627a','#e8364a'),mastil('#cccccc','#ffffff')],8:[edificio('#8c95ad','#ffd35a'),casa('#8c95ad','#ff3a6e')],
- 9:[casa('#cbb89a','#8a2f2a'),pino('#3f7a3a')],10:[hongo('#e9d8c0','#b35ee0'),cristal('#7fe6d8')],11:[pagoda,pino('#e0708a')],12:[domo('#ffd45a','#e9e2c8'),portico('#f4efe0')],
- 13:[domo('#e0734f','#b0432f'),mastil('#dddddd','#7ef0ff')],14:[casa('#6f6a63','#b9c2cc'),()=>roca('#8b929c')],15:[casa('#8b8f8a','#1f7a66'),pino('#35c25a')],16:[edificio('#5a4a6e','#ff7ad9'),mastil('#776292','#ffffff')],
- 17:[bloques,casa('#ffd23a','#ff5a5a')],18:[cristal('#3dff9a'),portico('#e0a832')],19:[casa('#8b929c','#2fbf6a'),mastil('#d9a441','#43ff8f')],20:[edificio('#d9c4a0','#4ab3ff',1),edificio('#8c95ad','#ffd35a',.6)],
- 21:[edificio('#e3e7f5','#ff5ac8'),domo('#7ae0ff','#aab4d8')],22:[ruina('#d8d2c8'),fuego],23:[casa('#3b5a4a','#ffdd33'),hongo('#cccccc','#ffd92e')],24:[pagoda,pino('#7ab648')],
- 25:[volcan,pino('#5a9a3a')],26:[capsula('#62d873'),ruina('#3a3f3a')],27:[edificio('#2a2350','#22f0e0',1),edificio('#3a2a66','#ff3ad0',.6)],28:[casa('#d8dde6','#e8434a'),mastil('#cfd6e2','#2f6fe0')],
- 29:[portico('#8d6ab0'),domo('#e0304a','#8d6ab0')],30:[mastil('#8a8f9a','#ff2a2a'),ruina('#6b7280')],31:[cactus,()=>roca('#f0c896')],32:[casa('#f4efe0','#4fae8a'),pino('#a8ff70')],
- 33:[casa('#fff0d0','#3b4a6b'),pino('#3f9a4a')],34:[capsula('#d8262c'),edificio('#e8e8e8','#d8262c',.5)],35:[pino('#35c25a'),casa('#e9d8b4','#c94a3a')],36:[capsula('#6affc0'),cristal('#ff5c7a')],
- 37:[fuego,ruina('#3a1416')],38:[lapida,ruina('#5a5f64')],39:[capsula('#aab4c0'),mastil('#aab4c0','#ff5a3a')],40:[domo('#ffd45a','#c9a23a'),cristal('#7ae0ff')],
- 41:[()=>roca('#ffb15a',.34),()=>roca('#ffd07a',.24)]
-}
-// puntos de tierra de cada territorio (lejos de las fronteras), en una sola pasada por el mapa
-function candidatos({w,h,d},punto){
- const por={}
- for(let y=4;y<h-4;y+=4)for(let x=4;x<w-4;x+=4){
-  const p=(y*w+x)*4,num=d[p]
-  if(!num||d[p+16]!==num||d[p-16]!==num||d[p+16*w]!==num||d[p-16*w]!==num)continue
-  const lat=90-(y+.5)/h*180,lon=(x+.5)/w*360-180
-  ;(por[num]||=[]).push({lat,lon,v:punto(lat,lon,1).normalize()})
- }
- return por
-}
-// hasta n puntos, separados entre sí y del monumento
-function repartir(cand,centro,punto,n){
- const puestos=[punto(...centro,1).normalize()],elegidos=[]
- while(elegidos.length<n){
-  let mejor=null,dist=0
-  for(const c of cand){let m=9;for(const p of puestos)m=Math.min(m,c.v.angleTo(p));if(m>dist){dist=m;mejor=c}}
-  if(!mejor||dist<.12)break
-  puestos.push(mejor.v);elegidos.push(mejor)
- }
- return elegidos
-}
 const PEQUENOS=new Set([7,17,18,28,33,24,23])
 
 // centros: {n:[lat,lon]}; punto(lat,lon,r); radio(lat,lon) = altura del terreno
-export function monumentos(centros,punto,radio,mapa){
+export function monumentos(centros,punto,radio){
  const partes=[]
- const plantar=(lat,lon,s,geos)=>{
+ for(const [n,[lat,lon]] of Object.entries(centros)){
+  const s=PEQUENOS.has(+n)?.08:.125
   const fuera=punto(lat,lon,1).normalize()
   const norte=punto(lat+1,lon,1).sub(punto(lat-1,lon,1)).normalize()
   const este=new THREE.Vector3().crossVectors(norte,fuera).normalize()
@@ -133,12 +79,7 @@ export function monumentos(centros,punto,radio,mapa){
   const arriba=fuera.clone().addScaledVector(norte,.9).normalize()
   const m=new THREE.Matrix4().makeBasis(este,arriba,new THREE.Vector3().crossVectors(este,arriba))
    .setPosition(fuera.multiplyScalar(radio(lat,lon)-.004)).scale(new THREE.Vector3(s,s,s))
-  for(const g of geos)partes.push(g.applyMatrix4(m))
- }
- const por=mapa?candidatos(mapa,punto):{}
- for(const [n,[lat,lon]] of Object.entries(centros)){
-  plantar(lat,lon,PEQUENOS.has(+n)?.08:.125,M[n]())
-  if(por[n]&&EXTRA[n])repartir(por[n],[lat,lon],punto,16).forEach((p,i)=>plantar(p.lat,p.lon,.1,EXTRA[n][i%2]()))
+  for(const g of M[n]())partes.push(g.applyMatrix4(m))
  }
  const g=mergeGeometries(partes);partes.forEach(p=>p.dispose());g.computeVertexNormals()
  return new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true,side:THREE.DoubleSide}))

@@ -205,5 +205,4 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Versión 31 (rama claude/vistas-y-3d)
 
 - El usuario no quiere animaciones de escaneo/barrido.
-- Objetos 3D extra: tabla `EXTRA` en `src/monumentos.js` (dos modelos por territorio), todo en una sola malla.
-- Falta probar la fluidez en su celular (antes hubo queja de lentitud).
+- Se probaron objetos 3D repartidos por cada territorio y **no le gustaron**: queda un solo monumento por territorio.

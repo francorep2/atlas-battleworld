@@ -48,7 +48,8 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
   cargar(alto).then(i=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0)
    const radio=(lat,lon)=>1+x.getImageData(Math.floor((lon/360+.5)*i.width)%i.width,Math.floor((.5-lat/180)*i.height),1,1).data[0]/255*.055
    if(!api.current)return
-   idsListo.then(()=>{if(api.current){gira.add(monumentos(CENTROS,punto,radio,mapa),muralla(mapa,punto,radio));sucio=true}})})
+   gira.add(monumentos(CENTROS,punto,radio));sucio=true
+   idsListo.then(()=>{if(api.current){gira.add(muralla(mapa,punto,radio));sucio=true}})})
   const aire=new THREE.Mesh(new THREE.SphereGeometry(1.16,40,28),new THREE.ShaderMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
    vertexShader:'varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
    fragmentShader:'varying vec3 n;void main(){float k=pow(clamp(-n.z*1.9,0.,1.),2.2);gl_FragColor=vec4(.3,.7,1.,k);}'}))
