@@ -203,3 +203,7 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Ahora sí: las dos O de Doom se ven separadas.
 
 ![Versión 26](vista-v26-doomstadt.jpg)
+
+## Versión 27 (31/12/2026): Doomstadt en mármol y dorado
+
+![Versión 27](vista-v27-marmol.jpg)

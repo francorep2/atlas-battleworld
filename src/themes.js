@@ -17,7 +17,7 @@ const T=`1|#06180a|#2f7a1e|#a8ff3e|Bangers|claw|shake|radiacion|Zona radiactiva
 16|#05050f|#1d2a6b|#ff7ad9|Monoton|hex|spin|multired|Muchas realidades
 17|#8fd8ff|#ffe27a|#d5266a|Fredoka|bubble|bounce|juguetes|Hora del recreo
 18|#12021f|#5b127a|#ffb13b|Uncial Antiqua|circle|spin|mandala|Secretos sellados
-19|#021008|#0f5c33|#43ff8f|Cinzel Decorative|iron|bolt|castillo|Todos aclaman a Doom
+19|#f2efe8|#c9a24a|#7a5a0c|Cinzel Decorative|iron|bolt|castillo|Todos aclaman a Doom
 20a|#07122b|#3b6fb6|#b9e4ff|Audiowide|hex|warp|cristales|La ciudad inhumana
 20b|#10131f|#c2503a|#ffd23f|Bebas Neue|comic|slash|manhattan|La ciudad que no duerme
 20c|#05070d|#24445e|#59c7ff|Russo One|cut|scan|manhattanNoche|El mundo definitivo
@@ -43,4 +43,4 @@ const T=`1|#06180a|#2f7a1e|#a8ff3e|Bangers|claw|shake|radiacion|Zona radiactiva
 39|#080a0f|#404b63|#ff4040|Orbitron|hud|scan|engranajes|Orden mecánico
 40|#02030f|#2a1a6b|#ffd1ff|Monoton|circle|spin|gemas|Seis luces
 41|#101418|#6f8290|#d7f3ff|Cinzel|shield|rise|muro|Nadie cruza`
-export const THEMES=Object.fromEntries(T.split('\n').map(l=>{const [num,c1,c2,ac,font,shape,entry,scene,motto]=l.split('|');return[num,{c1,c2,ac,font,shape,entry,scene,motto,light:['9','17'].includes(num)}]}))
+export const THEMES=Object.fromEntries(T.split('\n').map(l=>{const [num,c1,c2,ac,font,shape,entry,scene,motto]=l.split('|');return[num,{c1,c2,ac,font,shape,entry,scene,motto,light:['9','17','19'].includes(num)}]}))
