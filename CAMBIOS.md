@@ -231,3 +231,10 @@ New Mars, The Hidden Isle of Agamotto, Manhattan 1610, The Far East y The Shield
 - Los objetos 3D extra se probaron y se sacaron a pedido.
 
 ![Versión 31](vista-v31-3d.jpg)
+
+## Versión 32 (31/12/2026): Sol y Luna en órbita
+
+- Más chicos y giran junto con el mapa.
+- Arreglo: la cruz de los paneles de Sol, Luna y Manhattan no respondía.
+
+![Versión 32](vista-v32-sol-luna.jpg)

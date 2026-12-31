@@ -206,3 +206,8 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 
 - El usuario no quiere animaciones de escaneo/barrido.
 - Se probaron objetos 3D repartidos por cada territorio y **no le gustaron**: queda un solo monumento por territorio.
+
+### Versión 32 (rama claude/sol-luna-orbita)
+
+- El usuario eligió "Sol y Luna chicos y que roten". Posición en `LUGAR` (`src/cielo.js`): latitud, longitud, distancia.
+- Los hijos de los paneles se animan con transform; la cruz necesita `z-index` (ver `src/efectos.css`).

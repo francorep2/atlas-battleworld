@@ -15,6 +15,9 @@ const punto=(lat,lon,r)=>{const p=(lon+180)*RAD,t=(90-lat)*RAD;return new THREE.
 const dominios=num=>typeof num!=='number'?[]:num===20?D.filter(d=>/^20[a-d]$/.test(d.num)):D.filter(d=>d.num===String(num))
 const cargar=src=>new Promise((ok,mal)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=mal;i.src=src})
 const limitar=(v,a,b)=>Math.min(b,Math.max(a,v))
+const ORBITA=Object.fromEntries(Object.entries(LUGAR).map(([k,v])=>[k,punto(...v)]))
+// ¿el planeta está entre la cámara (sobre el eje z) y el punto?
+const tapado=(p,z)=>{const dz=p.z-z,t=limitar(-z*dz/(p.x*p.x+p.y*p.y+dz*dz),0,1);return Math.hypot(p.x*t,p.y*t,z+dz*t)<1.03}
 
 export default function Globo({abrir,marcados,pausa,falla,alListo}){
  const caja=useRef(null),api=useRef(null),marcas=useRef({}),astros=useRef({})
@@ -28,7 +31,8 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
   r.setPixelRatio(Math.min(devicePixelRatio,1.5));el.prepend(r.domElement)
   const escena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50)
   const inclina=new THREE.Group(),gira=new THREE.Group();inclina.add(gira);escena.add(inclina)
-  const laLuna=luna(()=>sucio=true);escena.add(astroSol(),laLuna)
+  const astrosM={sol:astroSol(),luna:luna(()=>sucio=true)},giro=new THREE.Quaternion()
+  for(const [k,g] of Object.entries(astrosM)){g.position.copy(ORBITA[k]);gira.add(g)}
   // solo se vuelve a dibujar cuando algo cambió: quieto no gasta batería
   let sucio=true
   const carga=new THREE.TextureLoader()
@@ -110,13 +114,16 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
    else if(!sucio)return
    sucio=false
    inclina.rotation.x=v.pitch;gira.rotation.y=v.yaw
+   // giran alrededor del planeta pero siempre de frente a la cámara
+   inclina.updateMatrixWorld();gira.getWorldQuaternion(giro).invert()
+   for(const g of Object.values(astrosM))g.quaternion.copy(giro)
    // en pantallas angostas la cámara se aleja para que entre el planeta
    cam.position.z=v.dist*Math.max(1,1/cam.aspect);cam.updateMatrixWorld();inclina.updateMatrixWorld()
    r.render(escena,cam)
    // el holograma flota encima del territorio elegido y lo sigue al girar
    const h=holo.current,n0=elegidoRef.current
-   if(h&&n0){const astro=LUGAR[n0]
-    if(astro)w.copy(astro);else w.copy(punto(...CENTROS[n0],1.06)).applyMatrix4(gira.matrixWorld)
+   if(h&&n0){const astro=ORBITA[n0]
+    if(astro)w.copy(astro).applyMatrix4(gira.matrixWorld);else w.copy(punto(...CENTROS[n0],1.06)).applyMatrix4(gira.matrixWorld)
     const frente=astro?1:ojo.copy(cam.position).sub(w).normalize().dot(w.clone().normalize());w.project(cam)
     const W=el.clientWidth,H=el.clientHeight,x=(w.x+1)/2*W,y=(1-w.y)/2*H,a=h.offsetWidth,b=h.offsetHeight
     const izq=limitar(x-a/2,6,W-a-6),sube=y-b-34,abajo=sube<6&&y+44+b<H
@@ -125,7 +132,9 @@ export default function Globo({abrir,marcados,pausa,falla,alListo}){
     if(n0==='luna')h.style.transform=`translate(${(W-a)/2}px,${H-b-4}px)`
     h.classList.toggle('abajo',abajo);h.classList.toggle('oculto',frente<.1)}
    for(const [n,m] of Object.entries(astros.current)){if(!m)continue
-    w.copy(LUGAR[n]);w.y-=.22;w.project(cam)
+    w.copy(ORBITA[n]).applyMatrix4(gira.matrixWorld)
+    const oculto=tapado(w,cam.position.z);w.y-=.13;w.project(cam)
+    m.style.visibility=oculto?'hidden':'visible'
     m.style.transform=`translate(${(w.x+1)/2*el.clientWidth}px,${(1-w.y)/2*el.clientHeight}px) translate(-50%,0)`}
    for(const [n,m] of Object.entries(marcas.current)){if(!m)continue
     const [lat,lon]=CENTROS[n]
