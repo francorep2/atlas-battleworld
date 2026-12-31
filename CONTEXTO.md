@@ -244,3 +244,7 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Versión 40 (rama claude/mapa-limpio)
 
 - El botón "Mapa" reinicia (`alMapa` en `src/main.jsx`); desde Tarjetas lleva al 3D.
+
+### Versión 41 (rama claude/que-es-battleworld)
+
+- El usuario eligió "Botón bajo el título". Textos en `src/Historia.jsx`; no cuenta el final de Secret Wars.

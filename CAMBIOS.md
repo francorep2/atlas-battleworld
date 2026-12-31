@@ -288,3 +288,9 @@ El nombre del arco o saga va en grande, con la letra y el color del dominio.
 Sin territorio elegido, sin búsqueda y con el zoom normal.
 
 ![Versión 40](vista-v40-mapa-limpio.jpg)
+
+## Versión 41 (31/12/2026): ¿Qué es Battleworld?
+
+Botón bajo el título que abre la historia contada por pasos, con estilo holograma.
+
+![Versión 41](vista-v41-historia.jpg)

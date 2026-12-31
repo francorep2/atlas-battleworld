@@ -10,6 +10,7 @@ import Mapa2D from './Mapa2D.jsx'
 import Globo from './Globo.jsx'
 import './holo.css'
 import './efectos.css'
+import Historia from './Historia.jsx'
 const ZONAS=[['1', 936, 294], ['2', 1019, 335], ['3', 368, 564], ['4', 477, 462], ['5', 477, 605], ['6', 505, 531], ['7', 602, 427], ['8', 564, 573], ['9', 628, 518], ['10', 716, 662], ['11', 624, 582], ['12', 741, 537], ['13', 835, 689], ['14', 836, 518], ['15', 834, 598], ['16', 772, 712], ['17', 730, 786], ['18', 869, 472], ['19', 944, 553], ['20', 891, 563], ['21', 909, 633], ['22', 982, 713], ['23', 808, 762], ['24', 845, 786], ['25', 937, 792], ['26', 1055, 765], ['27', 1214, 605], ['28', 1137, 702], ['29', 1100, 556], ['30', 1247, 487], ['31', 1379, 639], ['32', 1368, 484], ['33', 1451, 505], ['34', 1137, 492], ['35', 1239, 809], ['36', 1239, 721], ['37', 509, 836], ['38', 577, 909], ['39', 713, 909], ['40', 974, 894], ['41', 760, 843], ['3', 1529, 575], ['37', 1376, 810], ['38', 1252, 907], ['7', 568, 452], ['17', 765, 760], ['28', 1100, 748], ['18', 869, 510]]
 
 const fromHash=()=>{const m=location.hash.match(/^#dominio-(\d+)$/);return m&&D[m[1]-1]?+m[1]:null}
@@ -64,7 +65,7 @@ function App(){
  const go=useCallback(s=>{setDir(s);setSel(c=>{const n=(c-1+s+D.length)%D.length+1;history.replaceState(null,'',`#dominio-${n}`);return n})},[])
  const [telon,cortina]=useTelon()
  // "Mapa" vuelve al mapa como al principio: sin búsqueda ni nada elegido
- const [reinicio,setReinicio]=useState(0)
+ const [reinicio,setReinicio]=useState(0),[historia,setHistoria]=useState(false)
  const alMapa=()=>{setQ('');setView(v=>v==='tarjetas'?'globo':v);setReinicio(n=>n+1);open(null)}
  useEffect(()=>{const f=()=>setSel(fromHash());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[])
  useEffect(()=>{document.body.style.overflow=sel?'hidden':''
@@ -74,13 +75,13 @@ function App(){
  const list=D.filter(d=>norm(`${d.num} ${d.name} ${d.baron} ${d.comics}`).includes(norm(q)))
  return <MotionConfig reducedMotion="user">
   <AnimatePresence>{cargando&&<Carga key="carga" listo={armado} fin={()=>setCargando(false)}/>}</AnimatePresence>
-  <header inert={!!sel} className="simple"><h1>Battleworld</h1></header>
-  <main inert={!!sel}>
+  <header inert={!!sel||historia} className="simple"><h1>Battleworld</h1><button className="que-es" onClick={()=>telon(()=>setHistoria(true))}>¿Qué es Battleworld?</button></header>
+  <main inert={!!sel||historia}>
    <div className="tools">
     <input id="q" type="search" placeholder="Buscar dominio, barón o cómic" value={q} onChange={e=>setQ(e.target.value)} aria-label="Buscar"/>
    </div>
    <div className="views">{[['globo','3D'],['mapa','2D'],['tarjetas','Tarjetas']].map(([k,l])=><button key={k} aria-pressed={view===k} onClick={()=>view!==k&&telon(()=>setView(k))}>{l}</button>)}</div>
-   {view==='globo'&&<div className="visor"><Globo reinicio={reinicio} pausa={!!sel} abrir={n=>{setDir(1);open(n)}} falla={()=>{setView('mapa');setArmado(true)}} alListo={()=>setArmado(true)} marcados={q?[...new Set(list.map(d=>parseInt(d.num)))]:[]}/></div>}
+   {view==='globo'&&<div className="visor"><Globo reinicio={reinicio} pausa={!!sel||historia} abrir={n=>{setDir(1);open(n)}} falla={()=>{setView('mapa');setArmado(true)}} alListo={()=>setArmado(true)} marcados={q?[...new Set(list.map(d=>parseInt(d.num)))]:[]}/></div>}
    {view==='mapa'&&<>
     <motion.div className="visor" initial={{opacity:.4,scale:.97}} animate={{opacity:1,scale:1}}>
      <Mapa2D key={reinicio} zonas={ZONAS} D={D} abrir={n=>{setDir(1);open(n)}} marcados={q?list.map(d=>d.num):[]}/>
@@ -97,6 +98,7 @@ function App(){
    <footer><p>Marvel Comics y sus personajes e imágenes © MARVEL. Todos los derechos reservados.</p><p>Guía de fans, no oficial y sin relación con Marvel.</p></footer>
   </main>
   <AnimatePresence>{sel&&<Detail key="detail" n={sel} go={x=>telon(()=>go(x))} close={()=>telon(alMapa)}/>}</AnimatePresence>
+  <AnimatePresence>{historia&&<Historia cerrar={()=>telon(()=>setHistoria(false))}/>}</AnimatePresence>
   {cortina}
  </MotionConfig>
 }
