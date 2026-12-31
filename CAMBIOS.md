@@ -276,3 +276,9 @@ La portada es el inicio de cada dominio: se anima igual que antes y el resumen e
 La información de cada zona aparece sobre el mapa, junto al número, como en el de Battleworld.
 
 ![Versión 38](vista-v38-mapa-zonas.jpg)
+
+## Versión 39 (31/12/2026): saga en Cómics Relacionados
+
+El nombre del arco o saga va en grande, con la letra y el color del dominio.
+
+![Versión 39](vista-v39-saga.jpg)

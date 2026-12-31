@@ -45,6 +45,8 @@ export default function Dominio({d,th,entrada,swipe}){
  const arte=n=>hay(dir,n)?url(dir,n):null
  const a1=arte('a1'),a2=arte('a2')||a1,mapa=arte('mapa')
  const comics=r.c.filter(([n])=>hay(dir,'c'+n)).map(([n,t,l])=>({src:url(dir,'c'+n),t:`#${n} · ${t}`,l}))
+ // nombre del arco o saga, sin número de ejemplar ni aclaraciones
+ const saga=d.num==='20b'?'Last Days':d.comics.startsWith('Sin serie')?null:(r.s||d.comics).replace(/\s*(#\d+|\(.*\))$/,'')
  const fuente=green?'Bebas Neue':th.font,escala=green?1:CHICA[th.font]||1
  const primerFin=r.h.findIndex(p=>p.fin)
  const [zona,setZona]=useState(null),[grande,setGrande]=useState(null)
@@ -93,8 +95,9 @@ export default function Dominio({d,th,entrada,swipe}){
     </>:null}
    </section>}
    <section className="d-final">
-    <h3>Cómics relacionados</h3>
-    {comics.length?<><p>{r.s||(d.comics==='Secret Wars (serie principal)'?'Secret Wars':d.comics)}. Tocá una portada para verla grande.</p>
+    <h3>Cómics Relacionados</h3>
+    {saga&&<p className="d-saga">{saga}</p>}
+    {comics.length?<><p>Tocá una portada para verla grande.</p>
      <div className="d-estante">{comics.map((c,k)=><motion.button key={k} initial={{opacity:0,y:40}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} whileTap={{scale:.98}} onClick={()=>setGrande(k)}><img src={c.src} alt={`Portada ${c.t}`} loading="lazy"/><span><b>{c.t}</b>{c.l}</span></motion.button>)}</div></>
     :<p className="d-vacio">Este dominio no tiene una serie propia identificada.</p>}
    </section>

@@ -147,3 +147,7 @@
 .d-ficha.abajo::after{top:auto;bottom:100%}
 @keyframes d-ficha{from{opacity:0;transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){.d-ficha{animation:none}}
+
+/* nombre de la saga, con la letra y el color de cada dominio */
+.d-final .d-saga{margin:2px auto 14px;max-width:620px;font:400 calc(min(11vw,3.6rem)*var(--esc))/1.15 var(--df),sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--ac);text-shadow:0 3px 0 var(--bg),0 0 26px var(--bg);text-wrap:balance}
+.d-saga::before,.d-saga::after{content:'';display:block;width:min(240px,60%);height:2px;margin:10px auto;background:linear-gradient(90deg,transparent,var(--ac),transparent)}

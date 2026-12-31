@@ -236,3 +236,7 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Versión 38 (rama claude/mapa-zonas-popup)
 
 - Ficha de zona sobre el mapa interno (`.d-ficha`); ya no hay cartel de texto debajo. La lista de nombres sigue.
+
+### Versión 39 (rama claude/saga-comics)
+
+- La saga sale de `comics` en `src/data.js` sin número de ejemplar. 20b usa "Last Days" (sus cuatro series llevaron ese rótulo); 23 no tiene saga.
