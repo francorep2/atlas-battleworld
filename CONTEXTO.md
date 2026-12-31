@@ -134,3 +134,10 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 - GitHub: francorep2/atlas-battleworld (privado). La rama `main` tiene la última versión; las ramas `claude/*` guardan cada cambio anterior.
 - De acá en adelante: cada cambio en una rama nueva con su pull request, y captura en CAMBIOS.md si toca la interfaz.
 - Para levantarlo: `LEVANTAR.bat` (Windows) o `npm ci && npx vite`.
+
+### Publicación web (31/12/2026, rama claude/github-pages)
+
+- El usuario eligió una URL pública con GitHub Pages, haciendo público el repo (avisado: código e imágenes de Marvel quedan a la vista).
+- `.github/workflows/pages.yml` compila y publica en cada cambio de `main`.
+- Pasos a cargo del usuario: repo público, Settings → Pages → Source: GitHub Actions, y unir el pull request.
+- URL esperada: https://francorep2.github.io/atlas-battleworld/

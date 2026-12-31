@@ -133,3 +133,7 @@ React, Vite y Motion, compilado a un solo archivo HTML (`npm run build` con `npx
 - Se genera con `herramientas/luna.py` (Blender 4.0) y queda en `src/luna.glb`. No hace falta Blender para levantar la app.
 
 ![Luna: app, dibujo y modelo](vista-v17-luna.jpg)
+
+## Publicación web (31/12/2026)
+
+- Publicación automática en GitHub Pages desde `main`. No cambia la interfaz.
