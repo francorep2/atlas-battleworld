@@ -21,7 +21,7 @@ const archivos=Object.keys(import.meta.glob('/public/img/*/*.webp',{query:'?url'
 const hay=(dir,n)=>archivos.includes(`/public/img/${dir}/${n}.webp`)
 const url=(dir,n)=>`img/${dir}/${n}.webp`
 export const portada=num=>{const dir=RELATOS[num]?.img||num;return hay(dir,'a1')?url(dir,'a1'):null}
-const CHICA={'Press Start 2P':.5,Monoton:.7,Audiowide:.72,Orbitron:.68,'Cinzel Decorative':.68,'Playfair Display':.8,'Uncial Antiqua':.8,UnifrakturCook:.95,'Special Elite':.82,Rye:.78,'Russo One':.8,Creepster:.95,Fredoka:.85,'Ma Shan Zheng':.95,Cinzel:.75,Nosifer:.62}
+export const CHICA={'Press Start 2P':.5,Monoton:.7,Audiowide:.72,Orbitron:.68,'Cinzel Decorative':.68,'Playfair Display':.8,'Uncial Antiqua':.8,UnifrakturCook:.95,'Special Elite':.82,Rye:.78,'Russo One':.8,Creepster:.95,Fredoka:.85,'Ma Shan Zheng':.95,Cinzel:.75,Nosifer:.62}
 
 function Escena({img,num,children,temblor}){
  return <motion.section className="d-escena" initial="fuera" whileInView="dentro" viewport={{amount:.45}}>

@@ -5,7 +5,7 @@ import {D} from './data.js'
 import './fonts.js'
 import {THEMES} from './themes.js'
 import './style.css'
-import Dominio from './Dominio.jsx'
+import Dominio,{CHICA} from './Dominio.jsx'
 import mapa from './mapa.webp'
 import Globo from './Globo.jsx'
 import './holo.css'
@@ -23,7 +23,7 @@ const vars=th=>({'--c1':th.c1,'--c2':th.c2,'--ac':th.ac,'--df':`"${th.font}"`})
 
 function Detail({n,go,close}){
  const d=D[n-1],th=THEMES[d.num]
- return <motion.div className={`detail s-${th.shape}${th.light?' light':''}`} style={vars(th)} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} role="dialog" aria-modal="true" aria-label={d.name}>
+ return <motion.div className={`detail s-${th.shape}${th.light?' light':''}`} style={{...vars(d.num==='1'?{...th,font:'Bebas Neue'}:th),'--esc':d.num==='1'?1:CHICA[th.font]||1}} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} role="dialog" aria-modal="true" aria-label={d.name}>
   <Dominio key={n} d={d} th={th} entrada={ENTRY[th.entry]} swipe={(e,i)=>{if(e.pointerType==='touch'&&Math.abs(i.offset.x)>70&&Math.abs(i.offset.x)>Math.abs(i.offset.y)*1.5)go(i.offset.x<0?1:-1)}}/>
   <nav className="bar">
    <button onClick={()=>go(-1)}>← Anterior</button>

@@ -144,5 +144,5 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 
 ### Versión 18 (rama claude/holograma-botones)
 
-- Pedidos: siguiente y botones de cada dominio en estilo holograma (eligió solo barra y botones; el resto conserva su estilo), "La Mole" → "The Thing", quitar "Tus imágenes", sin imágenes en el panel del mapa, animación de carga al inicio.
+- Pedidos: siguiente y botones de cada dominio (primero pidió holograma; después aclaró que adentro todo, botones incluidos, lleva el estilo de cada dominio), "La Mole" → "The Thing", quitar "Tus imágenes", sin imágenes en el panel del mapa, animación de carga al inicio.
 - Se borraron `src/images.js` y la galería. La carga está en `Carga` (src/main.jsx); no aparece si se entra directo a un dominio.
