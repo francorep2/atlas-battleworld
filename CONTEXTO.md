@@ -232,3 +232,7 @@ Numeración: el mapa va de 1 a 41 y el 20 (Manhattan) se divide en 20a Attilan, 
 ### Versión 37 (rama claude/entrada-directa)
 
 - El usuario eligió "La portada es el inicio": no hay pantalla previa; `Escena` en `src/Dominio.jsx` lleva el nombre animado sobre `a1`.
+
+### Versión 38 (rama claude/mapa-zonas-popup)
+
+- Ficha de zona sobre el mapa interno (`.d-ficha`); ya no hay cartel de texto debajo. La lista de nombres sigue.

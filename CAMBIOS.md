@@ -270,3 +270,9 @@ Más chicos, a los costados del planeta; al tocarlos la cámara va hasta ellos.
 La portada es el inicio de cada dominio: se anima igual que antes y el resumen está justo debajo.
 
 ![Versión 37](vista-v37-entrada.jpg)
+
+## Versión 38 (31/12/2026): mapa de Greenland
+
+La información de cada zona aparece sobre el mapa, junto al número, como en el de Battleworld.
+
+![Versión 38](vista-v38-mapa-zonas.jpg)

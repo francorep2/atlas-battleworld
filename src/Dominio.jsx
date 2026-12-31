@@ -76,18 +76,19 @@ export default function Dominio({d,th,entrada,swipe}){
    {mapa&&<section className="d-pergamino">
     <h3>El mapa</h3>
     {r.z.length?<p>Tocá un número o el nombre de una zona.</p>:null}
-    <div className="d-mapa">
+    <div className="d-mapabox">
+    <div className="d-mapa" onClick={e=>{if(!e.target.closest('button'))setZona(null)}}>
      <motion.div className="d-plano" style={{transformOrigin:zona===null?'50% 50%':`${r.z[zona][1]}% ${r.z[zona][2]}%`}} animate={{scale:zona===null?1:1.7}} transition={{duration:.6,ease:'easeInOut'}}>
       <img src={mapa} alt={`Mapa de ${d.name}`} loading="lazy"/>
       {r.z.map(([n,x,y],k)=><button key={n} className={zona===k?'on':''} style={{left:`${x}%`,top:`${y+4.5}%`}} onClick={()=>setZona(zona===k?null:k)} aria-label={n}>{k+1}</button>)}
      </motion.div>
     </div>
+     {zona!==null&&<div key={zona} className={`d-ficha${r.z[zona][2]<50?' abajo':''}`} role="dialog" aria-label={r.z[zona][0]}
+       style={{'--x':`${r.z[zona][1]}%`,...(r.z[zona][2]<50?{top:`${r.z[zona][2]+14}%`}:{bottom:`${100-r.z[zona][2]+2}%`})}}>
+      <button onClick={()=>setZona(null)} aria-label="Cerrar">×</button><b>{r.z[zona][0]}</b>{r.z[zona][3]}
+     </div>}
+    </div>
     {r.z.length?<>
-     <div className="d-cartel" aria-live="polite">
-      <AnimatePresence mode="wait"><motion.div key={zona??'x'} initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.2}}>
-       <b>{zona===null?`${r.z.length} zonas, ninguna segura`:r.z[zona][0]}</b>{zona===null?'Elegí una para acercarte.':r.z[zona][3]}
-      </motion.div></AnimatePresence>
-     </div>
      <div className="d-zonas">{r.z.map(([n],k)=><button key={n} aria-pressed={zona===k} onClick={()=>setZona(zona===k?null:k)}><i>{k+1}</i>{n}</button>)}</div>
     </>:null}
    </section>}
